@@ -15,5 +15,6 @@ Double-click `prototype/index.html`. No install or server needed.
 | `prototype/assets/styles.css` | All styling. Colors and fonts are tokens at the top (`:root`). In WordPress this goes in Appearance → Custom CSS |
 | `prototype/*.html` | Page content: `index` (Home), `invitational`, `about`, `get-involved`, `contact` |
 | `prototype/assets/img/` | Images (current ones are campus stand-ins for real event photos) |
+| `AUTOMATIONS.md` | Things the site should do on its own (announcement bar by date, past updates, etc.). Ideas only for now |
 
-The "Design options" button on the prototype (bottom left) is for comparing colors and fonts only. It is not part of the real site.
+The buttons on the prototype (Design options and Compare options at the bottom left, Undecided at the bottom right) are for trying versions side by side. They are not part of the real site.

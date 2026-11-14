@@ -9,13 +9,7 @@
   var OPTIONS = {
     /* "Design options" panel: look and feel */
     design: [
-      { key: "palette", label: "Second color", def: "navy", choices: [
-        { v: "navy", label: "Navy", swatch: "#14294A" },
-        { v: "charcoal", label: "Charcoal", swatch: "#2B2F35" },
-        { v: "teal", label: "Teal", swatch: "#0C4E5A" },
-        { v: "plum", label: "Plum", swatch: "#3B1E47" }
-      ]},
-      { key: "font", label: "Fonts (headings + body)", def: "serif", choices: [
+      { key: "font", label: "Fonts (headings + body)", def: "plex", choices: [
         { v: "serif", label: "Source Serif", head: "'Source Serif 4'", body: "'Source Sans 3'" },
         { v: "sans", label: "Manrope", head: "Manrope", body: "'Source Sans 3'" },
         { v: "plex", label: "IBM Plex", head: "'IBM Plex Serif'", body: "'IBM Plex Sans'" },
@@ -31,17 +25,19 @@
     ],
     /* "Compare options" panel: old vs new versions of specific changes.
        This list changes as the design evolves. */
-    compare: [
-      { key: "nav", label: "Top bar tab spacing", def: "roomy", choices: [
-        { v: "roomy", label: "Roomier" }, { v: "roomiest", label: "Even roomier" }
-      ]},
-      { key: "dots", label: "Impact dots", def: "medium", choices: [
-        { v: "medium", label: "Medium" }, { v: "bold", label: "Bold" }
-      ]}
-    ],
+    compare: [],
     /* "Undecided" panel (bottom right): calls that could go either way.
        A short list we add to gradually. */
     undecided: [
+      { key: "badge", label: "Logo badge shape", def: "arc", choices: [
+        { v: "arc", label: "Arc" }, { v: "arc60", label: "Arc, ends inward" }
+      ]},
+      { key: "palette", label: "Second color", def: "charcoal", choices: [
+        { v: "charcoal", label: "Charcoal", swatch: "#2B2F35" },
+        { v: "navy", label: "Navy", swatch: "#14294A" },
+        { v: "teal", label: "Teal", swatch: "#0C4E5A" },
+        { v: "plum", label: "Plum", swatch: "#3B1E47" }
+      ]},
       { key: "hero", label: "Hero buttons", def: "about", choices: [
         { v: "about", label: "About + Get involved" }, { v: "none", label: "None" }, { v: "scroll", label: "Scroll hint" }
       ]},

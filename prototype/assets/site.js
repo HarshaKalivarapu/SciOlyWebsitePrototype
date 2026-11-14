@@ -18,6 +18,7 @@
     instagram: "https://www.instagram.com/osu.scioly/",
     instagramHandle: "@osu.scioly",
     invitational: {
+      year: 2027,
       edition: "6th Annual",
       dateLong: "Saturday, January 23, 2027",
       dateShort: "Jan 23, 2027",
@@ -81,17 +82,20 @@
     return html + "</li>";
   }
 
+  /* Announcement bar: one message + one link.
+     Later this should switch on/off by date on its own (see AUTOMATIONS.md). */
+  function renderAnnouncement() {
+    var inv = SITE.invitational;
+    return '<p class="ann">Registration for the ' + inv.year + '&nbsp;Ohio State Invitational is&nbsp;now&nbsp;open.' +
+      '<a href="' + SITE.registerUrl + '" target="_blank" rel="noopener">Register your team ' + icon("arrow") + "</a></p>";
+  }
+
   function renderHeader() {
     var slot = document.getElementById("site-header");
     if (!slot) return;
-    var inv = SITE.invitational;
     slot.outerHTML =
       '<a class="skip-link" href="#main">Skip to content</a>' +
-      '<div class="announce" role="region" aria-label="Announcement"><div class="container announce__inner">' +
-        "<p><strong>" + inv.edition + " OSU Invitational</strong><span class=\"sep\">·</span>" + inv.dateLong +
-        '<span class="sep hide-sm">·</span><span class="hide-sm">Registration is open</span></p>' +
-        '<a class="announce__link" href="' + SITE.registerUrl + '" target="_blank" rel="noopener">Register ' + icon("arrow") + "</a>" +
-      "</div></div>" +
+      '<div class="announce" role="region" aria-label="Announcement"><div class="container announce__inner">' + renderAnnouncement() + "</div></div>" +
       '<header class="site-header" id="siteHeader"><div class="bar"><div class="container bar__inner">' +
         '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu">' +
           '<span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-toggle__text">Menu</span></button>' +
@@ -167,14 +171,15 @@
     var OPTS = window.SO_OPTIONS;
     if (!OPTS) return;
     var root = document.documentElement;
+    // A panel with no options (e.g. Compare, once everything in it is decided) isn't shown.
     var PANELS = [
       { id: "designPanel", side: "left", fab: "◐ Design options", fabClass: "", title: "Design options",
-        note: "Prototype only, not part of the real site. Red stays the main color.", opts: OPTS.design },
+        note: "Prototype only, not part of the real site.", opts: OPTS.design },
       { id: "comparePanel", side: "left", fab: "⇄ Compare options", fabClass: "design-fab--alt", title: "Compare options",
         note: "Flip between versions of the changes we're discussing. This list changes as we go. Defaults are my current picks.", opts: OPTS.compare, reset: true },
       { id: "undecidedPanel", side: "right", fab: "? Undecided", fabClass: "design-fab--undecided", title: "Undecided",
         note: "Calls that could go either way. We'll settle these later, maybe with the team.", opts: OPTS.undecided, reset: true }
-    ];
+    ].filter(function (p) { return p.opts && p.opts.length; });
 
     function control(o) {
       var cls = o.key === "palette" ? "dp-swatches" : o.key === "font" ? "dp-fonts" : "dp-seg";
@@ -244,7 +249,14 @@
   function initHeader() {
     var header = document.getElementById("siteHeader");
     if (!header) return;
-    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 24); };
+    // Shrink once the header has docked at the top (i.e. scrolled past the announcement bar).
+    // Slightly different on/off points so it can't flicker back and forth at the boundary.
+    var ann = document.querySelector(".announce");
+    var onScroll = function () {
+      var dock = Math.max(ann ? ann.offsetHeight : 0, 12), y = window.scrollY;
+      if (y > dock + 6) header.classList.add("is-scrolled");
+      else if (y < dock - 4) header.classList.remove("is-scrolled");
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
