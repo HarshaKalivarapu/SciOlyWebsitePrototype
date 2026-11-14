@@ -1,0 +1,346 @@
+/* =========================================================
+   Science Olympiad at Ohio State — prototype script
+   - Builds the shared header + footer on every page
+     (stands in for Divi's Theme Builder global header/footer)
+   - Dropdowns, mobile menu, sticky-header shrink
+   - Countdown, scroll reveals, stat count-up, section scrollspy
+   - Prototype-only design panel (colors / fonts / notes)
+   ========================================================= */
+(function () {
+  "use strict";
+
+  /* ---------- Site facts: edit once, used everywhere ---------- */
+  var SITE = {
+    name: "Science Olympiad at Ohio State",
+    fullName: "Science Olympiad at The Ohio State University",
+    registerUrl: "https://forms.gle/yP8EdqAqbEzgXrN56",
+    email: "osuscienceolympiad@gmail.com",
+    instagram: "https://www.instagram.com/osu.scioly/",
+    instagramHandle: "@osu.scioly",
+    invitational: {
+      edition: "6th Annual",
+      dateLong: "Saturday, January 23, 2027",
+      dateShort: "Jan 23, 2027",
+      startsAt: "2027-01-23T07:30:00-05:00"
+    }
+  };
+
+  /* ---------- Navigation: tabs and their sections ---------- */
+  var NAV = [
+    { id: "invitational", label: "Invitational", href: "invitational.html", side: "left", sections: [
+      { id: "overview", label: "Overview", desc: "Date, venue, fees and registration" },
+      { id: "announcements", label: "Announcements", desc: "Updates for registered teams" },
+      { id: "event-day", label: "Event Day", desc: "Schedule, map, parking and food" },
+      { id: "events", label: "Events & Rules", desc: "This season's events and modifications" },
+      { id: "past-tests", label: "Past Tests & Results", desc: "Practice with our previous exams" },
+      { id: "faq", label: "FAQ", desc: "Answers for coaches" },
+      { id: "treasurers", label: "For School Treasurers", desc: "W-9 and payment information" }
+    ]},
+    { id: "about", label: "About", href: "about.html", side: "left", sections: [
+      { id: "who-we-are", label: "Who We Are", desc: "Our mission and our story" },
+      { id: "what-we-do", label: "What We Do", desc: "Invitational, outreach and volunteering" },
+      { id: "impact", label: "Impact", desc: "Our reach, by the numbers" },
+      { id: "team", label: "Our Team", desc: "Meet the officers" }
+    ]},
+    { id: "get-involved", label: "Get Involved", href: "get-involved.html", side: "right", sections: [
+      { id: "join", label: "Join the Club", desc: "For OSU students: committees and membership" },
+      { id: "volunteer", label: "Volunteer", desc: "Help run a tournament day" },
+      { id: "sponsor", label: "Sponsor Us", desc: "Support Science Olympiad at Ohio State" },
+      { id: "faq", label: "Student FAQ", desc: "Common questions from students" }
+    ]},
+    { id: "contact", label: "Contact", href: "contact.html", side: "right", sections: [] }
+  ];
+
+  /* ---------- Icons (inline SVG, Lucide-style) ---------- */
+  var P = {
+    chevron: '<path d="m6 9 6 6 6-6"/>',
+    arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    instagram: '<rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
+    external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
+  };
+  function icon(name) {
+    return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + P[name] + "</svg>";
+  }
+  window.SO_ICON = icon;
+
+  var page = document.body.getAttribute("data-page") || "home";
+  function cur(item) { return item.id === page ? ' aria-current="page"' : ""; }
+
+  /* ---------- Header ---------- */
+  function navItem(item) {
+    var has = item.sections.length > 0;
+    var html = '<li class="nav__item' + (has ? " has-menu" : "") + '">' +
+      '<a class="nav__link" href="' + item.href + '"' + cur(item) + ">" + item.label + "</a>";
+    if (has) {
+      html += '<button class="nav__caret" type="button" aria-expanded="false" aria-label="Show ' + item.label + ' sections">' + icon("chevron") + "</button>" +
+        '<ul class="dropdown">' + item.sections.map(function (s) {
+          return '<li><a href="' + item.href + "#" + s.id + '"><strong>' + s.label + "</strong><span>" + s.desc + "</span></a></li>";
+        }).join("") + "</ul>";
+    }
+    return html + "</li>";
+  }
+
+  function renderHeader() {
+    var slot = document.getElementById("site-header");
+    if (!slot) return;
+    var inv = SITE.invitational;
+    slot.outerHTML =
+      '<a class="skip-link" href="#main">Skip to content</a>' +
+      '<div class="announce" role="region" aria-label="Announcement"><div class="container announce__inner">' +
+        "<p><strong>" + inv.edition + " OSU Invitational</strong><span class=\"sep\">·</span>" + inv.dateLong +
+        '<span class="sep hide-sm">·</span><span class="hide-sm">Registration is open</span></p>' +
+        '<a class="announce__link" href="' + SITE.registerUrl + '" target="_blank" rel="noopener">Register ' + icon("arrow") + "</a>" +
+      "</div></div>" +
+      '<header class="site-header" id="siteHeader"><div class="bar"><div class="container bar__inner">' +
+        '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu">' +
+          '<span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-toggle__text">Menu</span></button>' +
+        '<ul class="nav__list nav__list--left" role="list">' + NAV.filter(function (n) { return n.side === "left"; }).map(navItem).join("") + "</ul>" +
+        '<a class="badge" href="index.html" aria-label="' + SITE.name + ' home"><img src="assets/img/logo-mark.png" alt="" width="250" height="250"></a>' +
+        '<ul class="nav__list nav__list--right" role="list">' + NAV.filter(function (n) { return n.side === "right"; }).map(navItem).join("") + "</ul>" +
+        '<a class="btn btn--primary bar-register" href="' + SITE.registerUrl + '" target="_blank" rel="noopener">Register</a>' +
+      "</div></div></header>" +
+      renderMobileMenu();
+  }
+
+  function renderMobileMenu() {
+    return '<div class="mobile-menu" id="mobileMenu" aria-label="Site menu">' +
+      '<ul class="mm-list">' +
+        '<li class="mm-item"><div class="mm-row"><a href="index.html"' + (page === "home" ? ' aria-current="page"' : "") + ">Home</a></div></li>" +
+        NAV.map(function (item, i) {
+          var has = item.sections.length > 0;
+          var row = '<li class="mm-item"><div class="mm-row"><a href="' + item.href + '"' + cur(item) + ">" + item.label + "</a>" +
+            (has ? '<button type="button" aria-expanded="false" aria-controls="mm-sub-' + i + '" aria-label="Show ' + item.label + ' sections">' + icon("chevron") + "</button>" : "") +
+            "</div>";
+          if (has) {
+            row += '<ul class="mm-sub" id="mm-sub-' + i + '" hidden>' + item.sections.map(function (s) {
+              return '<li><a href="' + item.href + "#" + s.id + '">' + s.label + "</a></li>";
+            }).join("") + "</ul>";
+          }
+          return row + "</li>";
+        }).join("") +
+      "</ul>" +
+      '<div class="mm-cta"><a class="btn btn--primary btn--block" href="' + SITE.registerUrl + '" target="_blank" rel="noopener">Register for the ' + SITE.invitational.dateShort.slice(-4) + " Invitational " + icon("arrow") + "</a></div>" +
+      '<p class="mm-contact">Questions? <a href="mailto:' + SITE.email + '">' + SITE.email + "</a></p>" +
+    "</div>";
+  }
+
+  /* ---------- Footer ---------- */
+  function renderFooter() {
+    var slot = document.getElementById("site-footer");
+    if (!slot) return;
+    function links(id, limit) {
+      var item = NAV.filter(function (n) { return n.id === id; })[0];
+      return item.sections.slice(0, limit || 99).map(function (s) { return '<li><a href="' + item.href + "#" + s.id + '">' + s.label + "</a></li>"; }).join("");
+    }
+    slot.outerHTML =
+      '<footer class="site-footer"><div class="container">' +
+        '<div class="footer__top">' +
+          "<div>" +
+            '<a class="footer__brand" href="index.html"><span class="footer__disc"><img src="assets/img/logo-mark.png" alt=""></span><span class="footer__name">' + SITE.fullName + "</span></a>" +
+            "<p>OSU students organizing the annual Ohio State Invitational for high school Science Olympiad teams, and supporting Science Olympiad across Ohio.</p>" +
+          "</div>" +
+          "<div><h4>Invitational</h4><ul>" + links("invitational", 5) + "</ul></div>" +
+          "<div><h4>Get Involved</h4><ul>" + links("get-involved") + '<li><a href="about.html#team">Our Team</a></li></ul></div>' +
+          '<div class="footer__contact"><h4>Contact</h4><ul>' +
+            '<li><a href="mailto:' + SITE.email + '">' + icon("mail") + SITE.email + "</a></li>" +
+            '<li><a href="' + SITE.instagram + '" target="_blank" rel="noopener">' + icon("instagram") + SITE.instagramHandle + "</a></li>" +
+            '<li><a href="contact.html">Contact form</a></li>' +
+          "</ul></div>" +
+        "</div>" +
+        '<div class="footer__bottom"><span>' + SITE.fullName + " · An OSU sponsored student organization</span><span>© " + new Date().getFullYear() + " · <a href=\"#main\">Back to top ↑</a></span></div>" +
+      "</div></footer>";
+  }
+
+  /* ---------- Prototype design panel ---------- */
+  var PALETTES = [
+    { id: "navy", name: "Navy", c: "#14294A" },
+    { id: "charcoal", name: "Charcoal", c: "#2B2F35" },
+    { id: "teal", name: "Teal", c: "#0C4E5A" },
+    { id: "plum", name: "Plum", c: "#3B1E47" }
+  ];
+  function store(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+  function renderDesignPanel() {
+    var root = document.documentElement;
+    var wrap = document.createElement("div");
+    wrap.innerHTML =
+      '<button class="design-fab" type="button" aria-expanded="false" aria-controls="designPanel">◐ Design options</button>' +
+      '<div class="design-panel" id="designPanel" hidden>' +
+        "<h5>Prototype design options</h5>" +
+        '<p class="dp-note">Only for comparing looks — this panel won\'t be on the real site. Red stays the main color; pick the second color.</p>' +
+        '<span class="dp-label">Second color</span><div class="dp-swatches">' +
+          PALETTES.map(function (p) {
+            return '<button class="dp-swatch" type="button" data-palette="' + p.id + '" aria-pressed="false"><span class="chips"><i style="background:#BA0C2F"></i><i style="background:' + p.c + '"></i></span><span>' + p.name + "</span></button>";
+          }).join("") +
+        "</div>" +
+        '<span class="dp-label">Heading font</span><div class="dp-seg">' +
+          '<button type="button" data-font="serif" aria-pressed="false" style="font-family:\'Source Serif 4\',serif">Serif</button>' +
+          '<button type="button" data-font="sans" aria-pressed="false" style="font-family:Manrope,sans-serif">Sans</button>' +
+        "</div>" +
+        '<span class="dp-label">Prototype notes</span><div class="dp-seg">' +
+          '<button type="button" data-notes="on" aria-pressed="false">Show labels</button>' +
+          '<button type="button" data-notes="off" aria-pressed="false">Hide labels</button>' +
+        "</div>" +
+      "</div>";
+    document.body.appendChild(wrap);
+    var fab = wrap.querySelector(".design-fab"), panel = wrap.querySelector(".design-panel");
+    function sync() {
+      var pal = root.getAttribute("data-palette") || "navy", font = root.getAttribute("data-font") || "serif", notes = root.classList.contains("proto-notes") ? "on" : "off";
+      wrap.querySelectorAll("[data-palette]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-palette") === pal)); });
+      wrap.querySelectorAll("[data-font]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-font") === font)); });
+      wrap.querySelectorAll("[data-notes]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-notes") === notes)); });
+    }
+    fab.addEventListener("click", function () {
+      panel.hidden = !panel.hidden; fab.setAttribute("aria-expanded", String(!panel.hidden));
+    });
+    wrap.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b || b === fab) return;
+      if (b.hasAttribute("data-palette")) { root.setAttribute("data-palette", b.getAttribute("data-palette")); store("so-palette", b.getAttribute("data-palette")); }
+      if (b.hasAttribute("data-font")) { root.setAttribute("data-font", b.getAttribute("data-font")); store("so-font", b.getAttribute("data-font")); }
+      if (b.hasAttribute("data-notes")) { var on = b.getAttribute("data-notes") === "on"; root.classList.toggle("proto-notes", on); store("so-notes", on ? "on" : "off"); }
+      sync();
+    });
+    sync();
+  }
+
+  /* ---------- Behaviors ---------- */
+  function initHeader() {
+    var header = document.getElementById("siteHeader");
+    if (!header) return;
+    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 24); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Dropdown carets (click/tap support; hover + focus handled in CSS)
+    header.querySelectorAll(".nav__caret").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var li = btn.parentElement, open = !li.classList.contains("is-open");
+        header.querySelectorAll(".nav__item.is-open").forEach(function (x) { x.classList.remove("is-open"); x.querySelector(".nav__caret").setAttribute("aria-expanded", "false"); });
+        li.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", String(open));
+      });
+    });
+    document.addEventListener("click", function () {
+      header.querySelectorAll(".nav__item.is-open").forEach(function (x) { x.classList.remove("is-open"); });
+    });
+
+    // Mobile menu
+    var toggle = header.querySelector(".menu-toggle"), menu = document.getElementById("mobileMenu"), root = document.documentElement;
+    function setMenu(open) {
+      if (open) menu.style.setProperty("--menu-top", (header.getBoundingClientRect().bottom + 56) + "px");
+      root.classList.toggle("menu-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.querySelector(".menu-toggle__text").textContent = open ? "Close" : "Menu";
+    }
+    toggle.addEventListener("click", function () { setMenu(!root.classList.contains("menu-open")); });
+    menu.querySelectorAll(".mm-row button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var sub = document.getElementById(b.getAttribute("aria-controls")), open = sub.hidden;
+        sub.hidden = !open; b.setAttribute("aria-expanded", String(open));
+      });
+    });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      setMenu(false);
+      header.querySelectorAll(".nav__item.is-open").forEach(function (x) { x.classList.remove("is-open"); });
+    });
+    window.addEventListener("resize", function () { if (window.innerWidth > 980) setMenu(false); });
+  }
+
+  function initCountdown() {
+    var el = document.querySelector("[data-countdown]");
+    if (!el) return;
+    var target = new Date(SITE.invitational.startsAt).getTime();
+    var parts = { d: el.querySelector("[data-d]"), h: el.querySelector("[data-h]"), m: el.querySelector("[data-m]"), s: el.querySelector("[data-s]") };
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function tick() {
+      var t = Math.max(0, target - Date.now());
+      parts.d.textContent = Math.floor(t / 864e5);
+      parts.h.textContent = pad(Math.floor(t / 36e5) % 24);
+      parts.m.textContent = pad(Math.floor(t / 6e4) % 60);
+      parts.s.textContent = pad(Math.floor(t / 1e3) % 60);
+    }
+    tick(); setInterval(tick, 1000);
+  }
+
+  function countUp(el) {
+    var end = parseFloat(el.getAttribute("data-count")), dur = 1400, t0 = null;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = end; return; }
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(end * eased);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function initReveals() {
+    var els = document.querySelectorAll(".reveal, .reveal-clip, [data-count]");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("is-in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("is-in");
+        if (en.target.hasAttribute("data-count")) countUp(en.target);
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  function initSubnav() {
+    var nav = document.querySelector(".subnav");
+    if (!nav || !("IntersectionObserver" in window)) return;
+    var links = nav.querySelectorAll("a");
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove("is-active"); });
+        var a = map[en.target.id];
+        if (a) { a.classList.add("is-active"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+
+  /* Build a page's section bar straight from NAV, so tabs + subtabs live in one place */
+  function renderSubnav() {
+    var slot = document.getElementById("subnav");
+    if (!slot) return;
+    var item = NAV.filter(function (n) { return n.id === page; })[0];
+    if (!item || !item.sections.length) { slot.remove(); return; }
+    slot.outerHTML = '<nav class="subnav" aria-label="' + item.label + ' sections"><div class="container"><ul>' +
+      item.sections.map(function (s) { return '<li><a href="#' + s.id + '">' + s.label + "</a></li>"; }).join("") +
+      "</ul></div></nav>";
+  }
+
+  /* Fill [data-site="key"] text from SITE, so dates/links are edited once */
+  function fillFacts() {
+    document.querySelectorAll("[data-site]").forEach(function (el) {
+      var path = el.getAttribute("data-site").split("."), v = SITE;
+      path.forEach(function (k) { v = v && v[k]; });
+      if (v != null) el.textContent = v;
+    });
+    document.querySelectorAll("[data-register]").forEach(function (a) { a.href = SITE.registerUrl; a.target = "_blank"; a.rel = "noopener"; });
+    document.querySelectorAll("[data-icon]").forEach(function (el) { el.insertAdjacentHTML("beforeend", icon(el.getAttribute("data-icon"))); });
+  }
+
+  renderHeader();
+  renderSubnav();
+  renderFooter();
+  fillFacts();
+  renderDesignPanel();
+  initHeader();
+  initCountdown();
+  initReveals();
+  initSubnav();
+})();

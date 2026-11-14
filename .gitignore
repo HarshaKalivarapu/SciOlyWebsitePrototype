@@ -1,0 +1,14 @@
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.swp
+
+# Dependencies and build output (if tooling is added later)
+node_modules/
+dist/
+
+# Local scratch / exports
+*.log
+*.tmp
