@@ -152,55 +152,87 @@
       "</div></footer>";
   }
 
-  /* ---------- Prototype design panel ---------- */
-  var PALETTES = [
-    { id: "navy", name: "Navy", c: "#14294A" },
-    { id: "charcoal", name: "Charcoal", c: "#2B2F35" },
-    { id: "teal", name: "Teal", c: "#0C4E5A" },
-    { id: "plum", name: "Plum", c: "#3B1E47" }
-  ];
-  function store(k, v) {
-    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
-  }
-  function renderDesignPanel() {
-    var root = document.documentElement;
-    var wrap = document.createElement("div");
-    wrap.innerHTML =
-      '<button class="design-fab" type="button" aria-expanded="false" aria-controls="designPanel">◐ Design options</button>' +
-      '<div class="design-panel" id="designPanel" hidden>' +
-        "<h5>Prototype design options</h5>" +
-        '<p class="dp-note">Only for comparing looks — this panel won\'t be on the real site. Red stays the main color; pick the second color.</p>' +
-        '<span class="dp-label">Second color</span><div class="dp-swatches">' +
-          PALETTES.map(function (p) {
-            return '<button class="dp-swatch" type="button" data-palette="' + p.id + '" aria-pressed="false"><span class="chips"><i style="background:#BA0C2F"></i><i style="background:' + p.c + '"></i></span><span>' + p.name + "</span></button>";
-          }).join("") +
-        "</div>" +
-        '<span class="dp-label">Heading font</span><div class="dp-seg">' +
-          '<button type="button" data-font="serif" aria-pressed="false" style="font-family:\'Source Serif 4\',serif">Serif</button>' +
-          '<button type="button" data-font="sans" aria-pressed="false" style="font-family:Manrope,sans-serif">Sans</button>' +
-        "</div>" +
-        '<span class="dp-label">Prototype notes</span><div class="dp-seg">' +
-          '<button type="button" data-notes="on" aria-pressed="false">Show labels</button>' +
-          '<button type="button" data-notes="off" aria-pressed="false">Hide labels</button>' +
-        "</div>" +
-      "</div>";
-    document.body.appendChild(wrap);
-    var fab = wrap.querySelector(".design-fab"), panel = wrap.querySelector(".design-panel");
-    function sync() {
-      var pal = root.getAttribute("data-palette") || "navy", font = root.getAttribute("data-font") || "serif", notes = root.classList.contains("proto-notes") ? "on" : "off";
-      wrap.querySelectorAll("[data-palette]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-palette") === pal)); });
-      wrap.querySelectorAll("[data-font]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-font") === font)); });
-      wrap.querySelectorAll("[data-notes]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-notes") === notes)); });
-    }
-    fab.addEventListener("click", function () {
-      panel.hidden = !panel.hidden; fab.setAttribute("aria-expanded", String(!panel.hidden));
+  /* ---------- Prototype panels (Design options + Compare options) ----------
+     The option lists live in boot.js (window.SO_OPTIONS). */
+  var HOME_ORDER = {
+    "new": ["card", "about", "impact", "paths", "gallery"],
+    "original": ["card", "paths", "about", "impact", "gallery"]
+  };
+  function applyOrder() {
+    var main = document.querySelector("main.home");
+    if (!main) return;
+    var order = HOME_ORDER[document.documentElement.getAttribute("data-order")] || HOME_ORDER["new"];
+    order.forEach(function (key) {
+      var el = main.querySelector('.home-block[data-block="' + key + '"]');
+      if (el) main.appendChild(el);
     });
-    wrap.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b || b === fab) return;
-      if (b.hasAttribute("data-palette")) { root.setAttribute("data-palette", b.getAttribute("data-palette")); store("so-palette", b.getAttribute("data-palette")); }
-      if (b.hasAttribute("data-font")) { root.setAttribute("data-font", b.getAttribute("data-font")); store("so-font", b.getAttribute("data-font")); }
-      if (b.hasAttribute("data-notes")) { var on = b.getAttribute("data-notes") === "on"; root.classList.toggle("proto-notes", on); store("so-notes", on ? "on" : "off"); }
+  }
+
+  function saveOption(key, value) {
+    try {
+      var all = JSON.parse(localStorage.getItem("so-proto") || "{}") || {};
+      all[key] = value;
+      localStorage.setItem("so-proto", JSON.stringify(all));
+    } catch (e) { /* storage unavailable: choice just won't persist */ }
+  }
+
+  function renderProtoPanels() {
+    var OPTS = window.SO_OPTIONS;
+    if (!OPTS) return;
+    var root = document.documentElement;
+
+    function control(o) {
+      var cls = o.key === "palette" ? "dp-swatches" : o.key === "font" ? "dp-fonts" : "dp-seg";
+      return '<span class="dp-label">' + o.label + '</span><div class="' + cls + '">' +
+        o.choices.map(function (c) {
+          var inner = c.label;
+          if (o.key === "palette") inner = '<span class="chips"><i style="background:#BA0C2F"></i><i style="background:' + c.swatch + '"></i></span><span>' + c.label + "</span>";
+          if (o.key === "font") inner = '<span class="dp-font-head" style="font-family:' + c.head + '">Aa ' + c.label + '</span><span class="dp-font-body" style="font-family:' + c.body + '">Body text sample</span>';
+          return '<button type="button" data-opt="' + o.key + '" data-val="' + c.v + '" aria-pressed="false"' + (o.key === "palette" ? ' class="dp-swatch"' : "") + ">" + inner + "</button>";
+        }).join("") + "</div>";
+    }
+
+    var dock = document.createElement("div");
+    dock.className = "proto-dock";
+    dock.innerHTML =
+      '<button class="design-fab" type="button" data-panel="designPanel" aria-expanded="false" aria-controls="designPanel">◐ Design options</button>' +
+      '<button class="design-fab design-fab--alt" type="button" data-panel="comparePanel" aria-expanded="false" aria-controls="comparePanel">⇄ Compare options</button>' +
+      '<div class="design-panel" id="designPanel" hidden><h5>Design options</h5>' +
+        '<p class="dp-note">Prototype only, not part of the real site. Red stays the main color.</p>' +
+        OPTS.design.map(control).join("") + "</div>" +
+      '<div class="design-panel" id="comparePanel" hidden><h5>Compare options</h5>' +
+        '<p class="dp-note">Flip between versions of the changes we\'re discussing. This list changes as we go. Defaults are my current picks.</p>' +
+        OPTS.compare.map(control).join("") +
+        '<button type="button" class="dp-reset" data-reset>Reset all to defaults</button></div>';
+    document.body.appendChild(dock);
+
+    function sync() {
+      dock.querySelectorAll("[data-opt]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(root.getAttribute("data-" + b.getAttribute("data-opt")) === b.getAttribute("data-val")));
+      });
+    }
+    dock.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.hasAttribute("data-panel")) {
+        var id = b.getAttribute("data-panel");
+        dock.querySelectorAll(".design-panel").forEach(function (p) { p.hidden = p.id === id ? !p.hidden : true; });
+        dock.querySelectorAll("[data-panel]").forEach(function (f) { f.setAttribute("aria-expanded", String(!document.getElementById(f.getAttribute("data-panel")).hidden)); });
+        return;
+      }
+      if (b.hasAttribute("data-reset")) {
+        OPTS.compare.forEach(function (o) { root.setAttribute("data-" + o.key, o.def); saveOption(o.key, o.def); });
+        applyOrder(); sync();
+        return;
+      }
+      var key = b.getAttribute("data-opt");
+      if (!key) return;
+      root.setAttribute("data-" + key, b.getAttribute("data-val"));
+      saveOption(key, b.getAttribute("data-val"));
+      if (key === "order") applyOrder();
       sync();
+      // re-reveal anything newly shown by a variant switch
+      document.querySelectorAll(".reveal, .reveal-clip").forEach(function (el) { el.classList.add("is-in"); });
     });
     sync();
   }
@@ -251,17 +283,19 @@
   }
 
   function initCountdown() {
-    var el = document.querySelector("[data-countdown]");
-    if (!el) return;
+    var els = document.querySelectorAll("[data-countdown]");
+    if (!els.length) return;
     var target = new Date(SITE.invitational.startsAt).getTime();
-    var parts = { d: el.querySelector("[data-d]"), h: el.querySelector("[data-h]"), m: el.querySelector("[data-m]"), s: el.querySelector("[data-s]") };
     function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function set(el, sel, v) { var x = el.querySelector(sel); if (x) x.textContent = v; }
     function tick() {
       var t = Math.max(0, target - Date.now());
-      parts.d.textContent = Math.floor(t / 864e5);
-      parts.h.textContent = pad(Math.floor(t / 36e5) % 24);
-      parts.m.textContent = pad(Math.floor(t / 6e4) % 60);
-      parts.s.textContent = pad(Math.floor(t / 1e3) % 60);
+      els.forEach(function (el) {
+        set(el, "[data-d]", Math.floor(t / 864e5));
+        set(el, "[data-h]", pad(Math.floor(t / 36e5) % 24));
+        set(el, "[data-m]", pad(Math.floor(t / 6e4) % 60));
+        set(el, "[data-s]", pad(Math.floor(t / 1e3) % 60));
+      });
     }
     tick(); setInterval(tick, 1000);
   }
@@ -338,7 +372,8 @@
   renderSubnav();
   renderFooter();
   fillFacts();
-  renderDesignPanel();
+  applyOrder();
+  renderProtoPanels();
   initHeader();
   initCountdown();
   initReveals();

@@ -5,130 +5,130 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Science Olympiad at Ohio State</title>
   <meta name="description" content="Science Olympiad at The Ohio State University is a student organization that hosts the annual OSU Invitational for high school Science Olympiad teams.">
-  <script>(function(){var r=document.documentElement;r.classList.add('js');try{var p=localStorage.getItem('so-palette'),f=localStorage.getItem('so-font'),n=localStorage.getItem('so-notes');if(p)r.setAttribute('data-palette',p);if(f)r.setAttribute('data-font',f);if(n!=='off')r.classList.add('proto-notes');}catch(e){r.classList.add('proto-notes');}})();</script>
+  <script src="assets/boot.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body data-page="home">
   <div id="site-header"></div>
 
-  <main id="main">
+  <main id="main" class="home">
 
-    <!-- 1. HERO -->
+    <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__media" data-img-label="Hero, wide · replace with a tournament-day crowd or awards photo">
         <img src="assets/img/hero-oval-aerial.jpg" alt="" fetchpriority="high">
       </div>
       <div class="container">
         <div class="hero__content">
-          <span class="eyebrow eyebrow--light hero-in" style="--d:.1s">Student organization · The Ohio State University</span>
-          <h1 id="hero-title" class="hero-in" style="--d:.2s">Science Olympiad at Ohio State</h1>
-          <p class="hero__lead hero-in" style="--d:.35s">We're OSU students, many of us Science Olympiad alumni, who write the tests, run the events, and host the annual Ohio State Invitational for high school teams.</p>
-          <div class="hero__actions hero-in" style="--d:.5s">
-            <a class="btn btn--primary" data-register href="#" data-icon="arrow">Register for the 2027 Invitational</a>
-            <a class="btn btn--ghost-light" href="get-involved.html">Get involved</a>
+          <h1 id="hero-title" class="hero-in" style="--d:.15s">Science Olympiad at Ohio State</h1>
+          <p class="hero__lead hero-in" style="--d:.3s">We're OSU students, many of us Science Olympiad alumni, who write the tests, run the events, and host the annual Ohio State Invitational for high school teams.</p>
+          <div class="hero__actions hero-in" style="--d:.45s">
+            <a class="btn btn--light hb-about" href="about.html" data-icon="arrow">Learn about us</a>
+            <a class="btn btn--ghost-light hb-involved" href="get-involved.html">Get involved</a>
+            <a class="hero__scroll hb-scroll" href="#invitational-card">See the 2027 Invitational <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. INVITATIONAL CARD -->
-    <div class="container">
-      <section class="event-card reveal" aria-labelledby="inv-title">
-        <div class="event-card__main">
-          <span class="eyebrow"><span><span data-site="invitational.edition">6th Annual</span> · Division C</span></span>
-          <h2 id="inv-title">The 2027 OSU Invitational</h2>
-          <p>A full-day, in-person tournament on Ohio State's campus for high school (Division C) teams, with tests written by OSU students.</p>
-          <dl class="facts">
-            <div class="fact">
-              <span class="fact__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-              <div><dt>Date</dt><dd data-site="invitational.dateLong">Saturday, January 23, 2027</dd></div>
-            </div>
-            <div class="fact">
-              <span class="fact__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-              <div><dt>Location</dt><dd>Baker Systems Engineering<br><span style="font-weight:400;color:var(--muted);font-size:15px">1971 Neil Ave, Columbus</span></dd></div>
-            </div>
-            <div class="fact">
-              <span class="fact__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
-              <div><dt>Registration fee</dt><dd>$110 per team</dd></div>
-            </div>
-            <div class="fact">
-              <span class="fact__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-              <div><dt>Team limit</dt><dd>Up to 2 teams per school</dd></div>
-            </div>
+    <!-- BLOCK: INVITATIONAL CARD (3 variants, picked in "Compare options") -->
+    <div class="home-block" data-block="card" id="invitational-card">
+
+      <!-- Variant: Centered (new) -->
+      <div class="container v v--card-centered">
+        <section class="inv-c reveal" aria-labelledby="inv-c-title">
+          <span class="inv-c__kicker"><span data-site="invitational.edition">6th Annual</span> · Division C</span>
+          <h2 id="inv-c-title">The 2027 Ohio State Invitational</h2>
+          <p class="inv-c__sub">A full-day, in-person Science Olympiad tournament on Ohio State's campus for high school teams, with every test written by OSU students.</p>
+          <dl class="inv-c__facts">
+            <div><dt>Date</dt><dd>Saturday, Jan 23, 2027</dd></div>
+            <div><dt>Location</dt><dd>Baker Systems Engineering</dd></div>
+            <div><dt>Registration</dt><dd>$110 per team</dd></div>
+            <div><dt>Team limit</dt><dd>Up to 2 per school</dd></div>
           </dl>
-        </div>
-        <div class="event-card__side">
-          <div>
-            <div class="countdown__label">Competition day in</div>
-            <div class="countdown" data-countdown role="timer" aria-label="Time until the invitational">
-              <div class="countdown__unit"><span class="countdown__num" data-d>--</span><small>Days</small></div>
-              <div class="countdown__unit"><span class="countdown__num" data-h>--</span><small>Hours</small></div>
-              <div class="countdown__unit"><span class="countdown__num" data-m>--</span><small>Min</small></div>
-              <div class="countdown__unit"><span class="countdown__num" data-s>--</span><small>Sec</small></div>
+          <div class="inv-c__foot">
+            <div class="inv-c__count" data-countdown role="timer" aria-label="Time until the invitational">
+              <span><b data-d>--</b><small>Days</small></span><i aria-hidden="true">:</i>
+              <span><b data-h>--</b><small>Hours</small></span><i aria-hidden="true">:</i>
+              <span><b data-m>--</b><small>Minutes</small></span><i aria-hidden="true">:</i>
+              <span><b data-s>--</b><small>Seconds</small></span>
+            </div>
+            <div class="inv-actions">
+              <a class="btn btn--primary" data-register href="#" data-icon="arrow">Register your team</a>
+              <a class="btn btn--outline" href="invitational.html">Full invitational details</a>
             </div>
           </div>
-          <div class="event-card__actions">
-            <a class="btn btn--primary btn--block" data-register href="#" data-icon="arrow">Register your team</a>
-            <a class="text-link" href="invitational.html" data-icon="arrow">Full invitational details</a>
+        </section>
+      </div>
+
+      <!-- Variant: Minimal (new, like the OHI/O "featured event" box) -->
+      <div class="container v v--card-minimal">
+        <section class="inv-m reveal" aria-labelledby="inv-m-title">
+          <span class="inv-m__label">Featured event</span>
+          <h2 id="inv-m-title">2027 Ohio State Invitational</h2>
+          <p class="inv-m__meta">Saturday, January 23, 2027 <span aria-hidden="true">|</span> Baker Systems Engineering</p>
+          <p class="inv-m__meta2">Division C · $110 per team · Up to 2 teams per school</p>
+          <p class="inv-m__days" data-countdown><b data-d>--</b> days to go</p>
+          <div class="inv-actions">
+            <a class="btn btn--primary" data-register href="#" data-icon="arrow">Register your team</a>
+            <a class="text-link" href="invitational.html" data-icon="arrow">Full details</a>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
+
+      <!-- Variant: Original (split card) -->
+      <div class="container v v--card-original">
+        <section class="event-card reveal" aria-labelledby="inv-title">
+          <div class="event-card__main">
+            <span class="eyebrow"><span><span data-site="invitational.edition">6th Annual</span> · Division C</span></span>
+            <h2 id="inv-title">The 2027 OSU Invitational</h2>
+            <p>A full-day, in-person tournament on Ohio State's campus for high school (Division C) teams, with tests written by OSU students.</p>
+            <dl class="facts">
+              <div class="fact">
+                <span class="fact__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+                <div><dt>Date</dt><dd data-site="invitational.dateLong">Saturday, January 23, 2027</dd></div>
+              </div>
+              <div class="fact">
+                <span class="fact__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                <div><dt>Location</dt><dd>Baker Systems Engineering<br><span style="font-weight:400;color:var(--muted);font-size:15px">1971 Neil Ave, Columbus</span></dd></div>
+              </div>
+              <div class="fact">
+                <span class="fact__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+                <div><dt>Registration fee</dt><dd>$110 per team</dd></div>
+              </div>
+              <div class="fact">
+                <span class="fact__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                <div><dt>Team limit</dt><dd>Up to 2 teams per school</dd></div>
+              </div>
+            </dl>
+          </div>
+          <div class="event-card__side">
+            <div>
+              <div class="countdown__label">Competition day in</div>
+              <div class="countdown" data-countdown role="timer" aria-label="Time until the invitational">
+                <div class="countdown__unit"><span class="countdown__num" data-d>--</span><small>Days</small></div>
+                <div class="countdown__unit"><span class="countdown__num" data-h>--</span><small>Hours</small></div>
+                <div class="countdown__unit"><span class="countdown__num" data-m>--</span><small>Min</small></div>
+                <div class="countdown__unit"><span class="countdown__num" data-s>--</span><small>Sec</small></div>
+              </div>
+            </div>
+            <div class="event-card__actions">
+              <a class="btn btn--primary btn--block" data-register href="#" data-icon="arrow">Register your team</a>
+              <a class="text-link" href="invitational.html" data-icon="arrow">Full invitational details</a>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
 
-    <!-- 3. FIND YOUR WAY -->
-    <section class="section" aria-labelledby="paths-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Start here</span>
-          <h2 id="paths-title">Find what you're looking for</h2>
-          <p>Whether you're bringing a team, studying at Ohio State, or lending a hand on tournament day.</p>
-        </div>
-        <div class="paths">
-          <article class="path-card reveal" style="--d:0s">
-            <div class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg></div>
-            <div class="path-card__who">Coaches &amp; teams</div>
-            <h3>Bring a team to the Invitational</h3>
-            <p>Registration, event-day logistics, this season's events, and past tests to practice with.</p>
-            <ul>
-              <li><a class="text-link" href="invitational.html#overview" data-icon="arrow">How to register</a></li>
-              <li><a class="text-link" href="invitational.html#event-day" data-icon="arrow">Event-day details</a></li>
-              <li><a class="text-link" href="invitational.html#faq" data-icon="arrow">Coach FAQ</a></li>
-            </ul>
-          </article>
-          <article class="path-card reveal" style="--d:.12s">
-            <div class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-            <div class="path-card__who">OSU students</div>
-            <h3>Join the club</h3>
-            <p>Write tests, plan the tournament, and stay close to the competition you grew up with. Experience helps, but isn't required.</p>
-            <ul>
-              <li><a class="text-link" href="get-involved.html#join" data-icon="arrow">Committees &amp; membership</a></li>
-              <li><a class="text-link" href="about.html#team" data-icon="arrow">Meet the officers</a></li>
-              <li><a class="text-link" href="get-involved.html#faq" data-icon="arrow">Student FAQ</a></li>
-            </ul>
-          </article>
-          <article class="path-card reveal" style="--d:.24s">
-            <div class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
-            <div class="path-card__who">Volunteers</div>
-            <h3>Help on tournament day</h3>
-            <p>Supervise an event, proctor a test, or help teams find their way, at our invitational and at the Ohio State Tournament.</p>
-            <ul>
-              <li><a class="text-link" href="get-involved.html#volunteer" data-icon="arrow">Volunteer roles</a></li>
-              <li><a class="text-link" href="get-involved.html#volunteer" data-icon="arrow">Become an event supervisor</a></li>
-              <li><a class="text-link" href="contact.html" data-icon="arrow">Ask us a question</a></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. ABOUT SNIPPET -->
-    <section class="section" style="padding-top:0" aria-labelledby="about-title">
+    <!-- BLOCK: WHO WE ARE -->
+    <section class="section home-block" data-block="about" aria-labelledby="about-title">
       <div class="container split">
         <div class="framed reveal-clip" data-img-label="About, 4:3 · replace with a club group photo">
-          <img src="assets/img/about-thompson.jpg" alt="Thompson Library on Ohio State's campus" loading="lazy">
+          <img src="assets/img/about-thompson.jpg" alt="Thompson Library on Ohio State's campus">
         </div>
         <div class="reveal" style="--d:.15s">
           <span class="eyebrow">Who we are</span>
@@ -144,8 +144,8 @@
       </div>
     </section>
 
-    <!-- 5. IMPACT -->
-    <section class="impact" aria-labelledby="impact-title">
+    <!-- BLOCK: IMPACT -->
+    <section class="impact home-block" data-block="impact" aria-labelledby="impact-title">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow eyebrow--light">Our impact</span>
@@ -160,8 +160,109 @@
       </div>
     </section>
 
-    <!-- 6. GALLERY -->
-    <section class="section" aria-labelledby="gallery-title">
+    <!-- BLOCK: FIND YOUR WAY (4 variants) -->
+    <section class="section home-block" data-block="paths" aria-labelledby="paths-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Start here</span>
+          <h2 id="paths-title">Find what you're looking for</h2>
+          <p>Whether you're bringing a team, studying at Ohio State, or lending a hand on tournament day.</p>
+        </div>
+
+        <!-- Variant: Columns (new) -->
+        <div class="v v--paths-columns">
+          <div class="paths-cols">
+            <div class="pc reveal" style="--d:0s">
+              <span class="pc__who">Coaches &amp; teams</span>
+              <h3>Bring a team to the Invitational</h3>
+              <p>Registration, event-day logistics, this season's events, and past tests to practice with.</p>
+              <a class="text-link" href="invitational.html" data-icon="arrow">Invitational details</a>
+            </div>
+            <div class="pc reveal" style="--d:.1s">
+              <span class="pc__who">OSU students</span>
+              <h3>Join the club</h3>
+              <p>Write tests, plan the tournament, and stay close to the competition you grew up with. Experience helps, but isn't required.</p>
+              <a class="text-link" href="get-involved.html#join" data-icon="arrow">Committees &amp; membership</a>
+            </div>
+            <div class="pc reveal" style="--d:.2s">
+              <span class="pc__who">Volunteers</span>
+              <h3>Help on tournament day</h3>
+              <p>Supervise an event, proctor a test, or help teams find their way, at our invitational and at the Ohio State Tournament.</p>
+              <a class="text-link" href="get-involved.html#volunteer" data-icon="arrow">Volunteer roles</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variant: Photo tiles (new) -->
+        <div class="v v--paths-photo">
+          <div class="paths-photo">
+            <a class="pt reveal" style="--d:0s" href="invitational.html" data-img-label="Tall · e.g. a team at a build event">
+              <img src="assets/img/page-oval-path.jpg" alt="" loading="lazy">
+              <span class="pt__body"><span class="pt__who">Coaches &amp; teams</span><span class="pt__title">Bring a team to the Invitational</span><span class="pt__link">Invitational details <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
+            </a>
+            <a class="pt reveal" style="--d:.1s" href="get-involved.html#join" data-img-label="Tall · e.g. members at a meeting">
+              <img src="assets/img/page-thompson-dome.jpg" alt="" loading="lazy">
+              <span class="pt__body"><span class="pt__who">OSU students</span><span class="pt__title">Join the club</span><span class="pt__link">Committees &amp; membership <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
+            </a>
+            <a class="pt reveal" style="--d:.2s" href="get-involved.html#volunteer" data-img-label="Tall · e.g. volunteers in matching shirts">
+              <img src="assets/img/photo-university-hall.jpg" alt="" loading="lazy">
+              <span class="pt__body"><span class="pt__who">Volunteers</span><span class="pt__title">Help on tournament day</span><span class="pt__link">Volunteer roles <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Variant: Simple links (new, like ohso.osu.edu "Information for") -->
+        <div class="v v--paths-simple">
+          <div class="paths-simple">
+            <a class="ps reveal" style="--d:0s" href="invitational.html"><strong>Coaches &amp; Teams</strong><span>Registration, event day, past tests</span></a>
+            <a class="ps reveal" style="--d:.1s" href="get-involved.html#join"><strong>OSU Students</strong><span>Join a committee or write tests</span></a>
+            <a class="ps reveal" style="--d:.2s" href="get-involved.html#volunteer"><strong>Volunteers</strong><span>Help run a tournament day</span></a>
+          </div>
+        </div>
+
+        <!-- Variant: Original (icon cards) -->
+        <div class="v v--paths-original">
+          <div class="paths">
+            <article class="path-card reveal" style="--d:0s">
+              <div class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg></div>
+              <div class="path-card__who">Coaches &amp; teams</div>
+              <h3>Bring a team to the Invitational</h3>
+              <p>Registration, event-day logistics, this season's events, and past tests to practice with.</p>
+              <ul>
+                <li><a class="text-link" href="invitational.html#overview" data-icon="arrow">How to register</a></li>
+                <li><a class="text-link" href="invitational.html#event-day" data-icon="arrow">Event-day details</a></li>
+                <li><a class="text-link" href="invitational.html#faq" data-icon="arrow">Coach FAQ</a></li>
+              </ul>
+            </article>
+            <article class="path-card reveal" style="--d:.12s">
+              <div class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+              <div class="path-card__who">OSU students</div>
+              <h3>Join the club</h3>
+              <p>Write tests, plan the tournament, and stay close to the competition you grew up with. Experience helps, but isn't required.</p>
+              <ul>
+                <li><a class="text-link" href="get-involved.html#join" data-icon="arrow">Committees &amp; membership</a></li>
+                <li><a class="text-link" href="about.html#team" data-icon="arrow">Meet the officers</a></li>
+                <li><a class="text-link" href="get-involved.html#faq" data-icon="arrow">Student FAQ</a></li>
+              </ul>
+            </article>
+            <article class="path-card reveal" style="--d:.24s">
+              <div class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+              <div class="path-card__who">Volunteers</div>
+              <h3>Help on tournament day</h3>
+              <p>Supervise an event, proctor a test, or help teams find their way, at our invitational and at the Ohio State Tournament.</p>
+              <ul>
+                <li><a class="text-link" href="get-involved.html#volunteer" data-icon="arrow">Volunteer roles</a></li>
+                <li><a class="text-link" href="get-involved.html#volunteer" data-icon="arrow">Become an event supervisor</a></li>
+                <li><a class="text-link" href="contact.html" data-icon="arrow">Ask us a question</a></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK: GALLERY -->
+    <section class="section home-block" data-block="gallery" aria-labelledby="gallery-title">
       <div class="container">
         <div class="section-head section-head--row reveal">
           <div>
