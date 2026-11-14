@@ -152,22 +152,9 @@
       "</div></footer>";
   }
 
-  /* ---------- Prototype panels (Design options + Compare options) ----------
-     The option lists live in boot.js (window.SO_OPTIONS). */
-  var HOME_ORDER = {
-    "new": ["card", "about", "impact", "paths", "gallery"],
-    "original": ["card", "paths", "about", "impact", "gallery"]
-  };
-  function applyOrder() {
-    var main = document.querySelector("main.home");
-    if (!main) return;
-    var order = HOME_ORDER[document.documentElement.getAttribute("data-order")] || HOME_ORDER["new"];
-    order.forEach(function (key) {
-      var el = main.querySelector('.home-block[data-block="' + key + '"]');
-      if (el) main.appendChild(el);
-    });
-  }
-
+  /* ---------- Prototype panels ----------
+     Design options + Compare options (bottom left), Undecided (bottom right).
+     The option lists live in boot.js (window.SO_OPTIONS). None of this ships. */
   function saveOption(key, value) {
     try {
       var all = JSON.parse(localStorage.getItem("so-proto") || "{}") || {};
@@ -180,6 +167,14 @@
     var OPTS = window.SO_OPTIONS;
     if (!OPTS) return;
     var root = document.documentElement;
+    var PANELS = [
+      { id: "designPanel", side: "left", fab: "◐ Design options", fabClass: "", title: "Design options",
+        note: "Prototype only, not part of the real site. Red stays the main color.", opts: OPTS.design },
+      { id: "comparePanel", side: "left", fab: "⇄ Compare options", fabClass: "design-fab--alt", title: "Compare options",
+        note: "Flip between versions of the changes we're discussing. This list changes as we go. Defaults are my current picks.", opts: OPTS.compare, reset: true },
+      { id: "undecidedPanel", side: "right", fab: "? Undecided", fabClass: "design-fab--undecided", title: "Undecided",
+        note: "Calls that could go either way. We'll settle these later, maybe with the team.", opts: OPTS.undecided, reset: true }
+    ];
 
     function control(o) {
       var cls = o.key === "palette" ? "dp-swatches" : o.key === "font" ? "dp-fonts" : "dp-seg";
@@ -192,48 +187,56 @@
         }).join("") + "</div>";
     }
 
-    var dock = document.createElement("div");
-    dock.className = "proto-dock";
-    dock.innerHTML =
-      '<button class="design-fab" type="button" data-panel="designPanel" aria-expanded="false" aria-controls="designPanel">◐ Design options</button>' +
-      '<button class="design-fab design-fab--alt" type="button" data-panel="comparePanel" aria-expanded="false" aria-controls="comparePanel">⇄ Compare options</button>' +
-      '<div class="design-panel" id="designPanel" hidden><h5>Design options</h5>' +
-        '<p class="dp-note">Prototype only, not part of the real site. Red stays the main color.</p>' +
-        OPTS.design.map(control).join("") + "</div>" +
-      '<div class="design-panel" id="comparePanel" hidden><h5>Compare options</h5>' +
-        '<p class="dp-note">Flip between versions of the changes we\'re discussing. This list changes as we go. Defaults are my current picks.</p>' +
-        OPTS.compare.map(control).join("") +
-        '<button type="button" class="dp-reset" data-reset>Reset all to defaults</button></div>';
-    document.body.appendChild(dock);
+    var docks = {};
+    ["left", "right"].forEach(function (side) {
+      var d = document.createElement("div");
+      d.className = "proto-dock" + (side === "right" ? " proto-dock--right" : "");
+      docks[side] = d;
+    });
+    PANELS.forEach(function (p) {
+      var dock = docks[p.side];
+      dock.insertAdjacentHTML("beforeend",
+        '<button class="design-fab ' + p.fabClass + '" type="button" data-panel="' + p.id + '" aria-expanded="false" aria-controls="' + p.id + '">' + p.fab + "</button>");
+    });
+    PANELS.forEach(function (p) {
+      docks[p.side].insertAdjacentHTML("beforeend",
+        '<div class="design-panel" id="' + p.id + '" hidden><h5>' + p.title + '</h5><p class="dp-note">' + p.note + "</p>" +
+        p.opts.map(control).join("") +
+        (p.reset ? '<button type="button" class="dp-reset" data-reset="' + p.id + '">Reset these to defaults</button>' : "") + "</div>");
+    });
+    document.body.appendChild(docks.left);
+    document.body.appendChild(docks.right);
 
     function sync() {
-      dock.querySelectorAll("[data-opt]").forEach(function (b) {
+      document.querySelectorAll(".proto-dock [data-opt]").forEach(function (b) {
         b.setAttribute("aria-pressed", String(root.getAttribute("data-" + b.getAttribute("data-opt")) === b.getAttribute("data-val")));
       });
     }
-    dock.addEventListener("click", function (e) {
+    function onClick(e) {
       var b = e.target.closest("button");
       if (!b) return;
       if (b.hasAttribute("data-panel")) {
         var id = b.getAttribute("data-panel");
-        dock.querySelectorAll(".design-panel").forEach(function (p) { p.hidden = p.id === id ? !p.hidden : true; });
-        dock.querySelectorAll("[data-panel]").forEach(function (f) { f.setAttribute("aria-expanded", String(!document.getElementById(f.getAttribute("data-panel")).hidden)); });
+        document.querySelectorAll(".proto-dock .design-panel").forEach(function (p) { p.hidden = p.id === id ? !p.hidden : true; });
+        document.querySelectorAll(".proto-dock [data-panel]").forEach(function (f) { f.setAttribute("aria-expanded", String(!document.getElementById(f.getAttribute("data-panel")).hidden)); });
         return;
       }
       if (b.hasAttribute("data-reset")) {
-        OPTS.compare.forEach(function (o) { root.setAttribute("data-" + o.key, o.def); saveOption(o.key, o.def); });
-        applyOrder(); sync();
+        var panel = PANELS.filter(function (p) { return p.id === b.getAttribute("data-reset"); })[0];
+        panel.opts.forEach(function (o) { root.setAttribute("data-" + o.key, o.def); saveOption(o.key, o.def); });
+        sync();
         return;
       }
       var key = b.getAttribute("data-opt");
       if (!key) return;
       root.setAttribute("data-" + key, b.getAttribute("data-val"));
       saveOption(key, b.getAttribute("data-val"));
-      if (key === "order") applyOrder();
       sync();
-      // re-reveal anything newly shown by a variant switch
+      // reveal anything newly shown by a variant switch
       document.querySelectorAll(".reveal, .reveal-clip").forEach(function (el) { el.classList.add("is-in"); });
-    });
+    }
+    docks.left.addEventListener("click", onClick);
+    docks.right.addEventListener("click", onClick);
     sync();
   }
 
@@ -372,7 +375,6 @@
   renderSubnav();
   renderFooter();
   fillFacts();
-  applyOrder();
   renderProtoPanels();
   initHeader();
   initCountdown();

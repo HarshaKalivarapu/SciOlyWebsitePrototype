@@ -32,30 +32,21 @@
     /* "Compare options" panel: old vs new versions of specific changes.
        This list changes as the design evolves. */
     compare: [
+      { key: "nav", label: "Top bar tab spacing", def: "roomy", choices: [
+        { v: "roomy", label: "Roomier" }, { v: "roomiest", label: "Even roomier" }
+      ]},
+      { key: "dots", label: "Impact dots", def: "medium", choices: [
+        { v: "medium", label: "Medium" }, { v: "bold", label: "Bold" }
+      ]}
+    ],
+    /* "Undecided" panel (bottom right): calls that could go either way.
+       A short list we add to gradually. */
+    undecided: [
       { key: "hero", label: "Hero buttons", def: "about", choices: [
-        { v: "about", label: "About + Get involved" }, { v: "involved", label: "Get involved only" },
-        { v: "scroll", label: "Scroll hint" }, { v: "none", label: "None" }
-      ]},
-      { key: "order", label: "Home section order", def: "new", choices: [
-        { v: "new", label: "Card › About › Impact › Start here › Gallery" },
-        { v: "original", label: "Original" }
-      ]},
-      { key: "card", label: "Invitational card", def: "centered", choices: [
-        { v: "centered", label: "Centered" }, { v: "minimal", label: "Minimal" }, { v: "original", label: "Original" }
+        { v: "about", label: "About + Get involved" }, { v: "none", label: "None" }, { v: "scroll", label: "Scroll hint" }
       ]},
       { key: "paths", label: "“Start here” section", def: "columns", choices: [
-        { v: "columns", label: "Columns" }, { v: "photo", label: "Photo tiles" },
-        { v: "simple", label: "Simple links" }, { v: "original", label: "Original" }
-      ]},
-      { key: "nav", label: "Top bar tabs", def: "roomy", choices: [
-        { v: "roomy", label: "Roomier" }, { v: "spread", label: "Spread out" }, { v: "compact", label: "Original" }
-      ]},
-      { key: "dd", label: "Dropdown border", def: "around", choices: [
-        { v: "around", label: "All around" }, { v: "topbottom", label: "Top + bottom" },
-        { v: "gray", label: "Gray outline" }, { v: "top", label: "Original (top)" }
-      ]},
-      { key: "dots", label: "Impact dots", def: "drift", choices: [
-        { v: "drift", label: "Drifting" }, { v: "still", label: "Still" }
+        { v: "columns", label: "Columns" }, { v: "photo", label: "Photo tiles (needs real photos)" }
       ]}
     ]
   };
@@ -64,7 +55,7 @@
   var root = document.documentElement, saved = {};
   root.classList.add("js");
   try { saved = JSON.parse(localStorage.getItem("so-proto") || "{}") || {}; } catch (e) { saved = {}; }
-  OPTIONS.design.concat(OPTIONS.compare).forEach(function (o) {
+  OPTIONS.design.concat(OPTIONS.compare, OPTIONS.undecided).forEach(function (o) {
     var v = saved[o.key];
     var ok = o.choices.some(function (c) { return c.v === v; });
     root.setAttribute("data-" + o.key, ok ? v : o.def);
