@@ -1,0 +1,42 @@
+/* What We Do (about-what-we-do.html) — page-only styles, prefix wd- */
+
+/* Alternating photo / text rows (Divi: one row per activity, Image module + Text column;
+   every other row puts the image in the right column) */
+.wd-row { align-items: center; }
+.wd-row + .wd-row { margin-top: 112px; }
+.wd-row h3 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 14px; }
+.wd-num { display: block; margin-bottom: 14px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.wd-row .checklist { margin: 24px 0 28px; }
+.wd-row .checklist .placeholder-note { margin: 0 0 0 6px; }
+.wd-kv { margin: 26px 0 30px; }
+.wd-kv dd { font-size: 17px; }
+.wd-note { font-size: 15.5px !important; margin: -12px 0 24px; }
+.wd-links { display: flex; flex-wrap: wrap; gap: 14px 32px; }
+
+/* Flipped rows: photo on the right, frame offset mirrored */
+@media (min-width: 981px) {
+  .wd-row--flip > .framed { order: 2; margin: 0 22px 22px 0; }
+  .wd-row--flip > .framed::before { transform: translate(22px, 22px); }
+  .js .wd-row--flip > .reveal-clip.is-in::before { transform: translate(22px, 22px); }
+  .js .wd-row--flip > .reveal-clip img { clip-path: inset(0 0 0 100%); }
+  .js .wd-row--flip > .reveal-clip.is-in img { clip-path: inset(0 0 0 0); }
+}
+
+/* "Needs confirmation" note (Divi: Text module with this class; delete once confirmed) */
+.wd-confirm { margin: 6px 0 26px; background: #FFF7DD; border-left-color: #D9A400; }
+.wd-confirm strong { color: #5C4200; }
+.wd-confirm p { color: #5C4200 !important; font-size: 15.5px !important; }
+
+/* Season steps: a small "when" label above each title */
+.wd-when { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.wd-when .placeholder-note { margin: -6px 0 -6px 6px; text-transform: none; letter-spacing: .03em; }
+
+@media (max-width: 980px) {
+  .wd-row { gap: 40px; }
+  .wd-row .framed { max-width: 620px; }
+  .wd-row + .wd-row { margin-top: 88px; }
+}
+@media (max-width: 640px) {
+  .wd-row + .wd-row { margin-top: 72px; }
+  .wd-row .btn-duo .btn { width: 100%; justify-content: center; }
+}

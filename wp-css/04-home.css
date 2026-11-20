@@ -1,0 +1,420 @@
+/* ----- wp-css/04-home.css START (Phase 4: Home page, plus the paired buttons, text links,
+   split rows and stat counters that inner pages reuse) -----
+   Paste: Admin > Appearance > Custom CSS, between the NEW SITE CSS START/END markers,
+   right after the line "03-header-footer.css END" and before 05-blocks.css.
+   To update it later, replace everything from this START line down to the matching END line.
+
+   Fence: every selector starts with body:has(.so-header).
+   Colors and fonts: the custom properties at the top of 02-base.css (--so-red, --so-second ...).
+   Breakpoints match Divi: tablet 980px and narrower, phone 767px and narrower
+   (the prototype used 640px for phones).
+
+   Needs 05-blocks.css too (pasted in the same step of phase-4.md): Home uses its
+   so-section-head, so-checklist, so-framed and so-stats rules. This file only adds what
+   those don't cover, so nothing here repeats 05-blocks.css.
+
+   Classes (Advanced > Attributes > class) and where they go:
+     so-btn-duo + so-btn-duo--dark / --light .. Column holding exactly 2 Button modules
+     so-text-link ............................. Text module whose link gets an arrow
+     so-split ................................. Row: image column + text column
+     so-stat--th / so-stat--plus .............. Number Counter: adds "th" / "+" after the number
+     so-hero .................................. Hero section
+     so-inv-c ................................. Invitational card section
+     so-inv-c__facts .......................... Card row with the 3 facts (3 columns)
+     so-countdown ............................. Countdown Timer module
+     so-impact ................................ Impact section (drifting dots)
+     so-paths-cols ............................ "Start here" row (3 columns)
+     so-section-head--row ..................... Heading row with a link on the right (2 columns)
+     so-mosaic / so-mosaic__cap ............... Gallery row (4 columns) / caption Text module
+   ------------------------------------------------------------------------------------ */
+
+/* ---------- 1. Shared: the arrow icon (same shape as the prototype's) ---------- */
+body:has(.so-header) {
+  --so-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
+}
+
+/* ---------- 2. Shared: paired buttons (column class so-btn-duo + --dark or --light) ----------
+   The first button is "active" (filled, with the arrow). Hovering or focusing the other one
+   hands the fill and the arrow to it. #page-container and !important are needed because
+   Divi prints button colors from the presets with an ID selector and !important. */
+body:has(.so-header) .so-btn-duo {
+  display: flex; flex-direction: row;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 14px;
+}
+body:has(.so-header) .so-btn-duo > .et_pb_button_module_wrapper { margin: 0; }
+
+body:has(.so-header) #page-container .et_pb_section .so-btn-duo .et_pb_button,
+body:has(.so-header) #page-container .et_pb_section .so-btn-duo .et_pb_button:hover {
+  display: inline-flex; flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px !important;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+/* Our own arrow replaces Divi's icon in the pair, so it can be hidden on the inactive button */
+body:has(.so-header) #page-container .et_pb_section .so-btn-duo .et_pb_button::after {
+  content: "" !important;
+  display: inline-block !important;
+  position: static !important;
+  transform: none; /* Divi lifts its icon by half its height (meant for an absolute icon) */
+  flex: none;
+  width: 0;
+  height: 1em;
+  margin: 0 0 0 -10px !important;
+  opacity: 0 !important;
+  font-size: inherit !important;
+  line-height: 1;
+  color: inherit !important;
+  background-color: currentColor;
+  -webkit-mask: var(--so-arrow) center / 1em 1em no-repeat;
+  mask: var(--so-arrow) center / 1em 1em no-repeat;
+  transition: width .25s var(--so-ease), opacity .2s, margin .25s var(--so-ease), translate .25s var(--so-ease);
+}
+/* "active" = the first button while the second isn't hovered, or the second while hovered */
+body:has(.so-header) #page-container .et_pb_section .so-btn-duo:not(:has(> .et_pb_button_module_wrapper:not(:first-of-type) .et_pb_button:is(:hover, :focus-visible))) > .et_pb_button_module_wrapper:first-of-type .et_pb_button::after,
+body:has(.so-header) #page-container .et_pb_section .so-btn-duo > .et_pb_button_module_wrapper:not(:first-of-type) .et_pb_button:is(:hover, :focus-visible)::after {
+  width: 1em;
+  margin-left: 0 !important;
+  opacity: 1 !important;
+}
+
+/* On a dark background (hero, closing bands): white outline; active = white fill */
+body:has(.so-header) #page-container .et_pb_section .so-btn-duo--dark .et_pb_button {
+  background-color: transparent !important;
+  border-color: rgba(255, 255, 255, .75) !important;
+  color: #fff !important;
+}
+body:has(.so-header) #page-container .et_pb_section .so-btn-duo--dark:not(:has(> .et_pb_button_module_wrapper:not(:first-of-type) .et_pb_button:is(:hover, :focus-visible))) > .et_pb_button_module_wrapper:first-of-type .et_pb_button,
+body:has(.so-header) #page-container .et_pb_section .so-btn-duo--dark > .et_pb_button_module_wrapper:not(:first-of-type) .et_pb_button:is(:hover, :focus-visible) {
+  background-color: #fff !important;
+  border-color: #fff !important;
+  color: var(--so-ink) !important;
+}
+
+/* On a light background (cards): dark outline; active = red fill */
+body:has(.so-header) #page-container .et_pb_section .so-btn-duo--light .et_pb_button {
+  background-color: transparent !important;
+  border-color: var(--so-ink) !important;
+  color: var(--so-ink) !important;
+}
+body:has(.so-header) #page-container .et_pb_section .so-btn-duo--light:not(:has(> .et_pb_button_module_wrapper:not(:first-of-type) .et_pb_button:is(:hover, :focus-visible))) > .et_pb_button_module_wrapper:first-of-type .et_pb_button,
+body:has(.so-header) #page-container .et_pb_section .so-btn-duo--light > .et_pb_button_module_wrapper:not(:first-of-type) .et_pb_button:is(:hover, :focus-visible) {
+  background-color: var(--so-red) !important;
+  border-color: var(--so-red) !important;
+  color: #fff !important;
+}
+
+@media (max-width: 767px) {
+  body:has(.so-header) .so-btn-duo > .et_pb_button_module_wrapper { flex: 1 1 100%; }
+  body:has(.so-header) #page-container .et_pb_section .so-btn-duo .et_pb_button { width: 100%; justify-content: center; }
+}
+
+/* ---------- 3. Shared: text link with an arrow (Text module so-text-link) ----------
+   02-base.css already makes links in Text modules red, semi-bold, underlined on hover. */
+body:has(.so-header) .so-text-link a {
+  display: inline-flex; flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+body:has(.so-header) .so-text-link a:hover { text-underline-offset: 4px; }
+body:has(.so-header) .so-text-link a::after {
+  content: "";
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask: var(--so-arrow) center / 1em 1em no-repeat;
+  mask: var(--so-arrow) center / 1em 1em no-repeat;
+  transition: translate .25s var(--so-ease);
+}
+body:has(.so-header) .so-text-link a:hover::after { translate: 4px 0; }
+
+/* ---------- 4. Rows laid out by this file ----------
+   Divi's own column widths and gutters are switched off in these rows, and Divi's clearfix
+   (an empty ::after) is removed so it doesn't take a grid cell. */
+body:has(.so-header) .et_pb_row:is(.so-split, .so-paths-cols, .so-mosaic, .so-inv-c__facts, .so-section-head--row)::after {
+  display: none;
+}
+body:has(.so-header) .et_pb_row:is(.so-split, .so-paths-cols, .so-mosaic, .so-inv-c__facts, .so-section-head--row) > .et_pb_column {
+  float: none;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* Image + text (Row so-split): 2 equal columns, 80px apart, centered; stacked on tablet/phone */
+body:has(.so-header) .et_pb_row.so-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 80px;
+  align-items: center;
+}
+@media (max-width: 1100px) {
+  body:has(.so-header) .et_pb_row.so-split { gap: 56px; }
+}
+@media (max-width: 980px) {
+  body:has(.so-header) .et_pb_row.so-split { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Heading row with a link or buttons on the right (Row so-section-head so-section-head--row) */
+body:has(.so-header) .et_pb_row.so-section-head--row {
+  display: flex; flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* ---------- 5. Shared: Number Counters in so-stats (05-blocks.css does the grid) ---------- */
+body:has(.so-header) .so-stats { column-gap: 0; }
+body:has(.so-header) .so-stats .et_pb_number_counter { text-align: left; }
+body:has(.so-header) .so-stats .et_pb_number_counter .percent { height: auto; margin: 0; }
+body:has(.so-header) .so-stats .et_pb_number_counter .percent p { font-variant-numeric: tabular-nums; }
+body:has(.so-header) .so-stats .et_pb_number_counter :is(.title, h3, h4) { margin: 12px 0 0; padding: 0; }
+/* Suffix after the number: keep Percent Sign OFF and add the class */
+body:has(.so-header) :is(.so-stat--th, .so-stat--plus) .percent p::after {
+  position: relative;
+  top: .25em;
+  margin-left: 2px;
+  vertical-align: top;
+  font-size: .45em;
+  color: var(--so-red);
+}
+body:has(.so-header) .so-stat--th .percent p::after { content: "th"; }
+body:has(.so-header) .so-stat--plus .percent p::after { content: "+"; }
+/* Stats on a dark section (Home impact band): white numbers, no top rule, faint dividers.
+   !important beats the New - Stat preset colors and 02-base.css's white headings. */
+body:has(.so-header) .so-section-dark .so-stats { padding-top: 0; border-top: 0; }
+body:has(.so-header) .so-section-dark .so-stats > .et_pb_module { border-left-color: rgba(255, 255, 255, .2); }
+body:has(.so-header) .so-section-dark .so-stats .et_pb_number_counter .percent p { color: #fff !important; }
+body:has(.so-header) .so-section-dark .so-stats .et_pb_number_counter :is(.title, h3, h4) { color: rgba(255, 255, 255, .8) !important; }
+body:has(.so-header) .so-section-dark :is(.so-stat--th, .so-stat--plus) .percent p::after { color: color-mix(in srgb, var(--so-red) 55%, white); }
+
+/* ---------- 6. Home: hero (Section so-hero, New - Section Dark preset) ----------
+   The photo is the section's background image (Divi setting). Here: a copy of it that slowly
+   zooms out (::before), the charcoal fade over it (::after), and vertical centering. */
+body:has(.so-header) .so-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+body:has(.so-header) .so-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center 60%;
+  background-repeat: no-repeat;
+  animation: so-kenburns 16s var(--so-ease) both;
+}
+body:has(.so-header) .so-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--so-second) 92%, transparent) 0%, color-mix(in srgb, var(--so-second) 62%, transparent) 46%, color-mix(in srgb, var(--so-second) 10%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--so-second) 55%, transparent) 0%, transparent 40%);
+}
+@keyframes so-kenburns { from { transform: scale(1.1); } to { transform: scale(1); } }
+body:has(.so-header) .so-hero h1 { margin-bottom: 22px; }
+/* The lead line is a little brighter than other text on dark (02-base.css sets 80%) */
+body:has(.so-header) .so-hero .et_pb_text,
+body:has(.so-header) .so-hero .et_pb_text :is(.et_pb_text_inner, p) { color: rgba(255, 255, 255, .9) !important; }
+
+/* ---------- 7. Home: invitational card (Section so-inv-c, a global Library item) ----------
+   The section itself is the white card. It overlaps the hero by 120px. */
+body:has(.so-header) .so-inv-c {
+  position: relative;
+  z-index: 5;
+  width: min(100% - 48px, 1000px);
+  margin: -120px auto 0;
+  padding: 0;
+  background-color: var(--so-white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(16, 24, 40, .06), 0 30px 60px -28px rgba(16, 24, 40, .35);
+}
+body:has(.so-header) .so-inv-c > .et_pb_row { width: 100%; max-width: none; }
+body:has(.so-header) .so-inv-c .et_pb_module,
+body:has(.so-header) .so-inv-c .et_pb_module :is(h1, h2, h3, h4, p) { text-align: center; }
+body:has(.so-header) .so-inv-c h2 { margin-bottom: 14px; }
+body:has(.so-header) .so-inv-c .so-btn-duo { justify-content: center; }
+
+/* The three facts (Row so-inv-c__facts, 3 columns) */
+body:has(.so-header) .et_pb_row.so-inv-c__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--so-line);
+}
+body:has(.so-header) .so-inv-c__facts > .et_pb_column { padding: 24px 16px; }
+body:has(.so-header) .so-inv-c__facts > .et_pb_column + .et_pb_column { border-left: 1px solid var(--so-line); }
+
+/* Countdown Timer (so-countdown). Sizes and colors of the numbers and colons are in the
+   New - Countdown preset. Here: the layout, and the labels "Days / Hours / Minutes / Seconds"
+   (Divi writes "Day(s)" etc. and can't rename them). */
+body:has(.so-header) .so-countdown.et_pb_countdown_timer { padding: 0; background-color: transparent; }
+body:has(.so-header) .so-countdown .et_pb_countdown_timer_container {
+  display: flex; flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+}
+body:has(.so-header) .so-countdown .et_pb_countdown_timer_container::after { display: none; }
+body:has(.so-header) .so-countdown .title:empty { display: none; }
+body:has(.so-header) .so-countdown .section {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+body:has(.so-header) .so-countdown .section.values {
+  display: grid;
+  justify-items: center;
+  min-width: 64px;
+}
+body:has(.so-header) .so-countdown .section p { margin: 0; padding: 0; }
+body:has(.so-header) .so-countdown .value { font-variant-numeric: tabular-nums; }
+body:has(.so-header) .so-countdown .section .label { margin-top: 8px !important; font-size: 0 !important; line-height: 1 !important; }
+body:has(.so-header) .so-countdown .section .label::after {
+  font: 600 12px/1 var(--so-font-body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--so-muted);
+}
+body:has(.so-header) .so-countdown .days .label::after { content: "Days"; }
+body:has(.so-header) .so-countdown .hours .label::after { content: "Hours"; }
+body:has(.so-header) .so-countdown .minutes .label::after { content: "Minutes"; }
+body:has(.so-header) .so-countdown .seconds .label::after { content: "Seconds"; }
+
+@media (max-width: 767px) {
+  body:has(.so-header) .so-inv-c { width: min(100% - 32px, 1000px); }
+  body:has(.so-header) .et_pb_row.so-inv-c__facts { grid-template-columns: minmax(0, 1fr); }
+  body:has(.so-header) .so-inv-c__facts > .et_pb_column { padding: 16px 10px; }
+  body:has(.so-header) .so-inv-c__facts > .et_pb_column + .et_pb_column { border-left: 0; border-top: 1px solid var(--so-line); }
+  body:has(.so-header) .so-countdown .et_pb_countdown_timer_container { gap: 8px; }
+  body:has(.so-header) .so-countdown .section.values { min-width: 48px; }
+}
+
+/* ---------- 8. Home: impact band (Section so-impact, New - Section Dark preset) ----------
+   Dotted texture (a nod to the dots in the logo), drifting left to right. It moves exactly
+   one dot-spacing per loop, so it repeats seamlessly. */
+body:has(.so-header) .so-impact { position: relative; overflow: hidden; }
+body:has(.so-header) .so-impact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .15;
+  background-image: radial-gradient(circle, #fff 1.3px, transparent 1.9px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(100deg, rgba(0, 0, 0, .2) 0%, #000 65%);
+  mask-image: linear-gradient(100deg, rgba(0, 0, 0, .2) 0%, #000 65%);
+  animation: so-dots 3s linear infinite;
+}
+body:has(.so-header) .so-impact > .et_pb_row { position: relative; z-index: 1; }
+@keyframes so-dots { from { background-position: 0 0; } to { background-position: 24px 0; } }
+
+/* ---------- 9. Home: "Start here" columns (Row so-paths-cols, 3 columns) ---------- */
+body:has(.so-header) .et_pb_row.so-paths-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 2px solid var(--so-ink);
+}
+body:has(.so-header) .so-paths-cols > .et_pb_column { padding: 32px 36px 8px 0; }
+body:has(.so-header) .so-paths-cols > .et_pb_column + .et_pb_column { padding-left: 36px; border-left: 1px solid var(--so-line); }
+@media (max-width: 980px) {
+  body:has(.so-header) .et_pb_row.so-paths-cols { grid-template-columns: minmax(0, 1fr); }
+  body:has(.so-header) .so-paths-cols > .et_pb_column,
+  body:has(.so-header) .so-paths-cols > .et_pb_column + .et_pb_column { padding: 28px 0 24px; border-left: 0; }
+  body:has(.so-header) .so-paths-cols > .et_pb_column + .et_pb_column { border-top: 1px solid var(--so-line); }
+}
+
+/* ---------- 10. Home: gallery mosaic (Row so-mosaic, 4 columns: Image + caption Text each) ----------
+   Desktop: a tall photo left, a square and a square top right, a wide one bottom right. */
+body:has(.so-header) .et_pb_row.so-mosaic {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  grid-template-rows: 250px 250px;
+  gap: 16px;
+}
+body:has(.so-header) .so-mosaic > .et_pb_column {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 6px;
+  background-color: var(--so-surface);
+}
+body:has(.so-header) .so-mosaic > .et_pb_column:nth-child(1) { grid-row: 1 / 3; }
+body:has(.so-header) .so-mosaic > .et_pb_column:nth-child(4) { grid-column: 2 / 4; }
+body:has(.so-header) .so-mosaic .et_pb_image,
+body:has(.so-header) .so-mosaic .et_pb_image_wrap {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+body:has(.so-header) .so-mosaic .et_pb_image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: transform .9s var(--so-ease);
+}
+body:has(.so-header) .so-mosaic > .et_pb_column:nth-child(4) img { object-position: center 70%; }
+body:has(.so-header) .so-mosaic > .et_pb_column:hover img { transform: scale(1.06); }
+body:has(.so-header) .so-mosaic .so-mosaic__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  margin: 0 !important;
+  padding: 40px 20px 16px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .65), transparent);
+  transform: translateY(100%);
+  transition: transform .4s var(--so-ease);
+}
+body:has(.so-header) .so-mosaic .so-mosaic__cap,
+body:has(.so-header) .so-mosaic .so-mosaic__cap :is(.et_pb_text_inner, p) {
+  margin: 0;
+  padding-bottom: 0;
+  color: #fff;
+  font-weight: 600;
+}
+body:has(.so-header) .so-mosaic > .et_pb_column:is(:hover, :focus-within) .so-mosaic__cap { transform: none; }
+@media (max-width: 980px) {
+  body:has(.so-header) .et_pb_row.so-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 280px 200px 200px; }
+  body:has(.so-header) .so-mosaic > .et_pb_column:nth-child(1) { grid-row: auto; grid-column: 1 / 3; }
+  body:has(.so-header) .so-mosaic > .et_pb_column:nth-child(4) { grid-column: 1 / 3; }
+}
+@media (max-width: 767px) {
+  body:has(.so-header) .et_pb_row.so-mosaic { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: 220px; }
+  body:has(.so-header) .so-mosaic > .et_pb_column:nth-child(n) { grid-column: auto; grid-row: auto; }
+  body:has(.so-header) .so-mosaic .so-mosaic__cap { transform: none; }
+}
+
+/* ---------- 11. Reduced motion: no zoom, drift or slide-ins ----------
+   The last rule also shows Divi's scroll animations straight away (test: Divi 4 class name). */
+@media (prefers-reduced-motion: reduce) {
+  body:has(.so-header) .so-hero::before,
+  body:has(.so-header) .so-impact::before { animation: none; }
+  body:has(.so-header) .so-mosaic img,
+  body:has(.so-header) .so-mosaic .so-mosaic__cap,
+  body:has(.so-header) .so-btn-duo .et_pb_button::after { transition: none; }
+  body:has(.so-header) .et_animated { animation: none !important; opacity: 1 !important; }
+}
+
+/* ----- wp-css/04-home.css END ----- */

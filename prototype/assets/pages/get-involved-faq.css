@@ -1,0 +1,32 @@
+/* Student FAQ page (prefix sf-)
+   Same layout as the coach FAQ, so the two FAQ pages match.
+   Divi: one row, 1/4 + 3/4 columns. The left column uses Divi's built-in
+   sticky option; on tablet/phone it stacks above the questions. */
+.sf-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 72px; align-items: start; }
+.sf-main .faq { max-width: none; }
+.sf-main .faq__a ul { margin: 0 0 1em; padding-left: 1.2em; }
+.sf-main .faq__a li + li { margin-top: .35em; }
+.sf-main .faq__a strong { color: var(--ink); }
+.sf-intro { margin: 0 0 64px; }
+.sf-intro a { color: var(--red); font-weight: 600; text-decoration: none; }
+.sf-intro a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sf-section .faq-group { scroll-margin-top: 150px; }
+
+.sf-side { position: sticky; top: calc(var(--bar-h-scrolled) + 90px); }
+.sf-side__title { font: 700 13px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.sf-side__list { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.sf-side__list a { display: block; margin-left: -2px; padding: 9px 0 9px 16px; border-left: 2px solid transparent; color: var(--ink); font-weight: 600; font-size: 16px; line-height: 1.35; text-decoration: none; transition: color .2s, border-color .2s; }
+.sf-side__list a:hover, .sf-side__list a:focus-visible { color: var(--red); border-left-color: var(--red); }
+.sf-side__help { margin-top: 32px; padding: 20px; background: var(--surface); border-radius: var(--radius); font-size: 15.5px; }
+.sf-side__help p { color: var(--muted); margin-bottom: 10px; }
+.sf-side__help strong { display: block; color: var(--ink); margin-bottom: 2px; }
+
+@media (max-width: 980px) {
+  .sf-layout { grid-template-columns: 1fr; gap: 40px; }
+  .sf-side { position: static; }
+  .sf-side__list { display: flex; flex-wrap: wrap; gap: 8px; border: 0; }
+  .sf-side__list a { margin: 0; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; }
+  .sf-side__list a:hover, .sf-side__list a:focus-visible { border-color: var(--red); }
+  .sf-side__help { display: none; }
+  .sf-intro { margin-bottom: 44px; }
+}

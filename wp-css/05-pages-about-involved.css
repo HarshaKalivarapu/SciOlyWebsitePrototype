@@ -1,0 +1,354 @@
+/* ----- wp-css/05-pages-about-involved.css START (Phase 5 part B: wp-steps/phase-5b.md) -----
+   Page-only styles for About (Who We Are), What We Do, Impact, Our Team,
+   Get Involved (Join the Club), Volunteer, Sponsor Us, Student FAQ and Contact.
+   Paste: Appearance > Custom CSS, inside the NEW SITE CSS markers, after
+   05-pages-invitational.css and before 06-posts.css. To update it later, replace
+   everything from this START line down to the matching END line.
+
+   Only what Divi settings can't do. Not repeated here: the shared blocks
+   (05-blocks.css), so-split / so-btn-duo / so-text-link / so-stats suffixes
+   (04-home.css), and the FAQ page layout so-fq-* (05-pages-invitational.css),
+   which the Student FAQ reuses. Plain boxes (backgrounds, borders, shadows,
+   padding, fonts) are Divi settings, given in phase-5b.md.
+
+   Fence: every selector starts with body:has(.so-header).
+   Colors/fonts: the custom properties from 02-base.css.
+   Breakpoints: tablet 980px and narrower, phone 767px and narrower (Divi's).
+   ------------------------------------------------------------------------------------ */
+
+
+/* ---------- 1. Helpers used on several of these pages ---------- */
+
+/* Small red caps label without the eyebrow line (Text module, or a span/p in HTML) */
+body:has(.so-header) .so-kicker,
+body:has(.so-header) .so-kicker p {
+  font: 700 13px/1.35 var(--so-font-body); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--so-red); margin-bottom: 0;
+}
+
+/* Several arrow links side by side: Text "so-text-link so-link-row", links in one paragraph */
+body:has(.so-header) .so-link-row .et_pb_text_inner > p { display: flex; flex-direction: row; flex-wrap: wrap; gap: 14px 32px; margin: 0; padding: 0; }
+
+/* Centered eyebrow (class so-center on a Row whose text is centered) */
+body:has(.so-header) .so-center .so-eyebrow .et_pb_text_inner { justify-content: center; }
+
+/* Our own lists: no bullets, no Divi list padding */
+body:has(.so-header) :is(.so-vo-where, .so-sp-perks, .so-tm-past) { list-style: none; margin: 0; padding: 0; }
+
+/* In-page anchors land below the sticky header */
+body:has(.so-header) :is(#jn-join, #form, #vo-signup) { scroll-margin-top: 150px; }
+
+
+/* ---------- 2. Who We Are ---------- */
+
+/* Values: column "so-cards so-cards--4 so-ab-values", one Text module per value.
+   Numbers 01, 02 ... and the dark rule are drawn here, so they renumber themselves. */
+body:has(.so-header) .so-ab-values { counter-reset: so-ab-value; gap: 40px 32px; }
+body:has(.so-header) .so-ab-values > .et_pb_module { counter-increment: so-ab-value; padding-top: 22px; border-top: 2px solid var(--so-ink); }
+body:has(.so-header) .so-ab-values > .et_pb_module::before {
+  content: counter(so-ab-value, decimal-leading-zero); display: block; margin-bottom: 14px;
+  font: 700 14px/1 var(--so-font-body); letter-spacing: .12em; color: var(--so-red);
+}
+body:has(.so-header) .so-ab-values h3 { font-size: 21px; margin-bottom: 8px; }
+body:has(.so-header) .so-ab-values p { color: var(--so-muted); margin: 0; }
+
+
+/* ---------- 3. What We Do ---------- */
+
+/* Flipped rows (Row "so-split so-wd-flip"): photo right on desktop, frame mirrored.
+   The photo stays first in the row, so phones show it first. */
+@media (min-width: 981px) {
+  body:has(.so-header) .et_pb_row.so-wd-flip > .et_pb_column:first-child { order: 2; }
+  body:has(.so-header) .so-wd-flip .so-framed { margin: 0 22px 22px 0; }
+  body:has(.so-header) .so-wd-flip .so-framed::before { transform: translate(22px, 22px); }
+}
+
+/* "When" label above a step's title: a paragraph holding a span with class so-when, e.g. "January" */
+body:has(.so-header) .so-when {
+  display: block; margin-bottom: 8px;
+  font: 700 13px/1.35 var(--so-font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--so-red);
+}
+
+
+/* ---------- 4. Impact ---------- */
+
+/* Year-by-year table: Text "so-table so-im-table" */
+body:has(.so-header) .so-im-table .et_pb_text_inner { background: var(--so-white); }
+body:has(.so-header) .so-im-table table { min-width: 820px; }
+body:has(.so-header) .so-im-table tbody th {
+  background: var(--so-white); text-transform: none; letter-spacing: 0; white-space: nowrap;
+  font: 600 19px/1.2 var(--so-font-head); color: var(--so-ink);
+}
+body:has(.so-header) .so-im-table tbody th small { display: block; margin-top: 4px; font: 500 13px/1.3 var(--so-font-body); color: var(--so-muted); }
+body:has(.so-header) .so-im-table td { color: var(--so-ink); }
+body:has(.so-header) .so-im-table td:last-child { color: var(--so-muted); font-size: 15px; max-width: 260px; }
+body:has(.so-header) .so-im-table .so-im-tba { color: #9CA1A9; }
+body:has(.so-header) .so-im-table .so-im-next > * { background: #FDF4F6; }
+body:has(.so-header) .so-im-table .so-im-next th { box-shadow: inset 3px 0 0 var(--so-red); }
+body:has(.so-header) .so-im-tag {
+  display: inline-block; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  background: var(--so-red); color: #fff; font-size: 13px; font-weight: 600;
+}
+
+/* Milestones and Join's "A typical year": narrower date column */
+body:has(.so-header) :is(.so-im-time, .so-jn-year) .so-schedule li { grid-template-columns: 120px 1fr; }
+
+/* Coach quote: Text so-im-quote (a blockquote + a caption paragraph) */
+body:has(.so-header) .so-im-quote .et_pb_text_inner::before {
+  content: "“"; display: block; height: 56px; font: 700 96px/1 var(--so-font-head); color: var(--so-red);
+}
+body:has(.so-header) .so-im-quote blockquote { margin: 0 0 24px; padding: 0; border: 0; }
+body:has(.so-header) .so-im-quote blockquote p { margin: 0; font: 500 30px/1.4 var(--so-font-head); color: var(--so-ink); }
+body:has(.so-header) .so-im-quote strong { color: var(--so-ink); }
+
+
+/* ---------- 5. Our Team ---------- */
+
+/* Officer card: Person module, preset "New - Officer" (adds so-officer).
+   Fonts come from the preset; this lays out the card. Grid: column "so-cards so-cards--4 so-tm-grid". */
+body:has(.so-header) .so-officer {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 32px 24px 28px; border: 1px solid var(--so-line); border-radius: 8px;
+  background: linear-gradient(var(--so-surface) 0 88px, var(--so-white) 88px);
+  transition: transform .35s var(--so-ease), box-shadow .35s var(--so-ease), border-color .35s;
+}
+body:has(.so-header) .so-officer:hover {
+  transform: translateY(-4px); border-color: transparent;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 12px 32px -12px rgba(16, 24, 40, .22);
+}
+/* Photo circle; no photo uploaded = gray silhouette */
+body:has(.so-header) .so-officer .et_pb_team_member_image,
+body:has(.so-header) .so-officer:not(:has(.et_pb_team_member_image img))::before {
+  float: none; display: block; flex: none; width: 120px; height: 120px; max-width: none; margin: 0;
+  border-radius: 50%; overflow: hidden; border: 4px solid var(--so-white);
+  box-shadow: 0 0 0 1px var(--so-line), 0 6px 16px -8px rgba(16, 24, 40, .3);
+}
+body:has(.so-header) .so-officer .et_pb_team_member_image img { width: 100%; height: 100%; object-fit: cover; }
+body:has(.so-header) .so-officer .et_pb_team_member_image:not(:has(img)) { display: none; }
+body:has(.so-header) .so-officer:not(:has(.et_pb_team_member_image img))::before {
+  content: "";
+  background: #ECECED url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 112' fill='%23C8C9CA'%3E%3Ccircle cx='56' cy='45' r='21'/%3E%3Cpath d='M14 112c0-27 19-42 42-42s42 15 42 42z'/%3E%3C/svg%3E") center bottom / 100% no-repeat;
+}
+body:has(.so-header) .so-officer .et_pb_team_member_description { display: flex; flex-direction: column; align-items: inherit; width: 100%; margin: 0; padding: 0; }
+/* Role above the name, 2 lines reserved so names in a row line up */
+body:has(.so-header) .so-officer .et_pb_member_position {
+  order: -1; display: flex; flex-direction: row; align-items: flex-end; justify-content: center;
+  min-height: 2.7em; margin: 18px 0 8px; padding: 0; line-height: 1.35;
+}
+body:has(.so-header) .so-officer .et_pb_module_header { margin: 0 0 4px; padding: 0; }
+/* Body: 1st paragraph "Major · Year", 2nd (optional) the bio, above a thin rule */
+body:has(.so-header) .so-officer .et_pb_team_member_description p:not(.et_pb_member_position) { margin: 0; padding: 0; }
+body:has(.so-header) .so-officer .et_pb_team_member_description p:not(.et_pb_member_position) + p {
+  width: 100%; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--so-line);
+}
+body:has(.so-header) .so-officer .et_pb_member_social_links:empty { display: none; }
+
+/* Committee cards: the last paragraph ("Led by ...") under a rule */
+body:has(.so-header) .so-tm-committees .et_pb_blurb_description p:last-child {
+  margin-top: auto; padding-top: 14px; border-top: 1px solid var(--so-line);
+  font-size: 14.5px; font-weight: 600; color: var(--so-ink);
+}
+
+/* Past officers: role + name pairs in each Toggle */
+body:has(.so-header) .so-tm-past { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+body:has(.so-header) .so-tm-past li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--so-line); color: var(--so-ink); font-weight: 600; }
+body:has(.so-header) .so-tm-past span { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--so-muted); }
+
+
+/* ---------- 6. Join the Club ---------- */
+
+body:has(.so-header) .so-jn-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--so-radius); }
+
+
+/* ---------- 7. Volunteer ---------- */
+
+/* The State panel's kicker in charcoal (Column "so-vo-tourney--state") */
+body:has(.so-header) .so-vo-tourney--state :is(.so-kicker, .so-kicker p) { color: var(--so-second); }
+
+/* Facts list in each panel: Text so-vo-facts holding a dl */
+body:has(.so-header) .so-vo-facts dl { margin: 0; border-top: 1px solid var(--so-line); }
+body:has(.so-header) .so-vo-facts dl > div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--so-line); }
+body:has(.so-header) .so-vo-facts dt { padding-top: 3px; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--so-muted); }
+body:has(.so-header) .so-vo-facts dd { margin: 0; font-weight: 600; color: var(--so-ink); }
+
+/* Role cards: time line with a clock, tournament chips */
+body:has(.so-header) .so-vo-role .so-vo-time {
+  display: flex; flex-direction: row; gap: 10px; align-items: flex-start; margin: 0 0 16px; padding-top: 16px;
+  border-top: 1px solid var(--so-line); color: var(--so-ink); font-size: 15.5px; font-weight: 600;
+}
+body:has(.so-header) .so-vo-time::before {
+  content: ""; flex: none; width: 18px; height: 18px; margin-top: 3px; background: var(--so-red);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body:has(.so-header) .so-vo-where { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+body:has(.so-header) :is(.so-vo-where li, .so-vo-tag) {
+  display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--so-red-tint); color: var(--so-red-dark);
+  font: 700 12px/1.3 var(--so-font-body); letter-spacing: .06em; text-transform: uppercase;
+}
+body:has(.so-header) :is(.so-vo-where li + li, .so-vo-tag--state) { background: #EAEAEB; color: var(--so-second); }
+/* "Not sure which role?" card: dashed outline, no fill */
+body:has(.so-header) .et_pb_blurb.so-vo-any { background: transparent; border-style: dashed; border-top: 3px solid var(--so-line); }
+
+/* Key dates */
+body:has(.so-header) .so-vo-dates .so-schedule li { grid-template-columns: 170px 1fr; }
+body:has(.so-header) .so-vo-dates .so-schedule li > :first-child { color: var(--so-muted); font-weight: 600; }
+body:has(.so-header) .so-vo-dates .so-schedule li.so-vo-day > :first-child { color: var(--so-red); font-weight: 700; }
+body:has(.so-header) .so-vo-dates .so-schedule strong { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+body:has(.so-header) .so-vo-dates .so-schedule .so-vo-day strong { font-size: 18px; }
+
+
+/* ---------- 8. Sponsor Us ---------- */
+
+/* Budget bars: Bar Counters inside the Column so-sp-bars (the white box is Column settings) */
+body:has(.so-header) .so-sp-bars .et_pb_counters li { margin-bottom: 22px; }
+body:has(.so-header) .so-sp-bars .et_pb_counters li:last-child { margin-bottom: 0; }
+body:has(.so-header) .so-sp-bars .et_pb_counter_title { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 600; color: var(--so-ink); }
+body:has(.so-header) .so-sp-bars .et_pb_counter_container { height: 10px; padding: 0; border-radius: 999px; overflow: hidden; background: var(--so-surface); }
+body:has(.so-header) .so-sp-bars .et_pb_counter_amount { height: 100%; padding: 0; border-radius: 999px; background: var(--so-red); }
+body:has(.so-header) .so-sp-bars li:nth-child(even) .et_pb_counter_amount { background: var(--so-second); }
+body:has(.so-header) .so-sp-bars .et_pb_counter_amount_number { display: none; }
+
+/* Bold words in the notices stay dark */
+body:has(.so-header) :is(.so-sp-draft, .so-sp-inkind) strong { color: var(--so-ink); }
+
+/* Tier cards: Blurbs "New - Card" + so-sp-tier; title = tier name in red caps */
+body:has(.so-header) .et_pb_blurb.so-sp-tier { position: relative; padding-top: 34px; }
+body:has(.so-header) .et_pb_blurb.so-sp-tier--mid { border-top-width: 5px; box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 12px 32px -12px rgba(16, 24, 40, .22); }
+body:has(.so-header) .so-sp-tier .et_pb_module_header {
+  margin-bottom: 10px; font: 700 13.5px/1.35 var(--so-font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--so-red);
+}
+body:has(.so-header) .so-sp-flag {
+  position: absolute; top: 16px; right: 16px; padding: 3px 10px; border-radius: 999px; background: var(--so-surface);
+  color: var(--so-muted); font: 700 11.5px/1.4 var(--so-font-body); letter-spacing: .1em; text-transform: uppercase;
+}
+body:has(.so-header) .so-sp-tier .so-sp-amt {
+  margin: 0 0 22px; padding-bottom: 20px; border-bottom: 1px solid var(--so-line);
+  font: 600 36px/1.1 var(--so-font-head); color: var(--so-ink);
+}
+body:has(.so-header) .so-sp-perks { display: grid; gap: 12px; }
+body:has(.so-header) .so-sp-perks li { position: relative; padding-left: 28px; color: var(--so-muted); line-height: 1.45; }
+body:has(.so-header) .so-sp-perks li::before {
+  content: ""; position: absolute; left: 2px; top: .45em; width: 12px; height: 7px;
+  border-left: 2px solid var(--so-red); border-bottom: 2px solid var(--so-red); transform: rotate(-45deg);
+}
+
+/* Logo wall: Column so-sp-wall, one Blurb so-sp-logo per sponsor; centered, wrapping */
+body:has(.so-header) .so-sp-wall { display: flex; flex-direction: row; flex-flow: row wrap; justify-content: center; gap: 20px; }
+body:has(.so-header) .so-sp-wall > .so-sp-logo { flex: 0 1 calc((100% - 60px) / 4); margin: 0; text-align: center; }
+body:has(.so-header) .so-sp-wall > .so-sp-logo:only-child { flex-basis: min(100%, 400px); }
+body:has(.so-header) .so-sp-logo .et_pb_main_blurb_image {
+  display: flex; flex-direction: row; align-items: center; justify-content: center; width: 100%; aspect-ratio: 3 / 2; margin: 0 0 10px; padding: 18px 22px;
+  background: var(--so-white); border: 1px solid var(--so-line); border-radius: var(--so-radius); transition: border-color .2s, box-shadow .2s;
+}
+body:has(.so-header) .so-sp-logo .et_pb_main_blurb_image img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+body:has(.so-header) .so-sp-logo:hover .et_pb_main_blurb_image { border-color: #C9CED6; box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 12px 32px -12px rgba(16, 24, 40, .22); }
+body:has(.so-header) .so-sp-logo .et_pb_module_header { font-size: 15px; font-weight: 600; color: var(--so-muted); }
+
+/* "Become our first sponsor": three dashed boxes, the middle one "Your logo here" */
+body:has(.so-header) .so-sp-ghosts { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 16px; }
+body:has(.so-header) .so-sp-ghosts span { width: 120px; aspect-ratio: 3 / 2; border: 2px dashed #C9CED6; border-radius: var(--so-radius); }
+body:has(.so-header) .so-sp-ghosts span:nth-child(2) {
+  width: 180px; display: grid; place-items: center; border-color: var(--so-red); background: var(--so-white); color: var(--so-red);
+  font: 700 12.5px/1 var(--so-font-body); letter-spacing: .12em; text-transform: uppercase;
+}
+
+
+/* ---------- 9. Contact ---------- */
+
+/* Contact cards: "New - Card" with a plain top border and rounder corners */
+body:has(.so-header) .et_pb_blurb.so-ct-card { border-top: 1px solid var(--so-line); border-radius: 8px; }
+body:has(.so-header) .so-ct-card a { overflow-wrap: anywhere; }
+
+/* "Who to contact for what": five Rows so-ct-guide drawn as one white box with lines between */
+body:has(.so-header) .so-ct-guide {
+  position: relative; margin-top: 0; margin-bottom: 0; padding: 26px 36px; background: var(--so-white);
+  border: 1px solid var(--so-line); border-top: 0; border-bottom: 0;
+}
+body:has(.so-header) :not(.so-ct-guide) + .so-ct-guide { border-top: 1px solid var(--so-line); border-radius: 8px 8px 0 0; }
+body:has(.so-header) .so-ct-guide:not(:has(+ .so-ct-guide)) { border-bottom: 1px solid var(--so-line); border-radius: 0 0 8px 8px; }
+body:has(.so-header) .so-ct-guide + .so-ct-guide::before { content: ""; position: absolute; top: 0; left: 36px; right: 36px; border-top: 1px solid var(--so-line); }
+body:has(.so-header) .so-ct-guide .so-link-row .et_pb_text_inner > p { flex-direction: column; align-items: flex-start; gap: 8px; }
+/* Audience name with a 44px icon disc (Blurb so-ct-who, icon left) */
+body:has(.so-header) .so-ct-who .et-pb-icon-circle { padding: 12px; }
+body:has(.so-header) .so-ct-who .et_pb_main_blurb_image { margin-bottom: 0; }
+body:has(.so-header) .so-ct-who .et_pb_module_header { margin: 0; padding: 0; }
+
+/* "Who replies" list (Text so-ct-route) */
+body:has(.so-header) .so-ct-route__head { margin: 30px 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--so-ink); }
+body:has(.so-header) .so-ct-route dl { margin: 0; border-top: 2px solid var(--so-ink); }
+body:has(.so-header) .so-ct-route dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--so-line); }
+body:has(.so-header) .so-ct-route dt { font-weight: 600; color: var(--so-ink); }
+body:has(.so-header) .so-ct-route dd { margin: 0; color: var(--so-muted); }
+body:has(.so-header) .so-ct-route dd::before { content: "→ "; color: var(--so-red); }
+
+/* Google Form embed (Code so-ct-embed; its border, corners and shadow are Divi settings) */
+body:has(.so-header) .so-ct-embed { overflow: hidden; }
+body:has(.so-header) .so-ct-embed iframe { display: block; width: 100%; height: 1250px; border: 0; }
+body:has(.so-header) .so-ct-embed__empty { padding: 32px; border-top: 8px solid var(--so-red); }
+body:has(.so-header) .so-ct-embed__empty p { color: var(--so-muted); }
+body:has(.so-header) .so-ct-embed__empty p:last-child { margin-bottom: 0; }
+body:has(.so-header) .so-ct-embed__empty strong { display: block; margin-bottom: 4px; font-size: 19px; color: var(--so-ink); }
+
+
+/* ---------- 10. Tablet (980px and narrower) ---------- */
+@media (max-width: 980px) {
+  body:has(.so-header) .so-officer { padding-inline: 18px; }
+  body:has(.so-header) .so-sp-wall > .so-sp-logo { flex-basis: calc((100% - 40px) / 3); }
+  body:has(.so-header) .so-ct-guide { padding: 24px 28px; }
+  body:has(.so-header) .so-ct-guide + .so-ct-guide::before { left: 28px; right: 28px; }
+  body:has(.so-header) .so-ct-guide > .et_pb_column:not(:first-child) { padding-left: 60px; }
+  body:has(.so-header) .so-ct-guide .so-link-row .et_pb_text_inner > p { flex-direction: row; gap: 8px 24px; }
+}
+
+
+/* ---------- 11. Phone (767px and narrower) ---------- */
+@media (max-width: 767px) {
+  body:has(.so-header) .so-ab-values { row-gap: 28px; }
+  body:has(.so-header) :is(.so-im-time, .so-jn-year, .so-vo-dates) .so-schedule li { grid-template-columns: 1fr; }
+  body:has(.so-header) .so-im-quote .et_pb_text_inner::before { font-size: 76px; height: 46px; }
+  body:has(.so-header) .so-im-quote blockquote p { font-size: 22px; }
+
+  /* Impact table: one stacked block per year, no sideways scrolling */
+  body:has(.so-header) .so-im-table .et_pb_text_inner { overflow: visible; }
+  body:has(.so-header) .so-im-table table { min-width: 0; }
+  body:has(.so-header) .so-im-table thead { display: none; }
+  body:has(.so-header) .so-im-table tr { display: block; padding: 16px 18px 12px; border-bottom: 1px solid var(--so-line); }
+  body:has(.so-header) .so-im-table tr:last-child { border-bottom: 0; }
+  body:has(.so-header) .so-im-table tr > * { display: flex; flex-direction: row; gap: 12px; max-width: none; padding: 4px 0; border: 0; background: none; box-shadow: none; }
+  body:has(.so-header) .so-im-table tbody th { align-items: baseline; gap: 10px; padding-bottom: 8px; }
+  body:has(.so-header) .so-im-table tbody th small { margin: 0; }
+  body:has(.so-header) .so-im-table td::before {
+    content: attr(data-label); flex: none; width: 104px; padding-top: 2px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--so-muted);
+  }
+  body:has(.so-header) .so-im-table td:empty { display: none; }
+  body:has(.so-header) .so-im-table tr.so-im-next { background: #FDF4F6; box-shadow: inset 3px 0 0 var(--so-red); }
+  body:has(.so-header) .so-im-table tr.so-im-next > * { background: none; box-shadow: none; }
+
+  /* Officer card: photo beside the text */
+  body:has(.so-header) .so-tm-grid { gap: 14px; }
+  body:has(.so-header) .so-officer { flex-direction: row; align-items: flex-start; text-align: left; gap: 18px; padding: 20px; background: var(--so-white); }
+  body:has(.so-header) .so-officer .et_pb_team_member_image,
+  body:has(.so-header) .so-officer:not(:has(.et_pb_team_member_image img))::before { width: 76px; height: 76px; border-width: 0; box-shadow: 0 0 0 1px var(--so-line); }
+  body:has(.so-header) .so-officer .et_pb_team_member_description { align-items: flex-start; }
+  body:has(.so-header) .so-officer .et_pb_member_position { display: block; min-height: 0; margin: 2px 0 6px; }
+  body:has(.so-header) .so-officer .et_pb_team_member_description p:not(.et_pb_member_position) + p { margin-top: 10px; padding-top: 10px; }
+  body:has(.so-header) .so-tm-past { grid-template-columns: 1fr; }
+
+  body:has(.so-header) .so-vo-facts dl > div { grid-template-columns: 1fr; gap: 2px; }
+
+  body:has(.so-header) .so-sp-wall { gap: 14px; }
+  body:has(.so-header) .so-sp-wall > .so-sp-logo { flex-basis: calc((100% - 14px) / 2); }
+  body:has(.so-header) .so-sp-ghosts { gap: 10px; }
+  body:has(.so-header) .so-sp-ghosts span { width: 72px; }
+  body:has(.so-header) .so-sp-ghosts span:nth-child(2) { width: 132px; font-size: 11px; }
+
+  body:has(.so-header) .so-ct-guide { padding: 22px 20px; }
+  body:has(.so-header) .so-ct-guide + .so-ct-guide::before { left: 20px; right: 20px; }
+  body:has(.so-header) .so-ct-guide > .et_pb_column:not(:first-child) { padding-left: 0; }
+  body:has(.so-header) .so-ct-route dl > div { gap: 12px; }
+  body:has(.so-header) .so-ct-embed iframe { height: 1450px; }
+}
+
+/* ----- wp-css/05-pages-about-involved.css END ----- */

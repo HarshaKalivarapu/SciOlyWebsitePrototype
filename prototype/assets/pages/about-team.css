@@ -1,0 +1,64 @@
+/* =========================================================
+   Our Team (about-team.html) · page-only styles, prefix tm-
+   ========================================================= */
+
+/* Officer grid (Divi: one row, 4 columns; one Person or Blurb module per officer) */
+.tm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+
+/* Officer card (Divi: Person module, image on top, centered text;
+   the gray band behind the photo is the module's background gradient) */
+.tm-card {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 32px 24px 28px; border: 1px solid var(--line); border-radius: 8px;
+  background: linear-gradient(var(--surface) 0 88px, var(--white) 88px);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+}
+.js .tm-card.reveal.is-in:hover, .tm-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: transparent; }
+
+/* Photo: a real headshot (img) or the placeholder silhouette (svg) */
+.tm-card__photo {
+  width: 120px; height: 120px; flex: none; border-radius: 50%; overflow: hidden;
+  display: grid; place-items: end center;
+  background: color-mix(in srgb, var(--second) 9%, var(--white));
+  color: color-mix(in srgb, var(--second) 26%, var(--white));
+  border: 4px solid var(--white); box-shadow: 0 0 0 1px var(--line), 0 6px 16px -8px rgba(16, 24, 40, .3);
+}
+.tm-card__photo svg { width: 100%; height: 100%; fill: currentColor; }
+.tm-card__photo img { width: 100%; height: 100%; object-fit: cover; }
+.tm-card__body { display: flex; flex-direction: column; align-items: inherit; width: 100%; }
+
+/* roles that wrap to 2 lines keep the names in a row aligned: reserve 2 lines, text sits on the bottom one */
+.tm-card__role { display: flex; align-items: flex-end; justify-content: center; min-height: 2.7em; margin: 18px 0 8px; font-size: 12.5px; font-weight: 700; line-height: 1.35; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.tm-card__name { margin: 0 0 4px; font-size: 21px; }
+.tm-card__meta { margin: 0; font-size: 15px; color: var(--muted); }
+.tm-card__bio { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); width: 100%; font-size: 15px; line-height: 1.5; color: var(--muted); }
+
+/* "Number of officers" page option */
+[data-tm-count="4"] .tm-card:nth-child(n+5),
+[data-tm-count="8"] .tm-card:nth-child(n+9) { display: none; }
+
+/* Committee cards: "Led by" line pinned to the bottom */
+.tm-lead-by { margin-top: auto !important; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14.5px; font-weight: 600; color: var(--ink) !important; }
+
+/* Past officers: role + name pairs inside each toggle */
+.tm-past { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.tm-past li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+.tm-past span { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+@media (max-width: 1100px) {
+  .tm-card { padding-inline: 18px; }
+}
+@media (max-width: 980px) {
+  .tm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Phone: one officer per row, photo beside the text (Divi: Blurb image placement "left" on phone) */
+@media (max-width: 640px) {
+  .tm-grid { grid-template-columns: 1fr; gap: 14px; }
+  .tm-card { flex-direction: row; align-items: flex-start; text-align: left; gap: 18px; padding: 20px; background: var(--white); }
+  .tm-card__photo { width: 76px; height: 76px; border-width: 0; box-shadow: 0 0 0 1px var(--line); }
+  .tm-card__body { align-items: flex-start; }
+  .tm-card__role { display: block; min-height: 0; margin-top: 2px; margin-bottom: 6px; font-size: 12px; }
+  .tm-card__name { font-size: 19px; }
+  .tm-card__bio { margin-top: 10px; padding-top: 10px; font-size: 14.5px; }
+  .tm-past { grid-template-columns: 1fr; }
+}

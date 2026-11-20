@@ -1,0 +1,32 @@
+/* Invitational > Overview (invitational.html). Page-only styles, prefix ov- */
+
+/* Links inside the key-facts notes */
+.ov-glance .kv dd small a { color: var(--red); font-weight: 600; text-decoration: none; }
+.ov-glance .kv dd small a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ov-glance .kv dd .placeholder-note { display: none; }
+[data-notes="on"] .ov-glance .kv dd .placeholder-note { display: table; }
+
+/* Registration steps: a link under each step, and the W-9 note below */
+.ov-step-link { margin-top: 14px; }
+.steps .placeholder-note { display: none; }
+[data-notes="on"] .steps .placeholder-note { display: table; }
+.ov-callout { margin-top: 56px; max-width: 880px; }
+.ov-callout p { color: var(--muted); }
+.ov-callout a { color: var(--ink); font-weight: 600; }
+
+/* Whole card is the link (Divi: Blurb module with a link URL) */
+.ov-card { text-decoration: none; color: inherit; transition: box-shadow .25s var(--ease), transform .25s var(--ease); }
+.ov-card:hover { box-shadow: var(--shadow-card); transform: translateY(-3px); }
+.ov-card:hover h3 { color: var(--red); }
+.ov-card:hover .text-link .icon { transform: translateX(4px); }
+.ov-card h3 { transition: color .2s; }
+
+@media (max-width: 640px) {
+  .ov-glance .btn-duo { width: 100%; }
+  .ov-glance .btn-duo .btn, .cta-band .btn-duo .btn { width: 100%; justify-content: center; }
+  .cta-band .btn-duo { width: 100%; }
+  .ov-callout { margin-top: 40px; }
+}
+@media (max-width: 640px) {
+  .ov-card { padding: 24px 22px 22px; }
+}

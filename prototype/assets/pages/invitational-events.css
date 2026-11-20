@@ -1,0 +1,89 @@
+/* Events & Rules page (prefix ev-)
+   Divi: the event list is one row, 1/4 + 3/4 columns. The left column uses
+   Divi's built-in sticky option; on tablet/phone it stacks above the list.
+   Each event is a Toggle module; the tags in its title are spans with classes. */
+
+.ev-muted { color: var(--muted); }
+.ev-small { font-size: 15px; }
+.ev-nowrap { white-space: nowrap; }
+.ev-intro .btn { margin-top: 8px; }
+.ev-list-title { font: 700 13px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 6px 0 16px; }
+.ev-doc-sub { display: block; margin-top: 2px; font-size: 14.5px; font-weight: 400; color: var(--muted); }
+
+/* ---------- Event list: sidebar + toggles ---------- */
+.ev-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 72px; align-items: start; }
+.ev-side { position: sticky; top: calc(var(--bar-h-scrolled) + 90px); }
+.ev-side__title { font: 700 13px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.ev-types { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.ev-types li { border-bottom: 1px solid var(--line); }
+.ev-types a { display: flex; gap: 14px; align-items: flex-start; padding: 14px 4px 14px 0; text-decoration: none; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.ev-types strong { display: block; color: var(--ink); font-size: 16px; margin-bottom: 2px; transition: color .2s; }
+.ev-types a:hover strong, .ev-types a:focus-visible strong { color: var(--red); }
+.ev-types__n { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--white); border: 1px solid var(--line); color: var(--red); font: 600 16px/1 var(--font-head); transition: background-color .2s, color .2s, border-color .2s; }
+.ev-types a:hover .ev-types__n { background: var(--red); border-color: var(--red); color: #fff; }
+.ev-side__note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+
+.ev-main .faq { max-width: none; background: var(--white); border-radius: 0 0 var(--radius) var(--radius); }
+.ev-main .faq__item summary { padding: 18px 22px; }
+.ev-main .faq__a { padding: 0 22px 24px; }
+.ev-group { scroll-margin-top: 150px; }
+.ev-group__n { display: inline-block; margin-left: 6px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+
+/* Toggle title: event name, then the science-area tag on the right */
+.ev-name { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.ev-area { flex: none; font: 600 12px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ev-new, .ev-flag { display: inline-block; padding: 4px 8px; border-radius: 3px; font: 700 11px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+.ev-new { background: var(--red-tint); color: var(--red); }
+.ev-flag { background: var(--second); color: #fff; }
+
+/* "At our tournament" note inside each toggle */
+.ev-note { margin: 0 0 16px; padding: 14px 18px; background: var(--surface); border-left: 3px solid var(--line); border-radius: 0 var(--radius) var(--radius) 0; }
+.ev-note p { margin: 0; color: var(--ink); font-size: 16px; }
+.ev-note a { color: var(--red); font-weight: 600; }
+.ev-note__label { display: block; margin-bottom: 4px; font: 700 12px/1.3 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.ev-note--mod { border-left-color: var(--second); }
+.ev-note--mod .ev-note__label { color: var(--second); }
+
+.ev-source { margin: 40px 0 0; font-size: 14.5px; color: var(--muted); max-width: 720px; }
+.ev-source a { color: var(--ink); }
+
+/* ---------- Local rules ---------- */
+.ev-local .checklist { margin-bottom: 0; }
+.ev-local .checklist li { color: var(--muted); }
+.ev-local .checklist a { color: var(--red); font-weight: 600; }
+.ev-local .table td { font-size: 15.5px; }
+.ev-local .ev-mods-list .ev-small { margin: 12px 0 0; }
+.ev-precedent { margin: 22px 0 0; }
+
+/* ---------- Trial event card ---------- */
+.ev-trial-card { padding: 32px 32px 26px; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: 0 0 var(--radius) var(--radius); }
+.ev-trial-card h3 { margin-bottom: 8px; }
+.ev-trial-card > p { color: var(--muted); }
+.ev-trial-kv { margin: 22px 0 18px; }
+.ev-trial-kv > div { padding: 14px 0 16px; }
+.ev-trial-card .ev-small { margin: 0; }
+
+/* ---------- Page option: local changes (prototype "This page" panel) ----------
+   ev-mods = 0: no changes (default, matches what we know today)
+   ev-mods = 3: example of three announced changes */
+.ev-flag, .ev-note--mod, .ev-mods-list { display: none; }
+[data-ev-mods="3"] .ev-flag { display: inline-block; }
+[data-ev-mods="3"] .ev-note--mod, [data-ev-mods="3"] .ev-mods-list { display: block; }
+[data-ev-mods="3"] .ev-note--std, [data-ev-mods="3"] .ev-mods-none { display: none; }
+
+@media (max-width: 980px) {
+  .ev-layout { grid-template-columns: 1fr; gap: 36px; }
+  .ev-side { position: static; }
+  .ev-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+}
+@media (max-width: 640px) {
+  .ev-types { grid-template-columns: 1fr; }
+  .ev-types a { padding: 12px 0; }
+  .ev-main .faq__item summary { padding: 16px 16px; flex-wrap: wrap; gap: 6px 16px; position: relative; padding-right: 44px; }
+  .ev-main .faq__item summary::after { position: absolute; right: 16px; top: 24px; margin: 0; }
+  .ev-name { flex-basis: 100%; }
+  .ev-area { font-size: 11px; }
+  .ev-main .faq__a { padding: 0 16px 20px; }
+  .ev-trial-card { padding: 26px 22px 22px; }
+  .ev-nowrap { white-space: normal; }
+}

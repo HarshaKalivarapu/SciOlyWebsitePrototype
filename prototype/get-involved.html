@@ -4,41 +4,220 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Get Involved · Science Olympiad at Ohio State</title>
-  <meta name="description" content="Science Olympiad at The Ohio State University is a student organization that hosts the annual OSU Invitational for high school Science Olympiad teams.">
+  <meta name="description" content="For OSU students: write tests, plan the tournament, and stay close to Science Olympiad.">
+  <!-- PAGE OPTIONS (optional): a <script>window.SO_PAGE_OPTIONS = [...]</script> goes here, before boot.js -->
   <script src="assets/boot.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/pages/get-involved.css">
 </head>
-<body data-page="get-involved">
+<body data-page="get-involved" data-sub="join">
   <div id="site-header"></div>
   <main id="main">
     <section class="page-hero">
-      <div class="page-hero__media" data-img-label="Page banner, wide · campus or event photo"><img src="assets/img/photo-oval-spring.jpg" alt=""></div>
-      <div class="container"><div class="crumbs"><a href="index.html">Home</a> / Get Involved</div><h1>Get Involved</h1><p>Join the club, volunteer on tournament day, or support what we do.</p></div>
+      <div class="page-hero__media" data-img-label="Page banner, wide · Get Involved photo"><img src="assets/img/photo-oval-spring.jpg" alt=""></div>
+      <div class="container">
+        <div class="crumbs"><a href="index.html">Home</a> / Get Involved</div>
+        <h1>Join the Club</h1>
+        <p>For OSU students: write tests, plan the tournament, and stay close to Science Olympiad.</p>
+      </div>
     </section>
     <div id="subnav"></div>
-    <section class="page-section" id="join"><div class="container">
-      <span class="eyebrow">Join the Club</span>
-      <h2>Join the club</h2>
-      <div class="todo"><strong>Content for this section comes next.</strong> For OSU students: what members do, the committees (Planning, Fundraising, Marketing, Outreach), time commitment, and how to apply.</div>
-    </div></section>
-    <section class="page-section" id="volunteer"><div class="container">
-      <span class="eyebrow">Volunteer</span>
-      <h2>Volunteer on tournament day</h2>
-      <div class="todo"><strong>Content for this section comes next.</strong> Roles (event supervisor, test writer, general volunteer), what training is provided, sign-up forms, and the Ohio State Tournament on April 17, 2027.</div>
-    </div></section>
-    <section class="page-section" id="sponsor"><div class="container">
-      <span class="eyebrow">Sponsor Us</span>
-      <h2>Sponsor Science Olympiad at Ohio State</h2>
-      <div class="todo"><strong>Content for this section comes next.</strong> Placeholder: why sponsor, where funds go, and a contact button. Sponsor logos can be added later.</div>
-    </div></section>
-    <section class="page-section" id="faq"><div class="container">
-      <span class="eyebrow">Student FAQ</span>
-      <h2>Student FAQ</h2>
-      <div class="todo"><strong>Content for this section comes next.</strong> Do I need Science Olympiad experience? How much time does it take? Can I volunteer without joining?</div>
-    </div></section>
+
+    <!-- ===== PAGE CONTENT START ===== -->
+    <!-- SECTION: Why join (Divi: section, row with 2 columns.
+         Left: Image module with class "framed". Right: Text module (eyebrow, heading, paragraph, checklist) + Button module.) -->
+    <section class="section" aria-labelledby="jn-why-title">
+      <div class="container split">
+        <div class="framed reveal-clip" data-img-label="4:3 · members at a general body meeting">
+          <img src="assets/img/page-thompson-dome.jpg" alt="Inside Thompson Library on Ohio State's campus">
+        </div>
+        <div class="reveal" style="--d:.15s">
+          <span class="eyebrow">Why join</span>
+          <h2 id="jn-why-title">Stay part of Science Olympiad after high school</h2>
+          <p>Our members are OSU students who build a full Division C tournament each year. Many of us competed in Science Olympiad; others simply enjoy science and want to help high school students do the same.</p>
+          <ul class="checklist">
+            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Write an original test for an event you know well</span></li>
+            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Plan and run the Ohio State Invitational on campus</span></li>
+            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Stay connected to the competition you grew up with</span></li>
+            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Meet OSU students across majors who share your interests</span></li>
+          </ul>
+          <p class="jn-note">Science Olympiad experience helps, but it is not required to join.</p>
+          <a class="btn btn--outline" href="#jn-join" data-icon="arrow">How to join</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: What members do (Divi: section; Text module for the heading; row with 3 columns, one Blurb module each.) -->
+    <section class="section" aria-labelledby="jn-do-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">What members do</span>
+          <h2 id="jn-do-title">Three ways to help on tournament day</h2>
+          <p>Most members take on one or more of these roles for the Invitational. You choose the ones that fit your schedule.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal" style="--d:0s">
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg></span>
+            <span class="card__kicker">Fall semester</span>
+            <h3>Test writer</h3>
+            <p>Write the test for one event, then revise it with feedback from our test-writer coordinators, who review every draft for length and quality. Test writers should know the event or its subject well.</p>
+            <a class="text-link" href="get-involved-faq.html#sf-tests" data-icon="arrow">How test writers are chosen</a>
+          </article>
+          <article class="card reveal" style="--d:.1s">
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+            <span class="card__kicker">Tournament day</span>
+            <h3>Event supervisor</h3>
+            <p>Run one event on the day of the competition: check in teams, give the test or judge the build, and score the results. Supervisors are trained before the tournament.</p>
+            <a class="text-link" href="get-involved-volunteer.html" data-icon="arrow">See tournament-day roles</a>
+          </article>
+          <article class="card reveal" style="--d:.2s">
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <span class="card__kicker">Tournament day</span>
+            <h3>Volunteer</h3>
+            <p>Proctor tests, guide teams between buildings, and help at check-in, at our Invitational and at the Ohio State Tournament. No experience is needed, and training is provided.</p>
+            <a class="text-link" href="get-involved-volunteer.html" data-icon="arrow">Volunteer roles</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Committees (Divi: section with gray background; Text module for the heading;
+         row with 4 columns, one Blurb module each; Text module with class "todo" below, prototype only.) -->
+    <section class="section section--surface" aria-labelledby="jn-com-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Committees</span>
+          <h2 id="jn-com-title">Year-round work behind the tournament</h2>
+          <p>Members who want a larger role join a committee, which meets on its own between general meetings. Each committee has a manager.</p>
+        </div>
+        <div class="cards cards--4">
+          <article class="card reveal" style="--d:0s">
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
+            <h3>Planning</h3>
+            <p>Plans and runs the Invitational: rooms, the schedule, the test-writing timeline, and the logistics of the day itself.</p>
+          </article>
+          <article class="card reveal" style="--d:.1s">
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg></span>
+            <h3>Fundraising</h3>
+            <p>Secures the funds that make the tournament possible, through sponsors, grants, and university funding.</p>
+          </article>
+          <article class="card reveal" style="--d:.2s">
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+            <h3>Marketing</h3>
+            <p>Runs our Instagram, newsletter, and website, so coaches and students get clear, accurate information.</p>
+          </article>
+          <article class="card reveal" style="--d:.3s">
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+            <h3>Outreach</h3>
+            <p>Recruits members and volunteers, and organizes seminars and STEM activities for students in Central Ohio.</p>
+          </article>
+        </div>
+        <div class="todo"><strong>Officers: confirm the committees.</strong> These four come from our 2021 membership page. The current constitution lists coordinator roles instead (test writing, event supervisors, build events, volunteers, social media, outreach). Keep the committees, rename them, or replace this section with those roles.</div>
+      </div>
+    </section>
+
+    <!-- SECTION: Time commitment (Divi: section; Text module for the heading; row with 4 columns, one Text module each (key facts);
+         row with 2 columns: Text module "A typical year" schedule + Image module and Text module callout.) -->
+    <section class="section" aria-labelledby="jn-time-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Time commitment</span>
+          <h2 id="jn-time-title">Take on as much as you have time for</h2>
+          <p>You tell us how involved you want to be when you join, and we match you with tasks to fit. You can change that at any point in the year.</p>
+        </div>
+        <dl class="kv kv--4 reveal">
+          <div><dt>General member</dt><dd>2 meetings a semester<small>The minimum to stay an active member.</small></dd></div>
+          <div><dt>Committee member</dt><dd>1–2 hours a week <span class="placeholder-note">Placeholder</span><small>Committee meetings and tasks.</small></dd></div>
+          <div><dt>Test writer</dt><dd>10–15 hours per test <span class="placeholder-note">Placeholder</span><small>Spread over the fall semester.</small></dd></div>
+          <div><dt>Tournament day</dt><dd>One Saturday<small>About 7:00 AM to 5:00 PM. <span class="placeholder-note">Placeholder times</span></small></dd></div>
+        </dl>
+
+        <div class="cols-2 jn-year">
+          <div class="reveal">
+            <h3>A typical year</h3>
+            <ol class="schedule">
+              <li><span class="schedule__when">September</span><div><strong>First general meeting</strong><p>Learn about the club, fill out the interest form, and pick your roles.</p></div></li>
+              <li><span class="schedule__when">Sept – Dec</span><div><strong>Tests are written</strong><p>Test writers draft and revise; committees plan the tournament.</p></div></li>
+              <li><span class="schedule__when">January</span><div><strong>The Ohio State Invitational</strong><p><span data-site="invitational.dateLong">Saturday, January 23, 2027</span>, on campus.</p></div></li>
+              <li><span class="schedule__when">Spring</span><div><strong>Ohio State Tournament</strong><p>Members volunteer at the state tournament, and officers for next year are elected.</p></div></li>
+            </ol>
+            <p class="jn-small">Months are approximate. <span class="placeholder-note">Placeholder timeline: officers to confirm</span></p>
+          </div>
+          <div class="reveal jn-aside" style="--d:.15s">
+            <div class="jn-photo" data-img-label="16:10 · test writers reviewing a draft together">
+              <img src="assets/img/photo-mirror-lake.jpg" alt="" loading="lazy">
+            </div>
+            <div class="callout callout--info">
+              <strong>Busy semester?</strong>
+              <p>Membership has no fixed term. You can join at any point in the year and step back when you need to. Just let the officers know.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: How to join + meetings (Divi: section with gray background; Text module for the heading;
+         row with 4 columns, one Blurb module each (number as the icon); Text module for the "Meetings" heading;
+         row with 4 columns, one Text module each (key facts); Text module callout.) -->
+    <section class="section section--surface jn-join" id="jn-join" aria-labelledby="jn-join-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How to join</span>
+          <h2 id="jn-join-title">Joining takes four steps</h2>
+          <p>Membership is open to every OSU student, with no application and no dues.</p>
+        </div>
+        <ol class="steps steps--4">
+          <li class="reveal" style="--d:0s">
+            <h3>Find us on Student Life</h3>
+            <p>Our listing in the OSU student-organization directory shows our officers, advisor, and constitution.</p>
+            <a class="text-link jn-step-link" href="https://activities.osu.edu/involvement/student_organizations/find_a_student_org?i=6610" target="_blank" rel="noopener" data-icon="arrow">Open the listing</a>
+          </li>
+          <li class="reveal" style="--d:.1s">
+            <h3>Fill out the interest form</h3>
+            <p>Tell us which roles interest you and how much time you have. You can also email us instead.</p>
+            <a class="text-link jn-step-link" href="#" data-icon="arrow">Interest form</a> <span class="placeholder-note">Placeholder link</span>
+          </li>
+          <li class="reveal" style="--d:.2s">
+            <h3>Come to a general meeting</h3>
+            <p>Meet the officers and other members, and hear what the club is working on this semester.</p>
+          </li>
+          <li class="reveal" style="--d:.3s">
+            <h3>Pick your roles</h3>
+            <p>Sign up to write a test, supervise an event, volunteer, or join a committee.</p>
+          </li>
+        </ol>
+
+        <div class="jn-meet reveal">
+          <h3 id="jn-meetings">Meetings</h3>
+          <dl class="kv kv--4">
+            <div><dt>Day &amp; time</dt><dd>Mondays, 5:30 PM<small>As listed with Student Life.</small></dd></div>
+            <div><dt>How often</dt><dd>Every other week <span class="placeholder-note">Placeholder</span><small>At least two general meetings a semester.</small></dd></div>
+            <div><dt>Location</dt><dd>[TBA], Columbus campus<small>Room posted before each meeting.</small></dd></div>
+            <div><dt>Updates</dt><dd>Email and Instagram<small>Day-to-day updates on Slack.</small></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Call to action (Divi: section with the secondary background color; row with 2 columns: Text module + 2 Button modules with class btn-duo on the column.) -->
+    <section class="cta-band" aria-labelledby="jn-cta-title">
+      <div class="container">
+        <div>
+          <h2 id="jn-cta-title">Ready to join?</h2>
+          <p>Fill out the interest form and we will send you the details for the next general meeting. Questions first? Email us or read the Student FAQ.</p>
+        </div>
+        <div class="btn-duo btn-duo--dark">
+          <a class="btn" href="#" data-icon="arrow">Fill out the interest form</a>
+          <a class="btn" href="get-involved-faq.html" data-icon="arrow">Read the Student FAQ</a>
+        </div>
+      </div>
+    </section>
+    <!-- ===== PAGE CONTENT END ===== -->
+
+    <div id="page-next"></div>
   </main>
   <div id="site-footer"></div>
   <script src="assets/site.js"></script>

@@ -46,12 +46,19 @@
       ]}
     ]
   };
+  /* "This page" panel (bottom right): options that only exist on one page, e.g.
+     "show 1 / 2 / 3 sponsors" to see how a section looks with more or less content.
+     A page declares them in an inline script placed BEFORE boot.js:
+       <script>window.SO_PAGE_OPTIONS = [{ key: "sponsor-count", label: "...", def: "2", choices: [...] }];</script>
+     Keys must start with the page's own prefix (e.g. "sponsor-") so pages never collide.
+     CSS then switches on the attribute, e.g. [data-sponsor-count="1"] .x { ... } */
+  OPTIONS.page = window.SO_PAGE_OPTIONS || [];
   window.SO_OPTIONS = OPTIONS;
 
   var root = document.documentElement, saved = {};
   root.classList.add("js");
   try { saved = JSON.parse(localStorage.getItem("so-proto") || "{}") || {}; } catch (e) { saved = {}; }
-  OPTIONS.design.concat(OPTIONS.compare, OPTIONS.undecided).forEach(function (o) {
+  OPTIONS.design.concat(OPTIONS.compare, OPTIONS.undecided, OPTIONS.page).forEach(function (o) {
     var v = saved[o.key];
     var ok = o.choices.some(function (c) { return c.v === v; });
     root.setAttribute("data-" + o.key, ok ? v : o.def);

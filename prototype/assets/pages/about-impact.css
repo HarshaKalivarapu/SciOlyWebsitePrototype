@@ -1,0 +1,62 @@
+/* Our Impact (about-impact.html) — page-only styles, prefix im- */
+
+/* Stats on a light background: the home impact band's .stats, recolored
+   (Divi: Number Counter modules in a 4-column row) */
+.im-stats { padding-top: 36px; border-top: 2px solid var(--ink); }
+.im-stats .stat { border-left-color: var(--line); }
+.im-stats .stat__num { color: var(--ink); }
+.im-stats .stat__num sup { color: var(--red); }
+.im-stats .stat__label { color: var(--muted); }
+
+/* Year-by-year table (Divi: Text module containing a table, or a table plugin) */
+.im-table { background: var(--white); }
+.im-table .table { min-width: 820px; }
+.im-table tbody th { background: var(--white); text-transform: none; letter-spacing: 0; font: 600 19px/1.2 var(--font-head); color: var(--ink); white-space: nowrap; }
+.im-table tbody th small { display: block; margin-top: 4px; font: 500 13px/1.3 var(--font-body); color: var(--muted); }
+.im-table td { color: var(--ink); }
+.im-table td:last-child { color: var(--muted); font-size: 15px; max-width: 260px; }
+.im-table .im-tba { color: color-mix(in srgb, var(--muted) 70%, transparent); }
+.im-table .im-next th, .im-next td { background: color-mix(in srgb, var(--red-tint) 55%, white); }
+.im-next th { box-shadow: inset 3px 0 0 var(--red); }
+.im-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--red); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.im-table tr:last-child th { border-bottom: 0; }
+.im-table__note { margin: 16px 0 0; font-size: 15px; color: var(--muted); }
+
+/* Timeline: heading on the left, .schedule on the right */
+.im-time { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; }
+.im-time .section-head { margin-bottom: 0; position: sticky; top: 150px; }
+.im-time .schedule li { grid-template-columns: 120px 1fr; }
+
+/* Coach quote (Divi: Testimonial module, or a Text module with this class) */
+.im-quote { max-width: 880px; margin: 0 auto; text-align: center; }
+.im-quote::before { content: "\201C"; display: block; height: 56px; font: 700 96px/1 var(--font-head); color: var(--red); }
+.im-quote blockquote { margin: 0 0 24px; }
+.im-quote blockquote p { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.4 var(--font-head); color: var(--ink); }
+.im-quote figcaption { color: var(--muted); font-size: 16px; }
+.im-quote figcaption strong { color: var(--ink); }
+.im-quote .placeholder-note { display: none; }
+[data-notes="on"] .im-quote .placeholder-note { display: table; margin: 10px auto 0; }
+
+@media (max-width: 980px) {
+  .im-time { grid-template-columns: 1fr; gap: 32px; }
+  .im-time .section-head { position: static; }
+}
+@media (max-width: 640px) {
+  .im-stats { padding-top: 28px; }
+  .im-stats .stat__label { font-size: 15px; }
+  .im-time .schedule li { grid-template-columns: 1fr; }
+  /* Table becomes one stacked block per year on phones (no sideways scrolling) */
+  .im-table { overflow: visible; }
+  .im-table .table { min-width: 0; }
+  .im-table thead { display: none; }
+  .im-table tr { display: block; padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
+  .im-table tr:last-child { border-bottom: 0; }
+  .im-table tbody th, .im-table td { display: flex; gap: 12px; padding: 4px 0; border: 0; background: none !important; box-shadow: none !important; max-width: none !important; }
+  .im-table tbody th { align-items: baseline; gap: 10px; padding-bottom: 8px; }
+  .im-table tbody th small { margin: 0; }
+  .im-table td::before { content: attr(data-label); flex: none; width: 104px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+  .im-table td:empty { display: none; }
+  .im-table td:last-child { font-size: 15px; }
+  .im-table .im-next { background: color-mix(in srgb, var(--red-tint) 55%, white); box-shadow: inset 3px 0 0 var(--red); }
+  .im-quote::before { font-size: 76px; height: 46px; }
+}

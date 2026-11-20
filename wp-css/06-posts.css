@@ -1,0 +1,188 @@
+/* ----- wp-css/06-posts.css START (Phase 6: announcements) -----
+   To update it later, replace everything from this START line down to the matching END line.
+   Phase 6: announcement lists, the empty state, past-season rows, single post pages.
+   Paste LAST, after 05-pages-about-involved.css, directly above the END marker.
+
+   Targets Divi's Blog module (fullwidth layout) with class so-posts:
+     .so-posts article.et_pb_post
+       > h2|h3.entry-title > a
+       > p.post-meta > span.published, a (one per category), plus text separators " | " and ", "
+       > div.post-content > div.post-content-inner (excerpt), a.more-link
+   Title, body and Read more fonts/colors come from the Blog preset "New - Post List".
+   This file only does what Divi settings can't: the date column, the topic chip,
+   hiding the season category and separators, borders, and the empty state.
+   Colors use 02-base.css custom properties, with the same values as fallbacks.
+   ============================================================================ */
+
+/* ---------- The list ---------- */
+body:has(.so-header) .so-posts { border-top: 2px solid var(--so-ink, #1B1E23); }
+
+body:has(.so-header) .so-posts article.et_pb_post {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  column-gap: 36px;
+  margin: 0;
+  padding: 30px 0 28px;
+  border-bottom: 1px solid var(--so-line, #E2E5EA);
+}
+
+/* Meta line: date on top, topic chip under it, in the left column.
+   font-size: 0 hides the " | " and ", " text Divi puts between items. */
+body:has(.so-header) .so-posts .post-meta {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 2px 0 0;
+  padding: 0;
+  font-size: 0;
+  line-height: 1.4;
+}
+body:has(.so-header) .so-posts .post-meta .published {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--so-ink, #1B1E23);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Topic chip (a category link). Not clickable: category archive pages aren't designed. */
+body:has(.so-header) .so-posts .post-meta a,
+body:has(.so-header) .so-an-empty .so-tag {
+  display: inline-block;
+  padding: 4px 9px 3px;
+  border-radius: 3px;
+  background: var(--so-red-tint, #FBECEF);
+  color: var(--so-red, #BA0C2F);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  text-decoration: none;
+}
+body:has(.so-header) .so-posts .post-meta a { pointer-events: none; }
+/* Season categories (slug "YYYY-season") are for filtering only, never shown */
+body:has(.so-header) .so-posts .post-meta a[href*="-season"] { display: none; }
+
+body:has(.so-header) .so-posts .entry-title { grid-column: 2; margin: 0 0 8px; padding: 0; }
+body:has(.so-header) .so-posts .entry-title a { text-decoration: none; transition: color .2s; }
+body:has(.so-header) .so-posts article.et_pb_post:hover .entry-title a,
+body:has(.so-header) .so-posts .entry-title a:focus-visible { color: var(--so-red, #BA0C2F); }
+
+body:has(.so-header) .so-posts .post-content { grid-column: 2; }
+body:has(.so-header) .so-posts .post-content-inner { margin: 0 0 14px; }
+body:has(.so-header) .so-posts .post-content-inner p { margin: 0; padding: 0; }
+
+/* "read more" → "Read more →" */
+body:has(.so-header) .so-posts a.more-link { display: inline-block; margin: 0; text-decoration: none; }
+body:has(.so-header) .so-posts a.more-link::first-letter { text-transform: uppercase; }
+body:has(.so-header) .so-posts a.more-link::after {
+  content: "→";
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform .25s cubic-bezier(.2, .7, .2, 1);
+}
+body:has(.so-header) .so-posts a.more-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+body:has(.so-header) .so-posts article.et_pb_post:hover a.more-link::after { transform: translateX(4px); }
+
+/* ---------- Empty state ----------
+   The Blog module and the Text module "so-an-empty" sit in the same column.
+   No posts: hide the Blog module (and Divi's "No Results Found"), show the empty state. */
+body:has(.so-header) .so-posts:not(:has(article)) { display: none; }
+body:has(.so-header) .so-an-empty { display: none; }
+body:has(.so-header) .et_pb_column:not(:has(.so-posts article)) .so-an-empty { display: block; }
+
+body:has(.so-header) .so-an-empty p { color: var(--so-muted, #5A6270); max-width: 560px; }
+body:has(.so-header) .so-an-empty h4 {
+  margin: 26px 0 4px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--so-muted, #5A6270);
+}
+body:has(.so-header) .so-an-empty ul { list-style: none; margin: 0; padding: 0; max-width: 600px; }
+body:has(.so-header) .so-an-empty li {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--so-line, #E2E5EA);
+  font-size: 16px;
+}
+body:has(.so-header) .so-an-empty li .so-tag { justify-self: start; }
+
+/* ---------- Past updates: one row per season (class so-an-season) ---------- */
+body:has(.so-header) .so-an-season .so-posts { border-top: 0; }
+body:has(.so-header) .so-an-season .so-posts article.et_pb_post { grid-template-columns: 130px minmax(0, 1fr); }
+body:has(.so-header) .so-an-season .so-posts article.et_pb_post:first-of-type { padding-top: 0; }
+body:has(.so-header) .so-an-season .so-posts article.et_pb_post:last-of-type { padding-bottom: 0; border-bottom: 0; }
+/* A season whose list comes back empty is hidden instead of showing a bare year */
+body:has(.so-header) .so-an-season:not(:has(.so-posts article)) { display: none; }
+
+/* ---------- Single post page (body empty in our template = WordPress's own post page) ---------- */
+body:has(.so-header).single-post #sidebar { display: none; }
+body:has(.so-header).single-post #main-content .container::before { display: none; }
+body:has(.so-header).single-post #left-area {
+  float: none;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 0 72px;
+}
+body:has(.so-header).single-post .et_post_meta_wrapper .post-meta {
+  display: flex; flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 24px;
+  font-size: 0;
+}
+body:has(.so-header).single-post .et_post_meta_wrapper .post-meta .author { display: none; }
+body:has(.so-header).single-post .et_post_meta_wrapper .post-meta .published {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--so-ink, #1B1E23);
+}
+body:has(.so-header).single-post .et_post_meta_wrapper .post-meta a {
+  display: inline-block;
+  padding: 4px 9px 3px;
+  border-radius: 3px;
+  background: var(--so-red-tint, #FBECEF);
+  color: var(--so-red, #BA0C2F);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  text-decoration: none;
+  pointer-events: none;
+}
+body:has(.so-header).single-post .et_post_meta_wrapper .post-meta a[href*="-season"] { display: none; }
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+  body:has(.so-header) .so-posts article.et_pb_post,
+  body:has(.so-header) .so-an-season .so-posts article.et_pb_post {
+    grid-template-columns: 1fr;
+    padding: 24px 0 22px;
+  }
+  body:has(.so-header) .so-posts .post-meta {
+    grid-row: 1;
+    grid-column: 1;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 0 0 10px;
+  }
+  body:has(.so-header) .so-posts .entry-title,
+  body:has(.so-header) .so-posts .post-content { grid-column: 1; }
+  body:has(.so-header) .so-an-empty li { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* ----- wp-css/06-posts.css END ----- */

@@ -1,0 +1,38 @@
+/* Join the Club page (prefix jn-)
+   Small spacing tweaks only; every block on this page is a shared one. */
+
+/* "Experience helps" line under the checklist */
+.split p.jn-note { margin: -10px 0 30px; font-size: 16px; color: var(--ink); font-weight: 600; }
+
+/* Committees: the officer to-do sits a little further below the cards */
+.cards + .todo { margin-top: 40px; }
+
+/* Time commitment: the year timeline + callout row under the key facts */
+.jn-year { margin-top: 64px; }
+.jn-year h3 { margin-bottom: 18px; }
+.jn-year .schedule { max-width: none; }
+.jn-year .schedule li { grid-template-columns: 120px 1fr; }
+.jn-small { margin: 14px 0 0; font-size: 14.5px; color: var(--muted); }
+.jn-aside { padding-top: 48px; }
+
+/* How to join: link at the bottom of a step */
+.steps .jn-step-link { margin-top: 12px; font-size: 16px; }
+
+/* Meetings block under the steps */
+.jn-meet { margin-top: 72px; }
+.jn-meet h3 { margin-bottom: 18px; }
+.jn-join .kv { background: transparent; }
+
+@media (max-width: 980px) {
+  .jn-year { margin-top: 48px; }
+  .jn-aside { padding-top: 0; }
+}
+@media (max-width: 640px) {
+  .jn-year .schedule li { grid-template-columns: 1fr; }
+  .jn-meet { margin-top: 56px; }
+}
+
+/* Photo above the "Busy semester?" callout (Divi: Image module) */
+.jn-photo { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+.jn-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.jn-aside .callout { margin-top: 24px; }

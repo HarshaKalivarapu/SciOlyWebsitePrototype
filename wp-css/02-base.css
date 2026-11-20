@@ -1,0 +1,155 @@
+/* ----- wp-css/02-base.css START (Phase 2: colors, base type, buttons, sections, cards, FAQ) -----
+   Paste: Admin > Appearance > Custom CSS, between the NEW SITE CSS START/END markers,
+   as the FIRST file (before 03-header-footer.css). To update it later, replace everything
+   from this START line down to the matching END line.
+
+   The fence: every selector starts with body:has(.so-header), so only pages that use the
+   "New site" Theme Builder template (whose header section has class so-header) match.
+   Old pages ignore all of this.
+
+   Most styling lives in the Divi presets ("New - ..."). This file only does what the
+   presets can't: shared fallbacks for type and links, the eyebrow line, dark-section
+   text colors, the card icon disc, FAQ rules, and section spacing between neighbors.
+
+   Phone = Divi's phone breakpoint (767px and narrower), so CSS and preset phone values
+   switch at the same width. The prototype switched at 640px.
+
+   Colors: same values as the "New - ..." Divi color variables. If a color changes,
+   change it in the Variable Manager AND here.
+   ------------------------------------------------------------------------------------ */
+
+/* ---------- 1. Our colors, fonts and base text ---------- */
+body:has(.so-header) {
+  --so-red: #BA0C2F;         /* New - Red */
+  --so-red-dark: #8E0A24;    /* New - Red Dark */
+  --so-red-tint: #FBECEF;    /* New - Red Tint */
+  --so-second: #2B2F35;      /* New - Second (charcoal) */
+  --so-ink: #1B1E23;         /* New - Ink (main text) */
+  --so-muted: #5A6270;       /* New - Muted (secondary text) */
+  --so-line: #E2E5EA;        /* New - Line (borders) */
+  --so-surface: #F4F5F7;     /* New - Surface (light gray backgrounds) */
+  --so-white: #FFFFFF;       /* New - White */
+  --so-font-head: "IBM Plex Serif", Georgia, "Times New Roman", serif;   /* New - Heading Font */
+  --so-font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; /* New - Body Font */
+  --so-radius: 6px;
+  --so-ease: cubic-bezier(.2, .7, .2, 1);
+
+  font-family: var(--so-font-body);
+  font-weight: 400;   /* the old site's Theme Customizer sets body text to Medium (500); our pages use Regular (fix, Nov 17) */
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--so-ink);
+  background-color: var(--so-white);
+  -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 767px) {
+  body:has(.so-header) { font-size: 16.5px; }
+}
+
+body:has(.so-header) :focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--so-red) 70%, white);
+  outline-offset: 2px;
+}
+
+/* ---------- 2. Headings ----------
+   :where() keeps these weak on purpose: the Heading/Blurb/Toggle presets win wherever they
+   set a value. These rules cover headings typed inside a Text module, remove Divi's default
+   10px bottom padding, and give every heading the prototype's half-line gap below it. */
+body:has(.so-header) :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--so-font-head);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--so-ink);
+  padding-bottom: 0;
+  margin: 0 0 .5em;
+}
+body:has(.so-header) :where(h2) { font-size: clamp(30px, 3.4vw, 42px); }
+body:has(.so-header) :where(h3) { font-size: 22px; }
+
+/* ---------- 3. Links inside text (Text, Blurb and Toggle bodies) ----------
+   Red and semi-bold, underlined on hover (prototype .text-link without the arrow). */
+body:has(.so-header) :where(.et_pb_text_inner, .et_pb_blurb_description, .et_pb_toggle_content) a {
+  color: var(--so-red);
+  font-weight: 600;
+  text-decoration: none;
+}
+body:has(.so-header) :where(.et_pb_text_inner, .et_pb_blurb_description, .et_pb_toggle_content) a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 4. Buttons ----------
+   Colors, border, radius, padding, font and the arrow icon are set in the three Button
+   presets. CSS only adds the prototype's small arrow nudge on hover. */
+body:has(.so-header) .et_pb_button::after {
+  transition: translate .25s var(--so-ease), color .2s, opacity .2s;
+}
+body:has(.so-header) .et_pb_button:hover::after { translate: 4px 0; }
+@media (prefers-reduced-motion: reduce) {
+  body:has(.so-header) .et_pb_button:hover::after { translate: none; }
+}
+
+/* ---------- 5. Eyebrow (New - Eyebrow preset adds class so-eyebrow) ----------
+   The short red line before the label. */
+body:has(.so-header) .so-eyebrow .et_pb_text_inner {
+  display: flex; flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+body:has(.so-header) .so-eyebrow .et_pb_text_inner::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 2px;
+  background: var(--so-red);
+}
+
+/* ---------- 6. Sections ----------
+   Padding and backgrounds are in the Section presets. Two plain sections in a row share
+   one gap: the second drops its top padding (prototype .section + .section).
+   Surface and dark sections always keep their full padding. */
+body:has(.so-header) .so-section + .so-section { padding-top: 0; }
+
+/* Dark section (New - Section Dark preset adds class so-section-dark).
+   The text presets set dark text colors; here they flip to white. !important is needed
+   because Divi prints module text colors with !important. It only applies inside
+   dark sections. */
+body:has(.so-header) .so-section-dark :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--so-white) !important;
+}
+body:has(.so-header) .so-section-dark .et_pb_text,
+body:has(.so-header) .so-section-dark .et_pb_text :is(.et_pb_text_inner, p, li) {
+  color: rgba(255, 255, 255, .8) !important;
+}
+body:has(.so-header) .so-section-dark .so-eyebrow,
+body:has(.so-header) .so-section-dark .so-eyebrow :is(.et_pb_text_inner, p) {
+  color: var(--so-white) !important;
+}
+body:has(.so-header) .so-section-dark .so-eyebrow .et_pb_text_inner::before { height: 3px; }
+body:has(.so-header) .so-section-dark :where(.et_pb_text_inner, .et_pb_blurb_description, .et_pb_toggle_content) a {
+  color: var(--so-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 7. Card (New - Card preset on a Blurb adds class so-card) ----------
+   Divi's circle icon has 25px padding; 13px gives the prototype's 48px disc
+   around a 22px icon. */
+body:has(.so-header) .so-card .et-pb-icon-circle { padding: 13px; }
+body:has(.so-header) .so-card .et_pb_main_blurb_image { margin-bottom: 18px; }
+body:has(.so-header) .so-card :is(h1, h2, h3, h4, h5, h6) { padding-bottom: 0; }
+
+/* ---------- 8. FAQ (New - FAQ preset on a Toggle adds class so-faq) ----------
+   The first toggle of each group gets the dark top rule; answers keep clear of the icon. */
+body:has(.so-header) .so-faq:not(.so-faq + .so-faq) { border-top: 2px solid var(--so-ink); }
+body:has(.so-header) .so-faq .et_pb_toggle_title { margin: 0; }
+body:has(.so-header) .so-faq .et_pb_toggle_content { padding-right: 48px; }
+@media (max-width: 767px) {
+  body:has(.so-header) .so-faq .et_pb_toggle_content { padding-right: 0; }
+}
+
+/* ---------- 9. Script holders (Code modules that only hold a script get class so-script) ----------
+   The script still runs; the empty module just takes no space. Select it in Layers. */
+body:has(.so-header) .so-script { display: none; }
+
+/* ----- wp-css/02-base.css END ----- */

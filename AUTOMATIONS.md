@@ -1,68 +1,42 @@
-# Automations wishlist
+# Automations
 
-Things the site should handle on its own, so nobody has to remember to edit the site every year.
-We're **not building these yet**. This list is so we design for them now and pick a WordPress approach later.
-
-Add new items at the bottom. Fill in "How" once we decide.
+Things the site handles on its own, so nobody has to remember to edit it every year. The click-by-click build is in [wp-steps/phase-7.md](wp-steps/phase-7.md), and announcements are in [wp-steps/phase-6.md](wp-steps/phase-6.md). Add new items at the bottom.
 
 | # | Automation | Trigger | Status |
 |---|---|---|---|
-| 1 | Top announcement bar shows, hides, or changes its message by date | Registration opens or closes, event day | Idea |
-| 2 | Updates move to "See past updates" when the season ends | End of season | Idea |
-| 3 | Register buttons switch to "Registration closed" | Registration deadline | Idea |
-| 4 | Countdown on the Invitational card hides or changes on event day | Event start time | Idea |
-| 5 | Year, edition ("6th annual") and dates all come from one place | New season | Idea |
-| 6 | Footer copyright year updates itself | January 1 | Idea |
+| 1 | The top announcement bar changes its message by date | Registration deadline, event day | Planned: Phase 7, Step 3 |
+| 2 | Updates move to "Past updates" when the season ends | End of season | Planned: Phase 6 |
+| 3 | Register buttons switch to "Registration closed" | Registration deadline | Planned: Phase 7, Step 4 |
+| 4 | The countdown on the Invitational card changes on event day | Event start time | Planned: Phase 7, Step 5 |
+| 5 | Year, edition and dates come from one place | New season | Partly possible: Phase 7, Step 7 |
+| 6 | Footer copyright year updates itself | January 1 | Planned: Phase 7, Step 8 |
+
+**Page caching:** public pages are cached, so a date switch may reach visitors a little late. Phase 7, Step 2 measures by how much.
 
 ---
 
 ## 1. Announcement bar by date
-
-**What:** The red bar at the top of every page shows a message only while it's relevant. One possible schedule:
-
 | When | Message |
 |---|---|
-| Registration open → deadline | "Registration is open for the 2027 Ohio State Invitational…" + Register link |
-| Deadline → event day | Nothing, or "See you on January 23" + Event Day link |
-| After the event | Nothing, or "Results are posted" + Results link |
+| Until the registration deadline | "Registration for the 2027 Ohio State Invitational is now open." + Register link |
+| Deadline → day after the event | "Registration is closed. See you on Saturday, January 23." + Event Day link |
+| After the event | "Thank you for joining the 2027 Ohio State Invitational." + Results link |
 
-**Inputs needed:** registration open date, registration deadline, event date.
-
-**How (to decide):**
-- Divi's **Condition Options** on a module (*Date & Time*: show only before or after a date). This needs no code. We still need to confirm it's in our Divi 5 install.
-- Or a small script in Divi → Theme Options → Integration that reads the dates and hides the bar. It only works if the OSU network keeps scripts saved there (still untested).
+**How:** three copies of the announcement row in the header, each with a Divi **Conditions → Date & Time** rule. Exactly one shows at a time. No code needed.
 
 ## 2. Past updates archive
-
-**What:** This season's updates show on the Invitational page. When the season ends they disappear from there but stay readable under "See past updates."
-
-**How (to decide):** Make each update a WordPress **Post** with a season category (e.g. `season-2027`).
-- The Invitational page shows only the current season's category.
-- "See past updates" is the archive of the other seasons.
-- Each year, someone changes one category setting instead of moving content by hand.
+**How:** each update is a WordPress **Post** in a season category (e.g. "2027 season"). The Announcements page lists the current season; Past updates has one block per earlier season. Each new season: switch one category and add one block (it's on the yearly checklist).
 
 ## 3. Registration closed
-
-**What:** After the deadline, every "Register your team" button becomes "Registration closed" (or disappears).
-
-**How (to decide):** Same options as #1. Both buttons could be on the page, each with an opposite date condition.
+**How:** each Register button has a twin, "Registration closed", and the two have opposite date conditions (before / after the deadline).
 
 ## 4. Countdown on event day
-
-**What:** When the countdown hits zero, show "Happening today" or hide it, instead of 00:00:00:00.
-
-**How (to decide):** Divi's Countdown Timer module has no "after" state. We'd use Condition Options (#1) or a tiny script.
+**How:** three versions with date conditions: the countdown before the event, "Happening today" on the day, and "Results" afterwards. Divi's Countdown Timer has no "after" state of its own.
 
 ## 5. One source for season facts
+**How:** Divi's **Variable Manager** holds Text and Links variables (names in [wp-steps/CONVENTIONS.md](wp-steps/CONVENTIONS.md)), e.g. "New - Invitational Date" and "New - Registration Form". Each season you change them once, and every field that uses them updates.
 
-**What:** The year, edition number, date, venue and form link are typed in one place, and every page uses them. The prototype already does this: `SITE` in `prototype/assets/site.js`.
-
-**How (to decide):** Divi doesn't have site-wide variables out of the box. Options:
-- A **Global** module (edit once, updates everywhere) for the card and the announcement.
-- A shortcode plugin, if the OSU network allows plugins.
+**Divi version:** the site was updated to **5.19.0** around Nov 17, 2026. Since 5.18, a variable can sit inside a sentence ("The [New - Season Year] Invitational"), so far fewer facts need retyping each season. Test it once on the real site first.
 
 ## 6. Copyright year
-
-**What:** The footer shows the current year.
-
-**How (to decide):** Divi's footer usually supports a dynamic year. If not, a one-line script.
+**How:** Divi's **Current Date** dynamic content with the format `Y`, if it works in the footer text. If it doesn't, the year is typed, and the module's Admin Label says "edit every January".

@@ -1,0 +1,280 @@
+/* ----- wp-css/03-header-footer.css START (Phase 3: header and footer) -----
+   Paste: Admin > Appearance > Custom CSS, between the NEW SITE CSS markers, right after
+   the "02-base.css END" line. To update it later, replace everything from this START
+   line down to the matching END line.
+
+   What it covers (Theme Builder template "New site"):
+     Header section .so-header
+       - row .so-announce : announcement bar (Text module + Button .so-announce-link)
+       - row .so-bar      : main bar, sticky (Menu module, Inline Centered Logo, arc badge,
+                            dropdowns, shrink on scroll, phone menu; Button .so-bar-register)
+     Footer section .so-footer: rows .so-footer-top (4 columns) and .so-footer-bottom.
+   Fonts, sizes and button colors are set in Divi. This file only does what Divi can't:
+   the badge, the shrink, the dropdown look, the phone menu, the menu colors (so hover and
+   "current page" states work together), and the footer layout.
+
+   Divi markup it targets (Divi 5.13.1; read from Divi's own CSS/JS on our site):
+     .et_pb_menu > .et_pb_menu_inner_container > .et_pb_menu__logo-wrap      (shown at up to 980px)
+                                                > .et_pb_menu__wrap > .et_pb_menu__menu
+                                                  > nav.et-menu-nav > ul.et-menu > li > a
+     Divi's script adds li.et_pb_menu__logo-slot (a copy of the logo) in the middle of
+     ul.et-menu, and copies the menu into ul.et_mobile_menu for the phone menu.
+     While the bar is stuck to the top, Divi adds .et_pb_sticky to the row.
+   Colors and fonts: the custom properties from 02-base.css.
+   Phone = 767px and narrower (Divi's phone). The menu itself switches to the phone
+   menu at 980px, because that's where Divi's Menu module collapses.
+   ------------------------------------------------------------------------------------ */
+
+/* ---------- 1. Header numbers (the shrink lives here) ---------- */
+body:has(.so-header) {
+  --so-bar-h-open: 78px;   /* bar height before scrolling */
+  --so-bar-h: 78px;        /* bar height now */
+  --so-bs-open: 1;         /* badge scale before scrolling */
+  --so-bs: 1;              /* badge scale now */
+  --so-gutter: 24px;       /* = the header rows' left/right padding */
+  --so-hdr-t: .5s cubic-bezier(.4, 0, .2, 1);
+  --so-ico-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
+  --so-ico-mail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
+  --so-ico-instagram: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='20' x='2' y='2' rx='5'/%3E%3Cpath d='M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z'/%3E%3Cpath d='M17.5 6.5h.01'/%3E%3C/svg%3E");
+}
+body:has(.so-header) .so-bar.et_pb_sticky { --so-bar-h: 64px; --so-bs: .7; }
+@media (max-width: 980px) {
+  body:has(.so-header) { --so-bar-h-open: 64px; --so-bar-h: 64px; --so-bs-open: .76; --so-bs: .76; }
+  body:has(.so-header) .so-bar.et_pb_sticky { --so-bar-h: 60px; --so-bs: .6; }
+}
+@media (max-width: 767px) {
+  body:has(.so-header) { --so-gutter: 16px; }
+}
+
+/* ---------- 1b. The header section: no gap between its rows (fix, Nov 17) ----------
+   Divi 5 puts a 60px gap between rows in a section (its "section gutter"). */
+body:has(.so-header) .so-header { --vertical-gap: 0px; row-gap: 0; }
+
+/* ---------- 2. Announcement bar (row .so-announce) ---------- */
+body:has(.so-header) .so-announce .et_pb_column {
+  --flex-direction: row; flex-direction: row;   /* Divi 5 stacks a column's modules; put them on one line */
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  column-gap: 10px; row-gap: 2px; min-height: 26px;   /* + the row's 8px top/bottom padding = 42px */
+}
+body:has(.so-header) .so-announce .et_pb_column::before,
+body:has(.so-header) .so-announce .et_pb_column::after { content: none; }
+body:has(.so-header) .so-announce .et_pb_column > .et_pb_module { width: auto; margin: 0; }
+/* "Register your team": a Button module (no preset) made to look like an underlined link.
+   #page-container matches how Divi prints button styles, so these win without !important. */
+body:has(.so-header) #page-container .so-announce :is(a.so-announce-link, .so-announce-link a) {
+  display: inline-flex; align-items: center; gap: 6px;
+  --flex-direction: row; flex-direction: row;   /* Divi 5 makes the button itself a column flexbox, which put the arrow under the text (fix, Nov 17) */
+  padding: 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .6); border-radius: 0;
+  background: none; color: #fff; letter-spacing: 0; text-decoration: none; white-space: nowrap;
+  font: 700 15px/1.45 var(--so-font-body);
+  line-height: 1.45 !important;   /* Divi sets every button's line-height with !important */
+}
+body:has(.so-header) #page-container .so-announce :is(a.so-announce-link, .so-announce-link a):hover { border-bottom-color: #fff; }
+body:has(.so-header) #page-container .so-announce :is(a.so-announce-link, .so-announce-link a)::after {
+  content: ""; position: static; display: block; width: 15px; height: 15px; margin: 0;
+  opacity: 1; transform: none; background: currentColor;
+  -webkit-mask: var(--so-ico-arrow) center / contain no-repeat; mask: var(--so-ico-arrow) center / contain no-repeat;
+}
+body:has(.so-header) #page-container .so-announce :is(a.so-announce-link, .so-announce-link a):hover::after { translate: 3px 0; }
+@media (max-width: 767px) {
+  body:has(.so-header) .so-announce .et_pb_column { column-gap: 6px; }
+  body:has(.so-header) #page-container .so-announce :is(a.so-announce-link, .so-announce-link a) { font-size: 14px; }
+}
+
+/* ---------- 3. Main bar (row .so-bar) ---------- */
+body:has(.so-header) .so-bar {
+  position: relative; z-index: 100;   /* keeps the dropdowns and the badge above the page */
+  filter: drop-shadow(0 1px 0 var(--so-line)) drop-shadow(0 8px 14px rgba(16, 24, 40, .07));
+  transition: margin-bottom var(--so-hdr-t);
+}
+/* While stuck the bar is shorter. This margin makes up the difference, so the page
+   doesn't jump when the bar un-sticks and grows back. */
+body:has(.so-header) .so-bar.et_pb_sticky { margin-bottom: calc(var(--so-bar-h-open) - var(--so-bar-h)); }
+body:has(.so-header) .so-bar .et_pb_menu { background: transparent; width: 100%; }
+body:has(.so-header) .so-bar .et_pb_menu_inner_container { width: 100%; }
+body:has(.so-header) .so-bar .et_pb_menu_inner_container {
+  height: var(--so-bar-h); align-items: stretch; transition: height var(--so-hdr-t);
+}
+@media (min-width: 981px) {
+  body:has(.so-header) .so-bar :is(.et_pb_menu__wrap, .et_pb_menu__menu, .et-menu-nav) { align-items: stretch; }
+  /* Divi 5 doesn't let the menu grow inside its box (flex: 0 1 auto), so the tabs sat
+     left. Let it fill the bar and center the tabs (fix, Nov 17). */
+  body:has(.so-header) .so-bar .et_pb_menu__wrap { flex: 1 1 auto; justify-content: center; }
+}
+body:has(.so-header) .so-bar .et-menu-nav > ul {
+  gap: 62px; margin: 0; flex-wrap: nowrap; justify-content: center; align-items: stretch;
+}
+body:has(.so-header) .so-bar .et-menu-nav > ul > li { padding: 0; }
+body:has(.so-header) .so-bar .et-menu-nav > ul > li > a { padding: 0 2px; line-height: 1; opacity: 1; color: var(--so-ink); }
+body:has(.so-header) .so-bar .et-menu-nav > ul > li.menu-item-has-children > a { padding-right: 24px; }
+/* red underline: hover, keyboard focus, and the tab you're in */
+body:has(.so-header) .so-bar .et-menu-nav > ul > li > a::before {
+  content: ""; position: absolute; left: 0; right: 0; top: calc(50% + 15px); height: 2px;
+  background: var(--so-red); transform: scaleX(0); transition: transform .3s var(--so-ease);
+}
+body:has(.so-header) .so-bar .et-menu-nav > ul > li.menu-item-has-children > a::before { right: 24px; }
+body:has(.so-header) .so-bar .et-menu-nav > ul > li:is(:hover, :focus-within) > a::before,
+body:has(.so-header) .so-bar .et-menu-nav > ul > li:is(.current-menu-item, .current-menu-ancestor, .current-page-ancestor) > a::before { transform: scaleX(1); }
+body:has(.so-header) .so-bar .et-menu-nav > ul > li:is(.current-menu-item, .current-menu-ancestor, .current-page-ancestor) > a { color: var(--so-red); }
+/* the caret Divi draws after tabs that have a dropdown */
+body:has(.so-header) .so-bar .et-menu-nav > ul > li.menu-item-has-children > a::after {
+  font-size: 15px; color: var(--so-muted); transition: transform .25s var(--so-ease), color .25s;
+}
+body:has(.so-header) .so-bar .et-menu-nav > ul > li.menu-item-has-children:is(:hover, :focus-within) > a::after {
+  color: var(--so-red); transform: translateY(-50%) rotate(180deg);
+}
+@media (max-width: 1100px) {
+  body:has(.so-header) .so-bar .et-menu-nav > ul { gap: 28px; }
+}
+
+/* ---------- 4. Dropdowns: red top/bottom border, gray dividers ---------- */
+body:has(.so-header) .so-bar .et-menu-nav > ul > li > .sub-menu {
+  top: 100%; width: 320px; padding: 8px; background: var(--so-white);
+  border-top: 3px solid var(--so-red); border-bottom: 3px solid var(--so-red); border-radius: 0; box-shadow: none;
+}
+/* open away from the logo: left tabs open leftward, right tabs rightward */
+body:has(.so-header) .so-bar .et-menu-nav > ul > li:has(~ .et_pb_menu__logo-slot) > .sub-menu { left: auto; right: 0; }
+body:has(.so-header) .so-bar .et-menu-nav > ul > .et_pb_menu__logo-slot ~ li > .sub-menu { left: 0; right: auto; }
+@media (min-width: 981px) and (max-width: 1199px) {   /* narrow laptops: the leftmost tab opens rightward */
+  body:has(.so-header) .so-bar .et-menu-nav > ul > li:first-child > .sub-menu { left: 0; right: auto; }
+}
+body:has(.so-header) .so-bar .et-menu-nav > ul > li:focus-within > .sub-menu { opacity: 1; visibility: visible; }
+body:has(.so-header) .so-bar .et-menu-nav .sub-menu li { display: block; width: 100%; padding: 0; line-height: 1.4; }   /* full width, so the divider and hover reach the edge (fix, Nov 17) */
+body:has(.so-header) .so-bar .et-menu-nav .sub-menu li + li { border-top: 1px solid var(--so-line); }
+body:has(.so-header) .so-bar .et-menu-nav .sub-menu a {
+  display: block; width: auto; box-sizing: border-box; padding: 12px 14px; border-radius: 4px; opacity: 1;
+  font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--so-ink);
+  transition: background-color .15s, color .15s;
+}
+body:has(.so-header) .so-bar .et-menu-nav .sub-menu a:is(:hover, :focus-visible) { background: var(--so-surface); color: var(--so-red); }
+/* DESCRIPTIONS: the gray line under each item is the menu item's Title Attribute.
+   If we drop descriptions, delete this one rule. */
+body:has(.so-header) .so-bar .et-menu-nav .sub-menu a[title]::after {
+  content: attr(title); display: block; margin-top: 2px;
+  font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--so-muted);
+}
+
+/* ---------- 5. Arc badge behind the logo ----------
+   An arc (the bottom of a 196px circle) hanging 128px from the top of the bar, with a red
+   outline and the logo inside. Sizes are "desktop px x --so-bs", so one number shrinks it.
+   Desktop: the box is li.et_pb_menu__logo-slot. Tablet/phone: .et_pb_menu__logo-wrap. */
+body:has(.so-header) .so-bar :is(.et_pb_menu__logo-slot, .et_pb_menu_inner_container > .et_pb_menu__logo-wrap) {
+  position: relative; z-index: 2; flex: none; padding: 0;
+  width: calc(196px * var(--so-bs-open)); height: var(--so-bar-h);
+  clip-path: polygon(-40px 0, calc(100% + 40px) 0, calc(100% + 40px) 400px, -40px 400px);
+  transition: height var(--so-hdr-t);
+}
+body:has(.so-header) .so-bar .et_pb_menu__logo-slot { display: block; margin: 0 -18px; }   /* 62px gap - 18 = 44px to the tabs */
+body:has(.so-header) .so-bar :is(.et_pb_menu__logo-slot, .et_pb_menu_inner_container > .et_pb_menu__logo-wrap)::before {
+  content: ""; position: absolute; left: 50%; translate: -50% 0; box-sizing: border-box;
+  width: calc(196px * var(--so-bs)); height: calc(196px * var(--so-bs)); top: calc((128px - 196px) * var(--so-bs));
+  background: var(--so-white); border: 2px solid var(--so-red); border-radius: 50%;
+  transition: width var(--so-hdr-t), height var(--so-hdr-t), top var(--so-hdr-t);
+}
+body:has(.so-header) .so-bar .et_pb_menu__logo a { position: absolute; inset: 0; padding: 0; opacity: 1; }
+body:has(.so-header) .so-bar .et_pb_menu__logo img {
+  position: absolute; left: 50%; top: calc(8px * var(--so-bs)); margin: 0;
+  width: calc(92px * var(--so-bs)); max-width: none; height: auto; max-height: none;
+  transform: translateX(-50%);
+  transition: width var(--so-hdr-t), top var(--so-hdr-t), transform .35s var(--so-ease);
+}
+body:has(.so-header) .so-bar .et_pb_menu__logo a:hover img { transform: translateX(-50%) scale(1.04); }
+@media (max-width: 1100px) {
+  body:has(.so-header) .so-bar .et_pb_menu__logo-slot { margin: 0 8px; }   /* 28px gap + 8 = 36px */
+}
+
+/* ---------- 6. Tablet and phone (up to 980px): Menu button, badge, phone menu ---------- */
+@media (max-width: 980px) {
+  /* Menu button left, badge centered (Divi's Position setting puts the Register button right) */
+  body:has(.so-header) .so-bar .et_pb_menu_inner_container { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  body:has(.so-header) .so-bar .et_pb_menu_inner_container > .et_pb_menu__logo-wrap { grid-area: 1 / 2; margin: 0; }
+  body:has(.so-header) .so-bar .et_pb_menu__wrap { grid-area: 1 / 1; justify-self: start; }
+  body:has(.so-header) .so-bar .et_mobile_nav_menu { margin: 0; }
+  body:has(.so-header) .so-bar .mobile_nav .mobile_menu_bar {
+    display: inline-flex; flex-direction: row; align-items: center; gap: 8px; height: 42px; padding: 0 14px 0 10px;
+    border: 1px solid var(--so-line); border-radius: 999px; line-height: 1; transform: none; cursor: pointer;
+  }
+  body:has(.so-header) .so-bar .mobile_nav .mobile_menu_bar::before { top: 0; }
+  body:has(.so-header) .so-bar .mobile_nav .mobile_menu_bar::after { content: "Menu"; font: 600 15px/1 var(--so-font-body); color: var(--so-ink); }
+  body:has(.so-header) .so-bar .mobile_nav.opened .mobile_menu_bar::before { content: "M"; }   /* Divi's X icon */
+  body:has(.so-header) .so-bar .mobile_nav.opened .mobile_menu_bar::after { content: "Close"; }
+
+  /* the menu panel: full width under the bar; the badge stays on top of it */
+  body:has(.so-header) .so-bar .et_mobile_menu {
+    z-index: 1; top: 100%; left: calc(-1 * var(--so-gutter)); right: calc(-1 * var(--so-gutter)); width: auto;
+    height: calc(100vh - var(--so-bar-h)); height: calc(100dvh - var(--so-bar-h)); overflow-y: auto;
+    padding: 56px 24px 40px; background: var(--so-white); border: 0; box-shadow: none;
+  }
+  body:has(.so-header) .so-bar .et_mobile_menu > li { max-width: 560px; margin: 0 auto; padding: 0; border-bottom: 1px solid var(--so-line); }
+  body:has(.so-header) .so-bar .et_mobile_menu li a { border: 0; background: none; opacity: 1; }
+  body:has(.so-header) .so-bar .et_mobile_menu > li > a { padding: 18px 0; color: var(--so-ink); font: 600 24px/1.2 var(--so-font-head); }
+  body:has(.so-header) .so-bar .et_mobile_menu > li:is(.current-menu-item, .current-menu-ancestor, .current-page-ancestor) > a { color: var(--so-red); }
+  body:has(.so-header) .so-bar .et_mobile_menu .sub-menu { padding: 0 0 14px; }
+  body:has(.so-header) .so-bar .et_mobile_menu li li { padding: 0; }
+  body:has(.so-header) .so-bar .et_mobile_menu .sub-menu a {
+    margin-top: 2px; padding: 10px 14px; border-left: 2px solid var(--so-line); color: var(--so-muted);
+    font: 500 16.5px/1.4 var(--so-font-body);
+  }
+  body:has(.so-header) .so-bar .et_mobile_menu .sub-menu a:hover { color: var(--so-red); border-left-color: var(--so-red); }
+}
+@media (max-width: 767px) {
+  body:has(.so-header) .so-bar .mobile_nav .mobile_menu_bar { padding: 0 12px; }
+  body:has(.so-header) .so-bar .mobile_nav .mobile_menu_bar::after,
+  body:has(.so-header) .so-bar .mobile_nav.opened .mobile_menu_bar::after { content: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(.so-header) .so-header *,
+  body:has(.so-header) .so-header *::before,
+  body:has(.so-header) .so-header *::after { transition: none !important; }
+}
+
+/* ---------- 7. Footer (section .so-footer) ---------- */
+body:has(.so-header) .so-footer .so-footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.1fr; gap: 48px; }
+body:has(.so-header) .so-footer :is(.so-footer-top, .so-footer-bottom)::before,
+body:has(.so-header) .so-footer :is(.so-footer-top, .so-footer-bottom)::after { content: none; display: none; }
+body:has(.so-header) .so-footer :is(.so-footer-top, .so-footer-bottom) > .et_pb_column { float: none; width: auto; max-width: none; margin: 0; }
+body:has(.so-header) .so-footer .so-footer-top > .et_pb_column { gap: 0; }   /* the h4 margin below sets the gap */
+body:has(.so-header) .so-footer .so-footer-top .et_pb_column > .et_pb_module { margin-bottom: 0; }
+@media (max-width: 1100px) {
+  body:has(.so-header) .so-footer .so-footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 767px) {
+  body:has(.so-header) .so-footer .so-footer-top { grid-template-columns: 1fr; gap: 36px; }
+}
+body:has(.so-header) .so-footer h4 { margin: 4px 0 16px; padding: 0; }
+/* links in footer text: same color as the text (02-base.css makes text links red) */
+body:has(.so-header) .so-footer .et_pb_text_inner a { color: inherit; font-weight: inherit; }
+body:has(.so-header) .so-footer a { text-decoration: none; }
+body:has(.so-header) .so-footer a:hover { color: var(--so-white); text-decoration: underline; text-underline-offset: 3px; }
+/* the three link lists are Menu modules: always a plain vertical list, never a phone menu */
+body:has(.so-header) .so-footer .et_pb_menu { background: transparent; }
+body:has(.so-header) .so-footer .et_pb_menu .et_pb_menu__wrap { justify-content: flex-start !important; }   /* Divi prints flex-end !important for tablet/phone */
+body:has(.so-header) .so-footer .et_pb_menu .et_pb_menu__menu { display: block; }
+body:has(.so-header) .so-footer .et_pb_menu .et_mobile_nav_menu { display: none; }
+body:has(.so-header) .so-footer .et_pb_menu .et-menu { display: grid; gap: 10px; margin: 0; text-align: left; }
+body:has(.so-header) .so-footer .et_pb_menu .et-menu > li { display: block; margin: 0; padding: 0; font-size: inherit; line-height: 1.6; }
+body:has(.so-header) .so-footer .et_pb_menu .et-menu > li > a { padding: 0; opacity: 1; color: rgba(255, 255, 255, .8); white-space: normal; }
+body:has(.so-header) .so-footer .et_pb_menu .et-menu > li > a:hover { color: var(--so-white); }
+/* logo disc + name (first column) */
+body:has(.so-header) .so-footer .so-footer-brand { margin: 0 0 18px; padding: 0; }
+body:has(.so-header) .so-footer .so-footer-brand a { display: flex; flex-direction: row; gap: 16px; align-items: center; }
+body:has(.so-header) .so-footer .so-footer-brand a:hover { text-decoration: none; }
+body:has(.so-header) .so-footer .so-footer-disc { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--so-white); }
+body:has(.so-header) .so-footer .so-footer-disc img { width: 50px; height: auto; }
+body:has(.so-header) .so-footer .so-footer-name { color: var(--so-white); font: 600 19px/1.25 var(--so-font-head); }
+/* mail and Instagram icons on any email/Instagram link in the footer */
+body:has(.so-header) .so-footer a:is([href^="mailto:"], [href*="instagram.com"]) { display: inline-flex; flex-direction: row; gap: 10px; align-items: center; }
+body:has(.so-header) .so-footer a:is([href^="mailto:"], [href*="instagram.com"])::before {
+  content: ""; flex: none; width: 1em; height: 1em; background: currentColor;
+  -webkit-mask: var(--so-ico-mail) center / contain no-repeat; mask: var(--so-ico-mail) center / contain no-repeat;
+}
+body:has(.so-header) .so-footer a[href*="instagram.com"]::before { -webkit-mask-image: var(--so-ico-instagram); mask-image: var(--so-ico-instagram); }
+/* bottom line: name on the left, (c) year + back to top on the right; wraps on phones */
+body:has(.so-header) .so-footer .so-footer-bottom {
+  display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
+body:has(.so-header) .so-footer .so-footer-bottom > .et_pb_column:last-child { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 5px; }
+body:has(.so-header) .so-footer .so-footer-bottom .et_pb_module { margin: 0; }
+
+/* ----- wp-css/03-header-footer.css END ----- */

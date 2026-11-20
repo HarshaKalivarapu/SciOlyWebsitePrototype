@@ -12,3 +12,6 @@ dist/
 # Local scratch / exports
 *.log
 *.tmp
+
+# WordPress notes copied from the logged-in site (may contain session codes)
+wp-notes/

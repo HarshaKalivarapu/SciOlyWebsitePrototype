@@ -26,28 +26,32 @@
     }
   };
 
-  /* ---------- Navigation: tabs and their sections ---------- */
+  /* ---------- Navigation: tabs and their subtab pages ----------
+     Every subtab is its own page. A tab's first subtab IS the tab's page
+     (clicking "Invitational" opens Overview). In WordPress these become
+     parent pages with child pages, e.g. /invitational/ and /invitational/event-day/.
+     Pages that aren't in the menu (like Past Updates) set data-sub to the subtab
+     they belong under, so that subtab stays highlighted. */
   var NAV = [
     { id: "invitational", label: "Invitational", href: "invitational.html", side: "left", sections: [
-      { id: "overview", label: "Overview", desc: "Date, venue, fees and registration" },
-      { id: "announcements", label: "Announcements", desc: "Updates for registered teams" },
-      { id: "event-day", label: "Event Day", desc: "Schedule, map, parking and food" },
-      { id: "events", label: "Events & Rules", desc: "This season's events and modifications" },
-      { id: "past-tests", label: "Past Tests & Results", desc: "Practice with our previous exams" },
-      { id: "faq", label: "FAQ", desc: "Answers for coaches" },
-      { id: "treasurers", label: "For School Treasurers", desc: "W-9 and payment information" }
+      { id: "overview", label: "Overview", desc: "Date, venue, fees and registration", href: "invitational.html" },
+      { id: "announcements", label: "Announcements", desc: "Updates for registered teams", href: "invitational-announcements.html" },
+      { id: "event-day", label: "Event Day", desc: "Schedule, map, parking and food", href: "invitational-event-day.html" },
+      { id: "events", label: "Events & Rules", desc: "This season's events and modifications", href: "invitational-events.html" },
+      { id: "past-tests", label: "Past Tests & Results", desc: "Practice with our previous exams", href: "invitational-past-tests.html" },
+      { id: "faq", label: "FAQ", desc: "Common questions about the tournament", href: "invitational-faq.html" },
+      { id: "treasurers", label: "Payment Details", desc: "Fees, due dates and the W-9", href: "invitational-treasurers.html" }
     ]},
     { id: "about", label: "About", href: "about.html", side: "left", sections: [
-      { id: "who-we-are", label: "Who We Are", desc: "Our mission and our story" },
-      { id: "what-we-do", label: "What We Do", desc: "Invitational, outreach and volunteering" },
-      { id: "impact", label: "Impact", desc: "Our reach, by the numbers" },
-      { id: "team", label: "Our Team", desc: "Meet the officers" }
+      { id: "who-we-are", label: "Who We Are", desc: "Our mission and our story", href: "about.html" },
+      { id: "impact", label: "Impact", desc: "What we do and the difference it makes", href: "about-impact.html" },
+      { id: "team", label: "Our Team", desc: "Our officers and advisors", href: "about-team.html" }
     ]},
     { id: "get-involved", label: "Get Involved", href: "get-involved.html", side: "right", sections: [
-      { id: "join", label: "Join the Club", desc: "For OSU students: committees and membership" },
-      { id: "volunteer", label: "Volunteer", desc: "Help run a tournament day" },
-      { id: "sponsor", label: "Sponsor Us", desc: "Support Science Olympiad at Ohio State" },
-      { id: "faq", label: "Student FAQ", desc: "Common questions from students" }
+      { id: "join", label: "Join the Club", desc: "For OSU students: committees and membership", href: "get-involved.html" },
+      { id: "volunteer", label: "Volunteer", desc: "Help run a tournament day", href: "get-involved-volunteer.html" },
+      { id: "sponsor", label: "Sponsor Us", desc: "Support Science Olympiad at Ohio State", href: "get-involved-sponsor.html" },
+      { id: "faq", label: "Student FAQ", desc: "Common questions from students", href: "get-involved-faq.html" }
     ]},
     { id: "contact", label: "Contact", href: "contact.html", side: "right", sections: [] }
   ];
@@ -66,7 +70,9 @@
   window.SO_ICON = icon;
 
   var page = document.body.getAttribute("data-page") || "home";
+  var sub = document.body.getAttribute("data-sub") || "";
   function cur(item) { return item.id === page ? ' aria-current="page"' : ""; }
+  function subCur(item, s) { return item.id === page && s.id === sub ? ' aria-current="page"' : ""; }
 
   /* ---------- Header ---------- */
   function navItem(item) {
@@ -76,7 +82,7 @@
     if (has) {
       html += '<button class="nav__caret" type="button" aria-expanded="false" aria-label="Show ' + item.label + ' sections">' + icon("chevron") + "</button>" +
         '<ul class="dropdown">' + item.sections.map(function (s) {
-          return '<li><a href="' + item.href + "#" + s.id + '"><strong>' + s.label + "</strong><span>" + s.desc + "</span></a></li>";
+          return '<li><a href="' + s.href + '"' + subCur(item, s) + "><strong>" + s.label + "</strong><span>" + s.desc + "</span></a></li>";
         }).join("") + "</ul>";
     }
     return html + "</li>";
@@ -118,7 +124,7 @@
             "</div>";
           if (has) {
             row += '<ul class="mm-sub" id="mm-sub-' + i + '" hidden>' + item.sections.map(function (s) {
-              return '<li><a href="' + item.href + "#" + s.id + '">' + s.label + "</a></li>";
+              return '<li><a href="' + s.href + '"' + subCur(item, s) + ">" + s.label + "</a></li>";
             }).join("") + "</ul>";
           }
           return row + "</li>";
@@ -135,7 +141,7 @@
     if (!slot) return;
     function links(id, limit) {
       var item = NAV.filter(function (n) { return n.id === id; })[0];
-      return item.sections.slice(0, limit || 99).map(function (s) { return '<li><a href="' + item.href + "#" + s.id + '">' + s.label + "</a></li>"; }).join("");
+      return item.sections.slice(0, limit || 99).map(function (s) { return '<li><a href="' + s.href + '">' + s.label + "</a></li>"; }).join("");
     }
     slot.outerHTML =
       '<footer class="site-footer"><div class="container">' +
@@ -145,11 +151,11 @@
             "<p>OSU students organizing the annual Ohio State Invitational for high school Science Olympiad teams, and supporting Science Olympiad across Ohio.</p>" +
           "</div>" +
           "<div><h4>Invitational</h4><ul>" + links("invitational", 5) + "</ul></div>" +
-          "<div><h4>Get Involved</h4><ul>" + links("get-involved") + '<li><a href="about.html#team">Our Team</a></li></ul></div>' +
+          "<div><h4>Get Involved</h4><ul>" + links("get-involved") + '<li><a href="about-team.html">Our Team</a></li></ul></div>' +
           '<div class="footer__contact"><h4>Contact</h4><ul>' +
             '<li><a href="mailto:' + SITE.email + '">' + icon("mail") + SITE.email + "</a></li>" +
             '<li><a href="' + SITE.instagram + '" target="_blank" rel="noopener">' + icon("instagram") + SITE.instagramHandle + "</a></li>" +
-            '<li><a href="contact.html">Contact form</a></li>' +
+            '<li><a href="contact.html#form">Contact form</a></li>' +
           "</ul></div>" +
         "</div>" +
         '<div class="footer__bottom"><span>' + SITE.fullName + " · An OSU sponsored student organization</span><span>© " + new Date().getFullYear() + " · <a href=\"#main\">Back to top ↑</a></span></div>" +
@@ -178,7 +184,9 @@
       { id: "comparePanel", side: "left", fab: "⇄ Compare options", fabClass: "design-fab--alt", title: "Compare options",
         note: "Flip between versions of the changes we're discussing. This list changes as we go. Defaults are my current picks.", opts: OPTS.compare, reset: true },
       { id: "undecidedPanel", side: "right", fab: "? Undecided", fabClass: "design-fab--undecided", title: "Undecided",
-        note: "Calls that could go either way. We'll settle these later, maybe with the team.", opts: OPTS.undecided, reset: true }
+        note: "Calls that could go either way. We'll settle these later, maybe with the team.", opts: OPTS.undecided, reset: true },
+      { id: "pagePanel", side: "right", fab: "▤ This page", fabClass: "design-fab--alt", title: "This page",
+        note: "Options for this page only: placeholder amounts and layout versions to compare.", opts: OPTS.page, reset: true }
     ].filter(function (p) { return p.opts && p.opts.length; });
 
     function control(o) {
@@ -344,32 +352,34 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
-  function initSubnav() {
-    var nav = document.querySelector(".subnav");
-    if (!nav || !("IntersectionObserver" in window)) return;
-    var links = nav.querySelectorAll("a");
-    var map = {};
-    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        links.forEach(function (a) { a.classList.remove("is-active"); });
-        var a = map[en.target.id];
-        if (a) { a.classList.add("is-active"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); }
-      });
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
-  }
-
-  /* Build a page's section bar straight from NAV, so tabs + subtabs live in one place */
+  /* Subtab bar: links to the tab's subtab pages, current one highlighted.
+     On phones the bar scrolls sideways, so bring the current link into view. */
+  function tabItem() { return NAV.filter(function (n) { return n.id === page; })[0]; }
   function renderSubnav() {
     var slot = document.getElementById("subnav");
     if (!slot) return;
-    var item = NAV.filter(function (n) { return n.id === page; })[0];
+    var item = tabItem();
     if (!item || !item.sections.length) { slot.remove(); return; }
-    slot.outerHTML = '<nav class="subnav" aria-label="' + item.label + ' sections"><div class="container"><ul>' +
-      item.sections.map(function (s) { return '<li><a href="#' + s.id + '">' + s.label + "</a></li>"; }).join("") +
-      "</ul></div></nav>";
+    slot.outerHTML = '<nav class="subnav" aria-label="' + item.label + ' pages"><div class="container"><ul>' +
+      item.sections.map(function (s) {
+        return '<li><a href="' + s.href + '"' + (s.id === sub ? ' class="is-active" aria-current="page"' : "") + ">" + s.label + "</a></li>";
+      }).join("") + "</ul></div></nav>";
+    var on = document.querySelector(".subnav a.is-active");
+    if (on) { var ul = on.closest("ul"); ul.scrollLeft = on.offsetLeft - (ul.clientWidth - on.offsetWidth) / 2; }
+  }
+
+  /* Previous / next subtab links at the bottom of a subtab page */
+  function renderPageNext() {
+    var slot = document.getElementById("page-next");
+    if (!slot) return;
+    var item = tabItem(), list = item ? item.sections : [], i = -1;
+    list.forEach(function (s, k) { if (s.id === sub) i = k; });
+    if (i < 0) { slot.remove(); return; }
+    var prev = list[i - 1], next = list[i + 1];
+    slot.outerHTML = '<nav class="page-next" aria-label="More in ' + item.label + '"><div class="container">' +
+      (prev ? '<a class="page-next__link page-next__link--prev" href="' + prev.href + '"><small>Previous</small><span>' + prev.label + "</span></a>" : "<span></span>") +
+      (next ? '<a class="page-next__link page-next__link--next" href="' + next.href + '"><small>Next</small><span>' + next.label + "</span></a>" : "") +
+      "</div></nav>";
   }
 
   /* Fill [data-site="key"] text from SITE, so dates/links are edited once */
@@ -385,11 +395,11 @@
 
   renderHeader();
   renderSubnav();
+  renderPageNext();
   renderFooter();
   fillFacts();
   renderProtoPanels();
   initHeader();
   initCountdown();
   initReveals();
-  initSubnav();
 })();

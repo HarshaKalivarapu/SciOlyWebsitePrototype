@@ -1,0 +1,41 @@
+/* Who We Are (about.html) — page-only styles, prefix ab- */
+
+/* Mission statement: one large sentence (Divi: Text module, heading font, larger size) */
+.ab-mission { padding: 96px 0 100px; text-align: center; }
+.ab-mission__statement {
+  max-width: 900px; margin: 0 auto;
+  font: 500 clamp(26px, 3vw, 38px)/1.3 var(--font-head); color: var(--ink);
+}
+
+/* Our story: text column first, photo second */
+.ab-story { align-items: start; }
+.ab-story .prose p { font-size: 17.5px; }
+.ab-story .framed { margin-top: 8px; }
+.ab-facts { margin-top: 72px; }
+.ab-facts dd { font-size: 17px; }
+
+/* Values: four ruled, numbered columns (Divi: a row with 4 columns of Text modules) */
+.ab-values {
+  list-style: none; margin: 0; padding: 0; counter-reset: ab-value;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px;
+}
+.ab-values li { counter-increment: ab-value; padding-top: 22px; border-top: 2px solid var(--ink); }
+.ab-values li::before {
+  content: counter(ab-value, decimal-leading-zero); display: block; margin-bottom: 14px;
+  font: 700 14px/1 var(--font-body); letter-spacing: .12em; color: var(--red);
+}
+.ab-values h3 { font-size: 21px; margin-bottom: 8px; }
+.ab-values p { color: var(--muted); margin: 0; }
+.ab-values__note { margin: 20px 0 0; }
+
+@media (max-width: 980px) {
+  .ab-values { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .ab-story { gap: 44px; }
+  .ab-story .framed { max-width: 620px; }
+}
+@media (max-width: 640px) {
+  .ab-mission { padding: 68px 0 72px; }
+  .ab-mission__statement { font-size: 25px; }
+  .ab-values { grid-template-columns: 1fr; row-gap: 28px; }
+  .ab-facts { margin-top: 48px; }
+}

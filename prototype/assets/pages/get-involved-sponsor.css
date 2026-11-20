@@ -1,0 +1,103 @@
+/* =========================================================
+   Sponsor Us page (prefix sp-)
+   ========================================================= */
+
+/* Key facts row under the "Why sponsor" split */
+.sp-facts { margin-top: 88px; }
+
+/* Where funds go: labeled bars (Divi: Bar Counters module) */
+.sp-funds { align-items: center; }
+.sp-funds .lead { margin-bottom: 28px; }
+.sp-w9 { background: var(--white); }
+.sp-w9 p { color: var(--muted); margin: 0; }
+.sp-bars { padding: 36px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+.sp-bars__title { font: 600 19px/1.35 var(--font-head); margin: 0 0 24px; }
+.sp-bars__title .placeholder-note { margin: 0 0 0 8px; vertical-align: 2px; font-family: var(--font-body); }
+.sp-bars ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.sp-bars li { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: baseline; }
+.sp-bars__label { font-weight: 600; }
+.sp-bars__pct { font: 600 18px/1 var(--font-head); color: var(--red); font-variant-numeric: tabular-nums; }
+.sp-bars__track { grid-column: 1 / -1; height: 10px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+.sp-bars__track span { display: block; height: 100%; width: var(--pct); border-radius: inherit; background: var(--red); }
+.sp-bars li:nth-child(even) .sp-bars__track span { background: var(--second); }
+.js .sp-bars__track span { width: 0; transition: width 1.1s var(--ease) .3s; }
+.js .sp-bars.is-in .sp-bars__track span { width: var(--pct); }
+.sp-funds + .container .todo { margin-top: 48px; }
+
+/* "Example levels" notice above the tiers (Divi: Text module with a CSS class) */
+.sp-draft {
+  margin-bottom: 28px; padding: 16px 22px; border: 2px dashed color-mix(in srgb, var(--second) 35%, white);
+  border-radius: var(--radius); color: var(--muted); background: var(--white);
+}
+.sp-draft strong { color: var(--ink); }
+
+/* Tier cards (Divi: Pricing Tables module, or Blurbs) */
+.sp-tier { position: relative; padding-top: 34px; }
+.sp-tier--mid { box-shadow: var(--shadow-card); border-top-width: 5px; }
+.sp-tier__flag {
+  position: absolute; top: 16px; right: 16px; padding: 3px 10px; border-radius: 999px;
+  background: var(--surface); color: var(--muted); font: 700 11.5px/1.4 var(--font-body); letter-spacing: .1em; text-transform: uppercase;
+}
+.sp-tier .card__kicker { font-size: 13.5px; }
+.sp-tier__amt { font: 600 36px/1.1 var(--font-head); color: var(--ink); margin: 0 0 22px !important; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.sp-perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.sp-perks li { position: relative; padding-left: 28px; color: var(--muted); line-height: 1.45; }
+.sp-perks li::before {
+  content: ""; position: absolute; left: 2px; top: .45em; width: 12px; height: 7px;
+  border-left: 2px solid var(--red); border-bottom: 2px solid var(--red); transform: rotate(-45deg);
+}
+.sp-inkind { margin: 32px 0 0; max-width: 760px; color: var(--muted); }
+.sp-inkind strong { color: var(--ink); }
+
+/* Sponsor logo wall: any number of logos, centered, wrapping
+   (Divi: a row with Image modules, or a Gallery module in grid mode, with the class sp-wall) */
+.sp-wall-head { margin-inline: auto; text-align: center; }
+.sp-wall { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.sp-logo { flex: 0 1 calc((100% - 60px) / 4); display: grid; gap: 10px; text-align: center; }
+.sp-logo__box {
+  aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  color: #A3AAB5; font: 700 14px/1 var(--font-body); letter-spacing: .22em; text-transform: uppercase;
+  transition: border-color .2s, box-shadow .2s;
+}
+.sp-logo__box svg { width: 30px; height: 30px; fill: #D5D9DF; }
+.sp-logo:hover .sp-logo__box { border-color: #C9CED6; box-shadow: var(--shadow-card); }
+.sp-logo__name { font-size: 15px; font-weight: 600; color: var(--muted); }
+.sp-wall-foot { margin: 40px 0 0; text-align: center; color: var(--muted); }
+.sp-wall-foot .text-link { margin-left: 6px; }
+
+/* Empty state: no sponsors yet */
+.sp-none { display: none; max-width: 640px; margin-inline: auto; text-align: center; }
+.sp-none h2 { margin-bottom: 14px; }
+.sp-none p { color: var(--muted); font-size: 18px; margin-bottom: 30px; }
+.sp-ghosts { display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 40px; }
+.sp-ghosts span { width: 120px; aspect-ratio: 3 / 2; border: 2px dashed #C9CED6; border-radius: var(--radius); }
+.sp-ghosts span:nth-child(2) {
+  width: 180px; display: grid; place-items: center; border-color: var(--red); background: var(--white);
+  color: var(--red); font: 700 12.5px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase;
+}
+
+/* Prototype page option: number of sponsors */
+[data-sp-count="0"] .sp-has { display: none; }
+[data-sp-count="0"] .sp-none { display: block; }
+[data-sp-count="1"] .sp-logo:nth-child(n+2),
+[data-sp-count="3"] .sp-logo:nth-child(n+4) { display: none; }
+[data-sp-count="1"] .sp-logo { flex-basis: min(100%, 400px); }
+[data-sp-count="1"] .sp-logo__box svg { width: 40px; height: 40px; }
+
+@media (max-width: 980px) {
+  .sp-facts { margin-top: 64px; }
+  .sp-logo { flex-basis: calc((100% - 40px) / 3); }
+}
+@media (max-width: 640px) {
+  .sp-facts { margin-top: 48px; }
+  .sp-bars { padding: 26px 20px; }
+  .sp-bars__title .placeholder-note { margin: 8px 0 0; display: table; }
+  .sp-wall { gap: 14px; }
+  .sp-logo { flex-basis: calc((100% - 14px) / 2); }
+  .sp-ghosts { gap: 10px; }
+  .sp-ghosts span { width: 72px; }
+  .sp-ghosts span:nth-child(2) { width: 132px; font-size: 11px; }
+  .sp-none p { font-size: 17px; }
+  .sp-none .btn { width: 100%; justify-content: center; }
+}
