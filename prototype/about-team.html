@@ -4,8 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Our Team · Science Olympiad at Ohio State</title>
-  <meta name="description" content="Meet the officers and committees who run Science Olympiad at Ohio State and the Ohio State Invitational.">
-  <script>window.SO_PAGE_OPTIONS = [{ key: "tm-count", label: "Number of officers", def: "8", choices: [{ v: "4", label: "4" }, { v: "8", label: "8" }, { v: "12", label: "12" }] }];</script>
+  <meta name="description" content="Meet the officers and faculty advisors of Science Olympiad at Ohio State, the student organization that runs the Ohio State Invitational.">
+  <script>window.SO_PAGE_OPTIONS = [
+    { key: "tm-layout", label: "Officer layout", def: "groups", undecided: true, choices: [
+      { v: "groups", label: "Core + Exec" }, { v: "lead", label: "Pres & VP first" }] },
+    { key: "tm-look", label: "Officer card style", def: "photo", undecided: true, choices: [
+      { v: "photo", label: "Photo cards" }, { v: "circle", label: "Portraits" }] },
+    { key: "tm-group-color", label: "Group title color", def: "gray", undecided: true, choices: [
+      { v: "gray", label: "Gray" }, { v: "red", label: "Red" }] }
+  ];</script>
   <script src="assets/boot.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,214 +28,161 @@
       <div class="container">
         <div class="crumbs"><a href="index.html">Home</a> / <a href="about.html">About</a> / Our Team</div>
         <h1>Our Team</h1>
-        <p>Meet the officers and committees who run Science Olympiad at Ohio State.</p>
+        <p>Meet the officers and faculty advisors behind Science Olympiad at Ohio State.</p>
       </div>
     </section>
     <div id="subnav"></div>
 
     <!-- ===== PAGE CONTENT START ===== -->
+    <!-- PROTOTYPE ONLY: three options. Defaults (the recommendation): layout "Core + Exec", card style
+         "Photo cards" (both in the "Undecided" panel), group title color "Gray" ("This page" panel).
+         The other choices exist only for comparing; the real page builds ONE of each.
+         The cards are a single list that the page CSS rearranges per layout and style. -->
 
-    <!-- Officer board. Divi: one row (4 columns on desktop), one Person or Blurb module per officer.
-         Each year: swap the photo, name, role, major/year and bio in each module. Delete or duplicate modules to match the board size. -->
+    <!-- Team. Divi: one section. Row 1: Text module (heading). Then one row per group: a Text module for the
+         group title (H3, class so-tm-group: small uppercase label, thin rule to its right) above a column of
+         Person modules (preset "New - Officer", class so-officer). Groups: Core officers, Executive board,
+         Faculty advisors. Layout "Pres & VP first": President and VP sit in their own row above the rest
+         (extra module class so-officer--lead), and one "Officers" title replaces the Core / Exec titles. -->
     <section class="section" aria-labelledby="tm-board-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Officer board &middot; 2026&ndash;27</span>
-          <h2 id="tm-board-title">The students behind the invitational</h2>
-          <p>Our officers plan the Ohio State Invitational, lead the club's committees, and are the first point of contact for coaches, members and partners. Every officer is a current OSU student.</p>
-          <span class="placeholder-note">Placeholder names, roles and bios</span>
+          <span class="eyebrow">Leadership</span>
+          <h2 id="tm-board-title">Meet the team</h2>
+          <span class="placeholder-note">Placeholder names, photos and departments</span>
         </div>
-        <div class="tm-grid">
-          <article class="tm-card reveal">
+        <div class="tm-board tm-board--officers">
+          <h3 class="tm-group tm-group--all reveal">Officers</h3>
+          <h3 class="tm-group tm-group--core reveal">Core officers</h3>
+          <article class="tm-card tm-card--lead reveal">
             <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
             <div class="tm-card__body">
               <p class="tm-card__role">President</p>
-              <h3 class="tm-card__name">Officer Name</h3>
+              <h4 class="tm-card__name">Officer Name</h4>
               <p class="tm-card__meta">Major &middot; Year</p>
-              <p class="tm-card__bio">Competed in Chemistry Lab and Forensics in high school.</p>
             </div>
           </article>
-          <article class="tm-card reveal" style="--d:0.08s">
+          <article class="tm-card tm-card--lead reveal" style="--d:0.06s">
             <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
             <div class="tm-card__body">
               <p class="tm-card__role">Vice President</p>
-              <h3 class="tm-card__name">Officer Name</h3>
+              <h4 class="tm-card__name">Officer Name</h4>
               <p class="tm-card__meta">Major &middot; Year</p>
-              <p class="tm-card__bio">Plans the invitational schedule and coordinates the test writers.</p>
             </div>
           </article>
-          <article class="tm-card reveal" style="--d:0.16s">
-            <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
-            <div class="tm-card__body">
-              <p class="tm-card__role">Treasurer</p>
-              <h3 class="tm-card__name">Officer Name</h3>
-              <p class="tm-card__meta">Major &middot; Year</p>
-              <p class="tm-card__bio">Handles the club budget, registration fees and school payments.</p>
-            </div>
-          </article>
-          <article class="tm-card reveal" style="--d:0.24s">
+          <span class="tm-break" aria-hidden="true"></span>
+          <article class="tm-card tm-card--core reveal">
             <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
             <div class="tm-card__body">
               <p class="tm-card__role">Secretary</p>
-              <h3 class="tm-card__name">Officer Name</h3>
+              <h4 class="tm-card__name">Officer Name</h4>
               <p class="tm-card__meta">Major &middot; Year</p>
             </div>
           </article>
-          <article class="tm-card reveal">
+          <article class="tm-card tm-card--core reveal" style="--d:0.06s">
             <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
             <div class="tm-card__body">
-              <p class="tm-card__role">Planning Committee Manager</p>
-              <h3 class="tm-card__name">Officer Name</h3>
+              <p class="tm-card__role">Treasurer</p>
+              <h4 class="tm-card__name">Officer Name</h4>
               <p class="tm-card__meta">Major &middot; Year</p>
-              <p class="tm-card__bio">Former Wright Stuff competitor; keeps the event-day plan on track.</p>
             </div>
           </article>
-          <article class="tm-card reveal" style="--d:0.08s">
+          <h3 class="tm-group tm-group--exec reveal">Executive board</h3>
+          <!-- Treasurer Liaison: the extra class tm-card--stack (Divi: so-officer--stack) puts its two words on two lines,
+               like the other Exec roles, so every role label in the row has the same shape -->
+          <article class="tm-card tm-card--exec tm-card--stack reveal">
             <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
             <div class="tm-card__body">
-              <p class="tm-card__role">Fundraising Committee Manager</p>
-              <h3 class="tm-card__name">Officer Name</h3>
-              <p class="tm-card__meta">Major &middot; Year</p>
-              <p class="tm-card__bio">Works with sponsors and university funding offices.</p>
-            </div>
-          </article>
-          <article class="tm-card reveal" style="--d:0.16s">
-            <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
-            <div class="tm-card__body">
-              <p class="tm-card__role">Marketing Committee Manager</p>
-              <h3 class="tm-card__name">Officer Name</h3>
+              <p class="tm-card__role">Treasurer Liaison</p>
+              <h4 class="tm-card__name">Officer Name</h4>
               <p class="tm-card__meta">Major &middot; Year</p>
             </div>
           </article>
-          <article class="tm-card reveal" style="--d:0.24s">
-            <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
-            <div class="tm-card__body">
-              <p class="tm-card__role">Outreach Committee Manager</p>
-              <h3 class="tm-card__name">Officer Name</h3>
-              <p class="tm-card__meta">Major &middot; Year</p>
-              <p class="tm-card__bio">Runs STEM activities for K&ndash;12 students in Central Ohio.</p>
-            </div>
-          </article>
-          <article class="tm-card reveal">
-            <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
-            <div class="tm-card__body">
-              <p class="tm-card__role">Test Writing Coordinator</p>
-              <h3 class="tm-card__name">Officer Name</h3>
-              <p class="tm-card__meta">Major &middot; Year</p>
-              <p class="tm-card__bio">Sets the test review timeline and pairs writers with events.</p>
-            </div>
-          </article>
-          <article class="tm-card reveal" style="--d:0.08s">
+          <article class="tm-card tm-card--exec reveal" style="--d:0.06s">
             <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
             <div class="tm-card__body">
               <p class="tm-card__role">Event Supervisor Coordinator</p>
-              <h3 class="tm-card__name">Officer Name</h3>
+              <h4 class="tm-card__name">Officer Name</h4>
               <p class="tm-card__meta">Major &middot; Year</p>
-              <p class="tm-card__bio">Trains event supervisors before tournament day.</p>
             </div>
           </article>
-          <article class="tm-card reveal" style="--d:0.16s">
+          <article class="tm-card tm-card--exec reveal" style="--d:0.12s">
+            <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
+            <div class="tm-card__body">
+              <p class="tm-card__role">Test Writer Coordinator</p>
+              <h4 class="tm-card__name">Officer Name</h4>
+              <p class="tm-card__meta">Major &middot; Year</p>
+            </div>
+          </article>
+          <article class="tm-card tm-card--exec reveal" style="--d:0.18s">
+            <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
+            <div class="tm-card__body">
+              <p class="tm-card__role">Test Writer Coordinator</p>
+              <h4 class="tm-card__name">Officer Name</h4>
+              <p class="tm-card__meta">Major &middot; Year</p>
+            </div>
+          </article>
+          <article class="tm-card tm-card--exec reveal" style="--d:0.24s">
+            <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
+            <div class="tm-card__body">
+              <p class="tm-card__role">Build Event Coordinator</p>
+              <h4 class="tm-card__name">Officer Name</h4>
+              <p class="tm-card__meta">Major &middot; Year</p>
+            </div>
+          </article>
+          <article class="tm-card tm-card--exec reveal">
+            <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
+            <div class="tm-card__body">
+              <p class="tm-card__role">Build Event Coordinator</p>
+              <h4 class="tm-card__name">Officer Name</h4>
+              <p class="tm-card__meta">Major &middot; Year</p>
+            </div>
+          </article>
+          <article class="tm-card tm-card--exec reveal" style="--d:0.06s">
             <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
             <div class="tm-card__body">
               <p class="tm-card__role">Volunteer Coordinator</p>
-              <h3 class="tm-card__name">Officer Name</h3>
+              <h4 class="tm-card__name">Officer Name</h4>
               <p class="tm-card__meta">Major &middot; Year</p>
-              <p class="tm-card__bio">Recruits and schedules tournament-day volunteers.</p>
             </div>
           </article>
-          <article class="tm-card reveal" style="--d:0.24s">
+          <article class="tm-card tm-card--exec reveal" style="--d:0.12s">
             <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
             <div class="tm-card__body">
-              <p class="tm-card__role">Webmaster</p>
-              <h3 class="tm-card__name">Officer Name</h3>
+              <p class="tm-card__role">Outreach Coordinator</p>
+              <h4 class="tm-card__name">Officer Name</h4>
               <p class="tm-card__meta">Major &middot; Year</p>
-              <p class="tm-card__bio">Keeps this website and the event pages up to date.</p>
+            </div>
+          </article>
+          <article class="tm-card tm-card--exec reveal" style="--d:0.18s">
+            <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
+            <div class="tm-card__body">
+              <p class="tm-card__role">Outreach Coordinator</p>
+              <h4 class="tm-card__name">Officer Name</h4>
+              <p class="tm-card__meta">Major &middot; Year</p>
+            </div>
+          </article>
+          <!-- Faculty advisors: the last group, same title and card style as the officers -->
+          <h3 class="tm-group tm-group--adv reveal">Faculty advisors</h3>
+          <article class="tm-card tm-card--adv reveal">
+            <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
+            <div class="tm-card__body">
+              <p class="tm-card__role">Faculty Advisor</p>
+              <h4 class="tm-card__name">Advisor Name</h4>
+              <p class="tm-card__meta">Department name</p>
+            </div>
+          </article>
+          <article class="tm-card tm-card--adv reveal" style="--d:0.06s">
+            <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
+            <div class="tm-card__body">
+              <p class="tm-card__role">Faculty Advisor</p>
+              <h4 class="tm-card__name">Advisor Name</h4>
+              <p class="tm-card__meta">Department name</p>
             </div>
           </article>
         </div>
-        <div class="todo reveal"><strong>Officers to supply each year:</strong> a square headshot for each officer (at least 600&nbsp;&times;&nbsp;600&nbsp;px, face centered; it is cropped to a circle), plus name, role, major, class year and an optional one-line bio. Confirm the official role titles; the old site did not list them. Officers who prefer not to share a photo can keep the silhouette.</div>
-      </div>
-    </section>
 
-    <!-- Committees. Divi: one row, 4 columns, one Blurb module each -->
-    <section class="section section--surface" aria-labelledby="tm-committees-title">
-      <div class="container">
-        <div class="section-head section-head--row reveal">
-          <div>
-            <span class="eyebrow">Committees</span>
-            <h2 id="tm-committees-title" style="margin:0">Four committees, one tournament</h2>
-          </div>
-          <a class="text-link" href="get-involved.html" data-icon="arrow">How to join a committee</a>
-        </div>
-        <div class="cards cards--4">
-          <div class="card reveal">
-            <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></div>
-            <h3>Planning</h3>
-            <p>Plans and runs the invitational, from the venue and schedule to coordinating test writing.</p>
-            <p class="tm-lead-by">Led by the Planning Committee Manager</p>
-          </div>
-          <div class="card reveal" style="--d:.08s">
-            <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg></div>
-            <h3>Fundraising</h3>
-            <p>Secures the funds that make the invitational possible, including sponsorships.</p>
-            <p class="tm-lead-by">Led by the Fundraising Committee Manager</p>
-          </div>
-          <div class="card reveal" style="--d:.16s">
-            <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
-            <h3>Marketing</h3>
-            <p>Runs the newsletter and social media, so coaches and members get accurate, timely information.</p>
-            <p class="tm-lead-by">Led by the Marketing Committee Manager</p>
-          </div>
-          <div class="card reveal" style="--d:.24s">
-            <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            <h3>Outreach</h3>
-            <p>Recruits members and volunteers, and plans STEM activities for K&ndash;12 students in Central Ohio.</p>
-            <p class="tm-lead-by">Led by the Outreach Committee Manager</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Past officers. Divi: a row with 2 columns: Text module + Toggle modules (one per year) -->
-    <section class="section" aria-labelledby="tm-past-title">
-      <div class="container cols-2">
-        <div class="reveal">
-          <span class="eyebrow">Past officers</span>
-          <h2 id="tm-past-title">The boards that came before</h2>
-          <p class="lead">Each spring the outgoing board moves here, so the students who started and grew the tournament stay on record.</p>
-        </div>
-        <div class="faq reveal" style="--d:.1s">
-          <details class="faq__item">
-            <summary>2025&ndash;26 officers</summary>
-            <div class="faq__a">
-              <ul class="tm-past">
-                <li><span>President</span>Officer Name</li>
-                <li><span>Vice President</span>Officer Name</li>
-                <li><span>Treasurer</span>Officer Name</li>
-                <li><span>Secretary</span>Officer Name</li>
-              </ul>
-              <span class="placeholder-note">Placeholder names</span>
-            </div>
-          </details>
-          <details class="faq__item">
-            <summary>2024&ndash;25 officers</summary>
-            <div class="faq__a">
-              <ul class="tm-past">
-                <li><span>President</span>Officer Name</li>
-                <li><span>Vice President</span>Officer Name</li>
-                <li><span>Treasurer</span>Officer Name</li>
-                <li><span>Secretary</span>Officer Name</li>
-              </ul>
-              <span class="placeholder-note">Placeholder names</span>
-            </div>
-          </details>
-          <details class="faq__item">
-            <summary>Earlier boards</summary>
-            <div class="faq__a">
-              <p>[TBA] Boards back to the first invitational, once the officers confirm the names.</p>
-            </div>
-          </details>
-        </div>
+        <div class="todo reveal"><strong>To supply each year:</strong> a square headshot for each officer (at least 600&nbsp;&times;&nbsp;600&nbsp;px, face centered; it is cropped to a circle), plus name, major and class year. For the two faculty advisors: name, title and department, and a headshot if they want one. Anyone who prefers not to share a photo keeps the silhouette.</div>
       </div>
     </section>
 
@@ -237,11 +191,11 @@
       <div class="container">
         <div>
           <h2 id="tm-join-title">Want to help run the next invitational?</h2>
-          <p>Core members work on a committee year-round. Science Olympiad experience helps, but isn't required.</p>
+          <p>Members run events as Event Supervisors or help as volunteers on tournament day.</p>
         </div>
         <div class="btn-duo btn-duo--dark">
           <a class="btn" href="get-involved.html" data-icon="arrow">Join the club</a>
-          <a class="btn" href="contact.html" data-icon="arrow">Contact the officers</a>
+          <a class="btn" href="contact.html" data-icon="arrow">Contact us</a>
         </div>
       </div>
     </section>

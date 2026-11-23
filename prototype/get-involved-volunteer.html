@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Volunteer · Science Olympiad at Ohio State</title>
-  <meta name="description" content="Volunteer at the Ohio State Invitational in January or the Ohio State Tournament in April. Roles, what we provide, and how to sign up.">
-  <script>window.SO_PAGE_OPTIONS = [{ key: "vo-signup", label: "Sign-up status", def: "inv", choices: [{ v: "both", label: "Both open" }, { v: "inv", label: "Invitational only" }, { v: "none", label: "Not open yet" }] }];</script>
+  <meta name="description" content="Volunteer at the Ohio State Invitational: what to expect, volunteer roles and how to sign up, plus other volunteer opportunities at Ohio State.">
+  <script>window.SO_PAGE_OPTIONS = [{ key: "vo-roles", label: "Volunteer roles", def: "3", choices: [{ v: "3", label: "3 roles (combined)" }, { v: "5", label: "5 roles (separate)" }] }];</script>
   <script src="assets/boot.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,182 +21,168 @@
       <div class="container">
         <div class="crumbs"><a href="index.html">Home</a> / <a href="get-involved.html">Get Involved</a> / Volunteer</div>
         <h1>Volunteer</h1>
-        <p>Help run a tournament day, at our invitational in January or the Ohio State Tournament in April.</p>
+        <p>Help run the Ohio State Invitational, our Science Olympiad tournament for high school teams.</p>
       </div>
     </section>
     <div id="subnav"></div>
 
     <!-- ===== PAGE CONTENT START ===== -->
 
-    <!-- SECTION: THE TWO TOURNAMENTS -->
-    <section class="section" aria-labelledby="vo-where-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Two tournaments</span>
-          <h2 id="vo-where-title">Volunteer at one tournament or&nbsp;both</h2>
-          <p>Each season, OSU students staff two Science Olympiad tournaments on campus. Sign-up is separate for each, so you can choose one or help at both.</p>
+    <!-- SECTION: THE INVITATIONAL (main focus) -->
+    <section class="section" aria-labelledby="vo-inv-title">
+      <div class="container vo-intro">
+        <div class="reveal">
+          <span class="eyebrow">Volunteer at the Invitational</span>
+          <h2 id="vo-inv-title">Help run the Ohio State Invitational</h2>
+          <p class="lead">Each year we host a Science Olympiad tournament for high school (Division C) teams on Ohio State's campus. We write every test and run every event, and it takes a large team of volunteers to make the day work.</p>
+          <p class="vo-intro__more">Most roles need no Science Olympiad experience. Volunteers are mostly OSU students from any major, and alumni and community members are welcome too.</p>
+          <a class="text-link" href="invitational.html" data-icon="arrow">About the Invitational</a>
         </div>
 
-        <div class="vo-tourneys">
-          <article class="vo-tourney reveal" style="--d:0s">
-            <span class="card__kicker">Hosted by our club</span>
-            <h3>Ohio State Invitational</h3>
-            <p class="vo-tourney__date" data-site="invitational.dateLong">Saturday, January 23, 2027</p>
-            <p>Our own tournament for high school (Division C) teams. We write every test, run every event, and need volunteers in every role on this page.</p>
-            <dl class="vo-tourney__facts">
-              <div><dt>Where</dt><dd>Ohio State campus, building [TBA]</dd></div>
-              <div><dt>Roles</dt><dd>All roles below</dd></div>
-              <div><dt>Sign-up</dt><dd>Through our volunteer form</dd></div>
-            </dl>
-            <div class="vo-tourney__action">
-              <div class="vo-open vo-open--inv">
-                <a class="btn btn--primary" href="#" data-icon="arrow">Sign up for the Invitational</a>
-                <span class="placeholder-note">Placeholder form link</span>
-              </div>
-              <p class="vo-soon vo-soon--inv"><strong>Sign-up opens [Month TBA].</strong> Check back, or follow <a href="https://www.instagram.com/osu.scioly/" target="_blank" rel="noopener">@osu.scioly</a> for the announcement.</p>
-            </div>
-          </article>
-
-          <article class="vo-tourney vo-tourney--state reveal" style="--d:.1s">
-            <span class="card__kicker">Hosted by Ohio Science Olympiad</span>
-            <h3>Ohio State Tournament</h3>
-            <p class="vo-tourney__date">Saturday, April 17, 2027</p>
-            <p>The state championship for Ohio's middle and high school teams, held at Ohio State. Ohio Science Olympiad runs the tournament, and our members help staff it.</p>
-            <dl class="vo-tourney__facts">
-              <div><dt>Where</dt><dd>The Ohio State University</dd></div>
-              <div><dt>Roles</dt><dd>Proctor, runner, check-in <span class="placeholder-note">To confirm</span></dd></div>
-              <div><dt>Sign-up</dt><dd>Through our club or directly with Ohio Science Olympiad</dd></div>
-            </dl>
-            <div class="vo-tourney__action">
-              <div class="vo-open vo-open--state">
-                <a class="btn btn--outline" href="#" data-icon="arrow">Sign up for the State Tournament</a>
-                <span class="placeholder-note">Placeholder form link</span>
-              </div>
-              <p class="vo-soon vo-soon--state"><strong>Sign-up opens [Month TBA].</strong> We'll post the form here once Ohio Science Olympiad sets its volunteer deadline.</p>
-              <a class="text-link vo-ext" href="https://ohso.osu.edu/participate/volunteer" target="_blank" rel="noopener" data-icon="external">Ohio Science Olympiad volunteer page</a>
-            </div>
-          </article>
-        </div>
-
-        <div class="callout callout--info vo-note reveal">
-          <strong>Also at Ohio State in 2027: the National Tournament</strong>
-          <p>Ohio State hosts the National Science Olympiad Tournament on May 14–15, 2027. It is organized separately and recruits its own volunteers; see <a href="https://www.ohso.osu.edu/" target="_blank" rel="noopener">Ohio Science Olympiad</a> for details.</p>
-        </div>
+        <aside class="vo-inv reveal" style="--d:.1s" aria-label="Invitational volunteer details">
+          <span class="card__kicker">Tournament day</span>
+          <p class="vo-inv__date" data-site="invitational.dateLong">Saturday, January 23, 2027</p>
+          <dl class="vo-inv__facts">
+            <div><dt>Where</dt><dd>Ohio State campus, building [TBA]</dd></div>
+            <div><dt>Experience</dt><dd>None needed for most roles</dd></div>
+            <div><dt>Sign-up</dt><dd>Online form, opens [Month TBA] <span class="placeholder-note">Placeholder</span></dd></div>
+          </dl>
+          <div class="vo-inv__action">
+            <a class="btn btn--primary" href="#" data-icon="arrow">Sign up to volunteer</a>
+            <span class="placeholder-note">Placeholder form link</span>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- SECTION: ROLES -->
-    <section class="section section--surface" aria-labelledby="vo-roles-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Volunteer roles</span>
-          <h2 id="vo-roles-title">Find a role that fits</h2>
-          <p>Most roles need no Science Olympiad experience. Each card lists what the role involves, the time it takes, and which tournaments it applies to.</p>
-        </div>
-
-        <div class="cards vo-roles">
-          <article class="card reveal" style="--d:0s">
-            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span>
-            <h3>Event supervisor</h3>
-            <p>Runs one event for the day: sets up the room, briefs proctors, keeps time, and answers teams' questions. Usually writes or co-writes that event's test.</p>
-            <p class="vo-time"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Tournament day, plus test preparation in the fall <span class="placeholder-note">Placeholder</span></span></p>
-            <ul class="vo-where" aria-label="Tournaments"><li>Invitational</li></ul>
-          </article>
-
-          <article class="card reveal" style="--d:.1s">
-            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
-            <h3>Test writer / grader</h3>
-            <p>Writes or reviews an exam and its answer key before the tournament, then helps grade and check scores on the day. A good fit if you know an event well.</p>
-            <p class="vo-time"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>A few hours a week, October to January <span class="placeholder-note">Placeholder</span></span></p>
-            <ul class="vo-where" aria-label="Tournaments"><li>Invitational</li></ul>
-          </article>
-
-          <article class="card reveal" style="--d:.2s">
-            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/></svg></span>
-            <h3>Proctor</h3>
-            <p>Helps an event supervisor run test sessions: checks teams into the room, hands out and collects tests, and keeps time and order.</p>
-            <p class="vo-time"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Tournament day, about 8 hours <span class="placeholder-note">Placeholder</span></span></p>
-            <ul class="vo-where" aria-label="Tournaments"><li>Invitational</li><li>State Tournament</li></ul>
-          </article>
-
-          <article class="card reveal" style="--d:0s">
-            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span>
-            <h3>Runner / general volunteer</h3>
-            <p>Carries score sheets and supplies between event rooms and headquarters, directs teams around the building, and fills gaps wherever help is needed.</p>
-            <p class="vo-time"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Half day or full day <span class="placeholder-note">Placeholder</span></span></p>
-            <ul class="vo-where" aria-label="Tournaments"><li>Invitational</li><li>State Tournament</li></ul>
-          </article>
-
-          <article class="card reveal" style="--d:.1s">
-            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span>
-            <h3>Check-in</h3>
-            <p>Greets coaches in the morning, hands out team packets, and staffs the help desk for questions during the day.</p>
-            <p class="vo-time"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Morning shift, about 4 hours <span class="placeholder-note">Placeholder</span></span></p>
-            <ul class="vo-where" aria-label="Tournaments"><li>Invitational</li><li>State Tournament</li></ul>
-          </article>
-
-          <article class="card vo-any reveal" style="--d:.2s">
-            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
-            <h3>Not sure which role?</h3>
-            <p>Choose "Any role" on the sign-up form. We'll place you where you're needed and tell you exactly what to do before the day.</p>
-            <a class="text-link" href="#vo-signup-title" data-icon="arrow">How sign-up works</a>
-          </article>
-        </div>
-
-        <div class="todo"><strong>Officers to confirm:</strong> time commitments for each role, and which roles OSU volunteers fill at the State Tournament (Ohio Science Olympiad lists its own roles as event supervisor, event staff and event reviewer).</div>
-      </div>
-    </section>
-
-    <!-- SECTION: WHAT WE PROVIDE -->
-    <section class="section" aria-labelledby="vo-provide-title">
+    <!-- SECTION: WHAT TO EXPECT -->
+    <section class="section section--surface" aria-labelledby="vo-provide-title">
       <div class="container split">
-        <div class="framed reveal-clip" data-img-label="4:3 · volunteers in matching shirts at the check-in desk">
+        <div class="framed reveal-clip" data-img-label="4:3 · volunteers at the check-in desk on tournament day">
           <img src="assets/img/photo-university-hall.jpg" alt="University Hall on Ohio State's campus" loading="lazy">
         </div>
         <div class="reveal" style="--d:.15s">
           <span class="eyebrow">What to expect</span>
           <h2 id="vo-provide-title">We'll prepare you for the day</h2>
-          <p>Volunteers are mostly OSU students from any major. Alumni and community members are welcome too.</p>
+          <p>You don't need to know the events. We'll tell you where to be and what to do, and an officer is always nearby if questions come up.</p>
           <ul class="checklist">
             <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Training before the tournament</strong>, in person or online, so you know your role <span class="placeholder-note">Placeholder</span></span></li>
             <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Lunch and snacks</strong> on tournament day <span class="placeholder-note">Placeholder</span></span></li>
-            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>A volunteer t-shirt</strong> to wear on the day <span class="placeholder-note">Placeholder</span></span></li>
             <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>A record of your hours</strong> for service requirements, on request <span class="placeholder-note">Placeholder</span></span></li>
           </ul>
-          <a class="btn btn--outline" href="get-involved-faq.html" data-icon="arrow">Read the Student FAQ</a>
+          <a class="btn btn--outline" href="get-involved-faq.html" data-icon="arrow">Read the Get Involved FAQ</a>
         </div>
       </div>
     </section>
 
-    <!-- SECTION: HOW TO SIGN UP + KEY DATES -->
+    <!-- SECTION: ROLES
+         Page option "vo-roles": "3" (default, recommended) folds Check-in and Set-up / break-down
+         into the Runner card as bullet tasks. "5" shows all five roles as separate cards.
+         The 5-role version is only for comparing; build one version in Divi. -->
+    <section class="section" aria-labelledby="vo-roles-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Volunteer roles</span>
+          <h2 id="vo-roles-title">Find a role that fits</h2>
+          <p>Each event is run by one or two Event Supervisors, who write the test and run the event room. Volunteers work alongside them and keep the rest of the tournament moving.</p>
+        </div>
+
+        <div class="cards vo-roles">
+          <article class="card reveal" style="--d:0s">
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/></svg></span>
+            <h3>Proctor</h3>
+            <p>Helps the Event Supervisor run an event room: hands out and collects tests, keeps time, and watches the room during each session.</p>
+          </article>
+
+          <article class="card reveal" style="--d:.1s">
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+            <h3>Grader</h3>
+            <p>Scores tests with the Event Supervisor after each session and double-checks the results. A good fit if you know a subject well.</p>
+          </article>
+
+          <article class="card vo-runner reveal" style="--d:.2s">
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span>
+            <h3>Runner / general volunteer</h3>
+            <p class="vo-r5">Carries score sheets and supplies between event rooms, directs teams around the building, and fills gaps wherever help is needed.</p>
+            <div class="vo-r3">
+              <p>Keeps the day moving outside the event rooms:</p>
+              <ul class="vo-tasks">
+                <li><strong>Check-in</strong> and the help desk</li>
+                <li><strong>Set-up and break-down</strong> of event rooms</li>
+                <li><strong>Running</strong> score sheets and supplies, and directing teams</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card vo-r5 reveal" style="--d:0s">
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span>
+            <h3>Check-in</h3>
+            <p>Greets coaches in the morning, hands out team packets, and staffs the help desk for questions during the day.</p>
+          </article>
+
+          <article class="card vo-r5 reveal" style="--d:.1s">
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <h3>Set-up / break-down</h3>
+            <p>Prepares event rooms before teams arrive, from tables and signs to supplies, and packs everything up after awards.</p>
+          </article>
+
+          <article class="card vo-any reveal" style="--d:.2s">
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
+            <h3>Not sure which role?</h3>
+            <p>Choose "Any role" on the sign-up form. We'll place you where you're needed and tell you what to do before the day.</p>
+            <a class="text-link" href="#vo-signup-title" data-icon="arrow">How sign-up works</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: HOW TO SIGN UP -->
     <section class="section section--surface" aria-labelledby="vo-signup-title">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">How to sign up</span>
-          <h2 id="vo-signup-title">Four steps to tournament day</h2>
+          <h2 id="vo-signup-title">Three steps to tournament day</h2>
         </div>
-        <ol class="steps steps--4 reveal">
-          <li><h3>Choose a tournament</h3><p>Use the sign-up button for the Invitational, the State Tournament, or both.</p></li>
-          <li><h3>Fill out the form</h3><p>Tell us your availability and any roles you'd prefer. It takes about five minutes.</p></li>
-          <li><h3>Get your assignment</h3><p>We email your role, building and report time about two weeks ahead. <span class="placeholder-note">Placeholder</span></p></li>
-          <li><h3>Attend training</h3><p>A short session the week before covers your role and the day's schedule. <span class="placeholder-note">Placeholder</span></p></li>
+        <ol class="steps reveal">
+          <li><h3>Fill out the form</h3><p>Tell us when you're available and which roles you'd prefer.</p></li>
+          <li><h3>Get your assignment</h3><p>We email your role and report time before the tournament.</p></li>
+          <li><h3>Attend training</h3><p>A short session covers your role and the day's schedule. <span class="placeholder-note">Placeholder</span></p></li>
         </ol>
-
-        <div class="vo-dates reveal">
-          <h3>Key dates, 2026–27 season</h3>
-          <ol class="schedule">
-            <li><span class="schedule__when">[November TBA]</span><div><strong>Invitational volunteer sign-up opens <span class="vo-tag">Invitational</span></strong><p>Test writers are recruited earlier, at the start of fall semester. <span class="placeholder-note">Placeholder</span></p></div></li>
-            <li><span class="schedule__when">[Early Jan TBA]</span><div><strong>Role assignments sent <span class="vo-tag">Invitational</span></strong><p>Check your OSU email for your role and report time.</p></div></li>
-            <li><span class="schedule__when">[Mid Jan TBA]</span><div><strong>Volunteer training <span class="vo-tag">Invitational</span></strong></div></li>
-            <li class="vo-day"><span class="schedule__when">Jan 23, 2027</span><div><strong>Ohio State Invitational <span class="vo-tag">Invitational</span></strong><p>Saturday, all day on Ohio State's campus.</p></div></li>
-            <li><span class="schedule__when">[February TBA]</span><div><strong>State Tournament sign-up opens <span class="vo-tag vo-tag--state">State</span></strong><p>Ohio Science Olympiad has not yet set its 2027 volunteer deadline.</p></div></li>
-            <li class="vo-day"><span class="schedule__when">Apr 17, 2027</span><div><strong>Ohio State Tournament <span class="vo-tag vo-tag--state">State</span></strong><p>Saturday, at The Ohio State University.</p></div></li>
-          </ol>
+        <div class="vo-signup-action reveal">
+          <a class="btn btn--primary" href="#" data-icon="arrow">Sign up to volunteer</a>
+          <span class="placeholder-note">Placeholder form link</span>
         </div>
       </div>
     </section>
 
-    <!-- SECTION: CLOSING CTA -->
+    <!-- SECTION: OTHER VOLUNTEER OPPORTUNITIES (run by other organizers) -->
+    <section class="section" aria-labelledby="vo-other-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Beyond the Invitational</span>
+          <h2 id="vo-other-title">Other volunteer opportunities</h2>
+          <p>Ohio State also hosts this season's state and national tournaments. Each is run by its own organizers, who recruit and sign up volunteers directly.</p>
+        </div>
+        <div class="cards cards--2 vo-other">
+          <article class="card reveal" style="--d:0s">
+            <span class="card__kicker">Run by Ohio Science Olympiad</span>
+            <h3>Ohio State Tournament</h3>
+            <p class="vo-other__date">Saturday, April 17, 2027</p>
+            <p>The state championship for Ohio's middle and high school teams, held at Ohio State.</p>
+            <a class="text-link" href="https://ohso.osu.edu/participate/volunteer" target="_blank" rel="noopener" data-icon="external">State tournament volunteer page</a>
+          </article>
+          <article class="card reveal" style="--d:.1s">
+            <span class="card__kicker">Run by Science Olympiad</span>
+            <h3>National Tournament</h3>
+            <p class="vo-other__date">May 14–15, 2027</p>
+            <p>The National Science Olympiad Tournament, hosted at Ohio State. Volunteer sign-up details have not been posted yet. <span class="placeholder-note">Placeholder: nationals sign-up link TBA</span></p>
+            <a class="text-link" href="https://www.soinc.org/participants/volunteers" target="_blank" rel="noopener" data-icon="external">Science Olympiad volunteer page</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<!-- SECTION: CLOSING CTA -->
     <section class="cta-band" aria-labelledby="vo-cta-title">
       <div class="container">
         <div>

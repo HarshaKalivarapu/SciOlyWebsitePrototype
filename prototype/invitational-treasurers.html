@@ -3,9 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>For School Treasurers · Science Olympiad at Ohio State</title>
-  <meta name="description" content="Payment details and W-9 requests for school business offices paying the Ohio State Invitational registration fee.">
-  <!-- PAGE OPTIONS (optional): a <script>window.SO_PAGE_OPTIONS = [...]</script> goes here, before boot.js -->
+  <title>Payment Details · Science Olympiad at Ohio State</title>
+  <meta name="description" content="The Ohio State Invitational registration fee, when payment is due, how to pay, and how to request a W-9.">
+  <script>window.SO_PAGE_OPTIONS = [
+    { key: "tr-options-look", label: "Payment options design", def: "cols", choices: [
+      { v: "cols", label: "Columns (like Home's Start here)" },
+      { v: "list", label: "Numbered list" },
+      { v: "rows", label: "Rows: method left, details right" }
+    ]}
+  ];</script>
   <script src="assets/boot.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,113 +25,117 @@
     <section class="page-hero">
       <div class="page-hero__media" data-img-label="Page banner, wide · Invitational photo"><img src="assets/img/page-oval-path.jpg" alt=""></div>
       <div class="container">
-        <div class="crumbs"><a href="index.html">Home</a> / <a href="invitational.html">Invitational</a> / For School Treasurers</div>
-        <h1>For School Treasurers</h1>
-        <p>Payment details and W-9 requests for school business offices.</p>
+        <div class="crumbs"><a href="index.html">Home</a> / <a href="invitational.html">Invitational</a> / Payment Details</div>
+        <h1>Payment Details</h1>
+        <p>The registration fee, when it is due, and how to pay, for coaches and school business offices.</p>
       </div>
     </section>
     <div id="subnav"></div>
 
     <!-- ===== PAGE CONTENT START ===== -->
-    <!-- SECTION: SUMMARY (Divi: one row, 1/3 + 2/3 columns. Text module on the left; Text module with a table on the right.) -->
+    <!-- SECTION: FEE + PAYMENT OPTIONS, in two parts with the same structure (an h3 with a one-sentence lead-in, then the content)
+         (The registration steps live only on the Overview, under "How registration works".)
+         Divi: one section (white), five rows.
+         Row 1: Text module (eyebrow + h2).
+         Part 1, "Details" (id tr-details):
+           Row 2: Text module (h3 "Details" + one sentence).
+           Row 3: the fee and the payment due date, the shared ruled grid: one column with class so-kv so-kv--2, 2 Text modules (label line, value line).
+             The due date is typed only here (and in the Overview's Registration section).
+         Part 2, "Payment options" (id tr-options; the Overview's "acceptable forms of payment" link points here):
+           Row 4: Text module (h3 "Payment options" + one sentence).
+           Row 5: the three payment options. The VP will supply each method, its description and its details.
+             Default "Columns": a row with class so-paths-cols (the Home page's Start here columns), 3 columns,
+             each one Text module: small red label "Option 1", h4 method name, one description paragraph, one details paragraph.
+         PROTOTYPE-ONLY ALTERNATIVES ("Payment options design" in the This page panel): the same three options, styled three ways.
+           The default is "Columns"; Numbered list and Rows (one column, one Text module per option) are just for comparing.
+           Build only the version the VP picks. -->
     <section class="section">
-      <div class="container tr-summary">
-        <div class="tr-summary__intro">
-          <span class="eyebrow">Business offices</span>
-          <h2>Payment summary</h2>
-          <p>This page is for school treasurers and business offices paying the Ohio State Invitational registration fee. The table can be copied into an email or forwarded as a link.</p>
-          <p class="tr-updated">For the <span data-site="invitational.year">2027</span> Invitational, <span data-site="invitational.dateLong">Saturday, January 23, 2027</span>.</p>
-        </div>
-        <div class="table-wrap tr-table">
-          <table class="table">
-            <caption class="sr-only">Payment details for the Ohio State Invitational</caption>
-            <tbody>
-              <tr><th scope="row">Organization</th><td>Science Olympiad at The Ohio State University, a student organization at Ohio State</td></tr>
-              <tr><th scope="row">Fee</th><td>$110 per team, up to two teams per school</td></tr>
-              <tr><th scope="row">Make payable to</th><td>[TBA: exact payee name] <span class="placeholder-note">Placeholder: confirm with the treasurer</span></td></tr>
-              <tr><th scope="row">Payment methods</th><td>Check, card, purchase order [TBA] <span class="placeholder-note">Placeholder: confirm which are accepted</span></td></tr>
-              <tr><th scope="row">Mailing address</th><td>[TBA: mailing address for checks] <span class="placeholder-note">Placeholder</span></td></tr>
-              <tr><th scope="row">Payment due</th><td>[TBA] <span class="placeholder-note">Placeholder</span></td></tr>
-              <tr><th scope="row">Tax status</th><td>[TBA] <span class="placeholder-note">Placeholder: confirm before publishing</span></td></tr>
-              <tr><th scope="row">W-9</th><td>Available on request. <a href="#tr-w9">Request a W-9</a></td></tr>
-              <tr><th scope="row">Contact</th><td><a href="mailto:osuscienceolympiad@gmail.com">osuscienceolympiad@gmail.com</a></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION: HOW TO PAY (Divi: one row, 3 columns, one Blurb module each) -->
-    <section class="section section--surface">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">How to pay</span>
-          <h2>Payment methods</h2>
-          <p>Please include the school name and the number of teams with every payment, so we can match it to your registration.</p>
+        <div class="section-head tr-head">
+          <span class="eyebrow">Fee and payment</span>
+          <h2>Paying for the Invitational</h2>
         </div>
-        <div class="cards">
-          <div class="card">
-            <span class="card__kicker">By check</span>
-            <h3>Mail a check</h3>
-            <p>Make the check payable to [TBA: payee name] and mail it to [TBA: address]. Write the school name in the memo line.</p>
-            <span class="placeholder-note">Placeholder: payee and address</span>
+
+        <div class="tr-part" id="tr-details">
+          <div class="tr-part__head">
+            <h3>Details</h3>
+            <p>Each team's entry fee must be received by the payment due date.</p>
           </div>
-          <div class="card">
-            <span class="card__kicker">Online</span>
-            <h3>Pay by card</h3>
-            <p>[TBA: whether card payment is available, and the payment link or process.]</p>
-            <span class="placeholder-note">Placeholder: not confirmed</span>
+          <dl class="kv kv--2 tr-facts">
+            <div><dt>Entry fee</dt><dd>$110 per team</dd></div>
+            <div><dt>Payment due</dt><dd>[TBA] <span class="placeholder-note">Placeholder: payment due date</span></dd></div>
+          </dl>
+        </div>
+
+        <div class="tr-part tr-options" id="tr-options">
+          <div class="tr-part__head">
+            <h3>Payment options</h3>
+            <p>You may pay the entry fee using any of the options below.</p>
           </div>
-          <div class="card">
-            <span class="card__kicker">Purchase order</span>
-            <h3>Send a purchase order</h3>
-            <p>Email the purchase order to us. [TBA: whether we issue an invoice in response, and the payment terms.]</p>
-            <span class="placeholder-note">Placeholder: not confirmed</span>
+          <div class="tr-opts">
+            <div class="tr-opt">
+              <span class="tr-opt__num">Option 1</span>
+              <h4 class="tr-opt__name">[Method TBA]</h4>
+              <p class="tr-opt__desc">[A short description of this payment method.]</p>
+              <p class="tr-opt__details">[Details: payee, address or link] <span class="placeholder-note">VP will supply</span></p>
+            </div>
+            <div class="tr-opt">
+              <span class="tr-opt__num">Option 2</span>
+              <h4 class="tr-opt__name">[Method TBA]</h4>
+              <p class="tr-opt__desc">[A short description of this payment method.]</p>
+              <p class="tr-opt__details">[Details: payee, address or link] <span class="placeholder-note">VP will supply</span></p>
+            </div>
+            <div class="tr-opt">
+              <span class="tr-opt__num">Option 3</span>
+              <h4 class="tr-opt__name">[Method TBA]</h4>
+              <p class="tr-opt__desc">[A short description of this payment method.]</p>
+              <p class="tr-opt__details">[Details: payee, address or link] <span class="placeholder-note">VP will supply</span></p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION: REQUEST A W-9 (Divi: one row, 2 columns. Left: Text module + Button module.
-         Right: Text module with the class tr-mail showing what the email contains.)
-         The W-9 itself is never uploaded to the site. -->
-    <section class="section" id="tr-w9">
+    <!-- SECTION: REQUEST A W-9
+         Divi: gray section, one row, 2 columns. Left: Text module (eyebrow, heading, paragraph, numbered list), then the officers' note (prototype only).
+         Right: the request form. On the real site this is a Google Form (embedded with a Code module, or opened by a Button module),
+         and a Google Apps Script emails the W-9 PDF automatically. The W-9 itself is never uploaded to the site.
+         The form below is a prototype mock: the fields work, the button does nothing. -->
+    <section class="section section--surface" id="tr-w9">
       <div class="container tr-w9">
-        <div>
+        <div class="tr-w9__intro">
           <span class="eyebrow">W-9</span>
           <h2>Request a W-9</h2>
-          <p>We send our W-9 directly to school business offices on request. It is not posted on this website, to protect the organization's tax information.</p>
+          <p>You may request a copy of our W-9 form for tax or payment purposes. Please follow the instructions below.</p>
           <ol class="tr-list">
-            <li>Use the button below. It opens an email to us with the subject and the details we need already filled in.</li>
-            <li>Add your school name and where the W-9 should be sent.</li>
-            <li>An officer will reply with the W-9 within [TBA] business days. <span class="placeholder-note">Placeholder: turnaround</span></li>
+            <li>Enter your school name, your full name, and the email address where the W-9 should be sent.</li>
+            <li>Submit the form. We will email the W-9 to that address automatically.</li>
           </ol>
-          <div class="btn-duo btn-duo--light">
-            <a class="btn" href="mailto:osuscienceolympiad@gmail.com?subject=W-9%20request%3A%20%5BSchool%20name%5D&amp;body=School%20name%3A%20%0D%0ABusiness%20office%20contact%20(name%20and%20title)%3A%20%0D%0AWhere%20to%20send%20the%20W-9%20(email%20or%20mailing%20address)%3A%20%0D%0ANumber%20of%20teams%20registered%3A%20%0D%0AInvoice%20also%20needed%20(yes%2Fno)%3A%20%0D%0APurchase%20order%20number%20(if%20any)%3A%20" data-icon="arrow">Request a W-9 by email</a>
-          </div>
-          <p class="tr-fine">If the button does not open your email, write to <a href="mailto:osuscienceolympiad@gmail.com">osuscienceolympiad@gmail.com</a> with the subject "W-9 request: [School name]".</p>
         </div>
-        <div class="tr-mail" aria-hidden="true">
-          <div class="tr-mail__row"><span>To</span>osuscienceolympiad@gmail.com</div>
-          <div class="tr-mail__row"><span>Subject</span><strong>W-9 request: [School name]</strong></div>
-          <div class="tr-mail__body">
-            <p>School name:</p>
-            <p>Business office contact (name and title):</p>
-            <p>Where to send the W-9 (email or mailing address):</p>
-            <p>Number of teams registered:</p>
-            <p>Invoice also needed (yes/no):</p>
-            <p>Purchase order number (if any):</p>
-          </div>
+        <div class="tr-w9__form">
+          <form class="tr-form" action="#tr-w9" aria-label="W-9 request form (prototype preview; does not send)">
+            <div class="tr-field"><label for="tr-school">School Name</label><input id="tr-school" type="text" autocomplete="organization" required></div>
+            <div class="tr-field"><label for="tr-name">Full Name</label><input id="tr-name" type="text" autocomplete="name" required></div>
+            <div class="tr-field"><label for="tr-email">Email</label><input id="tr-email" type="email" autocomplete="email" required></div>
+            <div class="tr-form__bottom">
+              <button class="btn btn--primary tr-submit" type="button">Submit</button>
+            </div>
+          </form>
         </div>
+        <div class="todo tr-w9__todo"><strong>Officers, before launch:</strong> build this as a Google Form in the club's Google account, with the three fields shown here (School Name, Full Name, Email), all required. A small Google Apps Script attached to the form emails the W&#8209;9 PDF, kept privately in the club's Google Drive, to the address entered, and the form's response sheet keeps a log of every request. Never upload the W&#8209;9 to WordPress.</div>
       </div>
     </section>
 
-    <!-- SECTION: QUESTIONS (Divi: Text module with the class callout) -->
-    <section class="section section--tight tr-questions">
+    <!-- SECTION: QUESTIONS (Divi: section with background color, Text module + two Button modules) -->
+    <section class="cta-band tr-cta">
       <div class="container">
-        <div class="callout callout--info">
-          <strong>Questions about a payment</strong>
-          <p>Email <a href="mailto:osuscienceolympiad@gmail.com?subject=Payment%20question%3A%20%5BSchool%20name%5D">osuscienceolympiad@gmail.com</a> with "Payment question" and your school name in the subject. Coaches can find registration details on the <a href="invitational.html">Invitational overview</a> and the <a href="invitational-faq.html">Coach FAQ</a>.</p>
+        <div>
+          <h2>Questions about a payment?</h2>
+          <p>Contact us, and a member of our team will help you out.</p>
+        </div>
+        <div class="btn-duo btn-duo--dark">
+          <a class="btn" href="contact.html" data-icon="arrow">Contact us</a>
+          <a class="btn" href="invitational-faq.html" data-icon="arrow">Invitational FAQ</a>
         </div>
       </div>
     </section>

@@ -4,8 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Who We Are · Science Olympiad at Ohio State</title>
-  <meta name="description" content="OSU students who give back to the competition that shaped them.">
-  <!-- PAGE OPTIONS (optional): a <script>window.SO_PAGE_OPTIONS = [...]</script> goes here, before boot.js -->
+  <meta name="description" content="Ohio State students supporting Science Olympiad in Ohio: our mission, what makes the Ohio State Invitational different, and the values behind our work.">
+  <!-- Prototype-only page options. Defaults = recommendation: order "Mission, Different, Values, Story"
+       (listed under "Undecided"), Our Story hidden. The other choices exist only for comparing;
+       the real page is built with just the chosen ones. -->
+  <script>window.SO_PAGE_OPTIONS = [
+    { key: "ab-order", label: "Section order", def: "diff", undecided: true, choices: [
+      { v: "diff", label: "Mission · Different · Values · Story" },
+      { v: "story", label: "Mission · Story · Different · Values" }
+    ]},
+    { key: "ab-story", label: "Our Story section", def: "hide", choices: [
+      { v: "hide", label: "Hide" },
+      { v: "show", label: "Show" }
+    ]}
+  ];</script>
   <script src="assets/boot.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,102 +33,109 @@
       <div class="container">
         <div class="crumbs"><a href="index.html">Home</a> / About</div>
         <h1>Who We Are</h1>
-        <p>OSU students who give back to the competition that shaped them.</p>
+        <p>Ohio State students supporting Science Olympiad in Ohio.</p>
       </div>
     </section>
     <div id="subnav"></div>
 
     <!-- ===== PAGE CONTENT START ===== -->
-    <!-- MISSION -->
+    <!-- MISSION
+         Decided Nov 22: the sentence below. -->
     <section class="section section--tight ab-mission" aria-labelledby="ab-mission-title">
       <div class="container">
         <span class="eyebrow reveal">Our mission</span>
         <h2 id="ab-mission-title" class="sr-only">Our mission</h2>
-        <p class="ab-mission__statement reveal" style="--d:.1s">We create Science Olympiad competitions for high school teams, and we work to inspire those students to become capable leaders in science and engineering.</p>
+
+        <p class="ab-mission__statement reveal" style="--d:.1s">We work to strengthen Science Olympiad in Ohio by hosting a fair and accessible invitational tournament and championing the next generation of scientists and engineers.</p>
       </div>
     </section>
 
-    <!-- OUR STORY -->
-    <section class="section section--surface" aria-labelledby="ab-story-title">
-      <div class="container split ab-story">
-        <div class="reveal">
-          <span class="eyebrow">Our story</span>
-          <h2 id="ab-story-title">From a student idea to an annual invitational</h2>
-          <div class="prose">
-            <p>Science Olympiad at Ohio State was started by OSU students who had competed in Science Olympiad in high school and wanted to keep the competition going for the teams that came after them. <span class="placeholder-note">Placeholder: confirm the founding story</span></p>
-            <p>Our first constitution, filed with the university in February 2021, set two goals that still guide us: create Science Olympiad competitions for Division C teams, and build interest in STEM through outreach. That winter we hosted a series of online seminars with Ohio State faculty on event topics, from anatomy to rocks and minerals.</p>
-            <p>In 2022 we held our first Ohio State Invitational. It has run every year since, and 36 teams competed in 2023. The <span data-site="invitational.year">2027</span> Invitational, on <span data-site="invitational.dateLong">Saturday, January 23, 2027</span>, will be our sixth.</p>
+    <!-- The sections below can be reordered with the "Section order" option (in the Undecided panel), and
+         Our Story can be hidden with the "Our Story section" option (prototype only). Default = Mission,
+         Different, Values, with Our Story left out. Backgrounds alternate by position, not by section, so in Divi just build the
+         sections in the chosen order: gray, white, gray. -->
+    <div class="ab-flow">
+
+      <!-- OUR STORY (hidden by default; see the "Our Story section" option) -->
+      <section class="section ab-sec ab-sec--story" aria-labelledby="ab-story-title">
+        <div class="container split ab-story">
+          <div class="reveal">
+            <span class="eyebrow">Our story</span>
+            <h2 id="ab-story-title">From a student idea to an annual invitational</h2>
+            <div class="prose">
+              <p>Science Olympiad at Ohio State was started by Ohio State students who wanted to support the competition in Ohio by hosting a tournament of their own. <span class="placeholder-note">Placeholder: confirm the founding story</span></p>
+              <p>Our first constitution, filed with the university in February 2021, set two goals that still guide us: create Science Olympiad competitions for Division C teams, and build interest in STEM through outreach. We held our first Ohio State Invitational in 2022, and it has been held every year since.</p>
+            </div>
+            <dl class="kv kv--2 ab-facts">
+              <div><dt>Founded</dt><dd>[Year TBA]</dd></div>
+              <div><dt>First invitational</dt><dd>2022</dd></div>
+            </dl>
+          </div>
+          <div class="framed reveal-clip" data-img-label="4:3 · club group photo, e.g. officers and volunteers at the invitational">
+            <img src="assets/img/photo-oval-spring.jpg" alt="The Oval on Ohio State's campus in spring" loading="lazy">
           </div>
         </div>
-        <div class="framed reveal-clip" data-img-label="4:3 · club group photo, e.g. officers and volunteers at the invitational">
-          <img src="assets/img/photo-oval-spring.jpg" alt="The Oval on Ohio State's campus in spring" loading="lazy">
+        <div class="container">
+          <div class="todo ab-story__todo"><strong>Officers to supply:</strong> the founding year, who started the club and why, and a real group photo (officers or volunteers at the invitational).</div>
         </div>
-      </div>
-      <div class="container">
-        <dl class="kv kv--4 ab-facts reveal">
-          <div><dt>Founded</dt><dd>[Year TBA]<small>Constitution on file since Feb 2021</small></dd></div>
-          <div><dt>First invitational</dt><dd>2022<small>Annual every year since</small></dd></div>
-          <div><dt>Status</dt><dd>OSU-sponsored student organization</dd></div>
-          <div><dt>Membership</dt><dd>Open to any Ohio State student<small>No application to join</small></dd></div>
-        </dl>
-        <div class="todo"><strong>Officers to supply:</strong> the founding year, who started the club and why, and a real group photo (officers or volunteers at the invitational).</div>
-      </div>
-    </section>
+      </section>
 
-    <!-- WHAT MAKES US DIFFERENT -->
-    <section class="section" aria-labelledby="ab-diff-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">What makes us different</span>
-          <h2 id="ab-diff-title">A tournament made by people who competed in one</h2>
-          <p>Every part of the invitational, from the tests to the event-day staff, comes from Ohio State students.</p>
+      <!-- WHAT MAKES US DIFFERENT: a numbered list of four points in two columns
+           (Divi: a 2-column row of Text modules, each with a rule above and a small red number) -->
+      <section class="section ab-sec ab-sec--diff" aria-labelledby="ab-diff-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">What makes us different</span>
+            <h2 id="ab-diff-title">A student-run tournament on a university campus</h2>
+            <p>The Ohio State Invitational is held on campus every January, ahead of regionals and state. It is planned and staffed by Ohio State students, with the support of our faculty advisor team.</p>
+          </div>
+          <div class="cards cards--2 ab-diff">
+            <article class="ab-diff__item reveal" style="--d:0s">
+              <h3>Run by students</h3>
+              <p>Every role on tournament day, from the Help Desk to event supervision and scoring, is filled by Ohio State students who volunteer their time.</p>
+            </article>
+            <article class="ab-diff__item reveal" style="--d:.1s">
+              <h3>Original tests</h3>
+              <p>Each test is written for our tournament from the season&rsquo;s official rules and reviewed before tournament day. You may view our <a href="invitational-past-tests.html">past tests and results</a> at any time.</p>
+            </article>
+            <article class="ab-diff__item reveal" style="--d:.2s">
+              <h3>Explore Ohio State</h3>
+              <p>Competitors spend the day in Ohio State&rsquo;s academic buildings. For students thinking about college, it is a chance to explore the campus and picture themselves here as future Buckeyes.</p>
+            </article>
+            <article class="ab-diff__item reveal" style="--d:.3s">
+              <h3>Familiar ground for state</h3>
+              <p>The Ohio Science Olympiad State Tournament is also held at Ohio State. Teams that qualify return in the spring to a campus they already know.</p>
+            </article>
+          </div>
         </div>
-        <div class="cards">
-          <article class="card reveal" style="--d:0s">
-            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6a2 2 0 0 1-.9.5l-2.9.9a.5.5 0 0 1-.6-.6l.8-2.9a2 2 0 0 1 .5-.8z"/></svg></span>
-            <h3>Student-written tests</h3>
-            <p>Every test at the invitational is written and reviewed by OSU students who know the event well, often because they competed in it themselves.</p>
-            <a class="text-link" href="invitational-past-tests.html" data-icon="arrow">See past tests</a>
-          </article>
-          <article class="card reveal" style="--d:.1s">
-            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.7 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.7 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
-            <h3>Science Olympiad alumni</h3>
-            <p>Many of our members competed in high school. We remember what makes a tournament fair, well run and worth the drive, and we build ours around that.</p>
-            <a class="text-link" href="about-team.html" data-icon="arrow">Meet the officers</a>
-          </article>
-          <article class="card reveal" style="--d:.2s">
-            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
-            <h3>Run entirely by students</h3>
-            <p>Planning, fundraising, test writing and event-day staffing are all handled by student committees, with support from a faculty advisor.</p>
-            <a class="text-link" href="about-what-we-do.html" data-icon="arrow">What we do</a>
-          </article>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- VALUES -->
-    <section class="section section--surface" aria-labelledby="ab-values-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">What we value</span>
-          <h2 id="ab-values-title">The principles behind our work</h2>
+      <!-- VALUES: five ruled rows, the value on the left and one sentence on the right -->
+      <section class="section ab-sec ab-sec--values" aria-labelledby="ab-values-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">What we value</span>
+            <h2 id="ab-values-title">The principles behind our work</h2>
+          </div>
+          <dl class="ab-values">
+            <div class="reveal" style="--d:0s"><dt>Fairness</dt><dd>Every team should be judged by the same standard, on tests that are accurate, balanced and graded consistently.</dd></div>
+            <div class="reveal" style="--d:.05s"><dt>Accessibility</dt><dd>We want our tournament to be within reach of any school in Ohio, and our club to be open to any Ohio State student, whatever their major.</dd></div>
+            <div class="reveal" style="--d:.1s"><dt>Attention to detail</dt><dd>From the wording of a single question to the flow of the whole day, we take care with the small things so that everything runs smoothly.</dd></div>
+            <div class="reveal" style="--d:.15s"><dt>Integrity</dt><dd>We handle tests, scores and results honestly and confidentially, and we correct our mistakes openly when they happen.</dd></div>
+            <div class="reveal" style="--d:.2s"><dt>Community</dt><dd>Science Olympiad runs on volunteers, and we are glad to be among them. We welcome everyone who wants to help the competition grow.</dd></div>
+          </dl>
+          <p class="ab-values__note"><span class="placeholder-note">Draft wording: officers to confirm these values</span></p>
         </div>
-        <ol class="ab-values">
-          <li class="reveal" style="--d:0s"><h3>Fair competition</h3><p>Every test is checked for accuracy and balance before it reaches a competitor.</p></li>
-          <li class="reveal" style="--d:.1s"><h3>Students first</h3><p>We plan every decision, from the schedule to the venue, around the competitors and their coaches.</p></li>
-          <li class="reveal" style="--d:.2s"><h3>Giving back</h3><p>Science Olympiad shaped many of us. Running a tournament is how we return the favor.</p></li>
-          <li class="reveal" style="--d:.3s"><h3>Open to everyone</h3><p>Any Ohio State student can join, from any major. Experience helps, but is not required.</p></li>
-        </ol>
-        <p class="ab-values__note"><span class="placeholder-note">Draft wording: officers to confirm these values</span></p>
-      </div>
-    </section>
+      </section>
 
-    <!-- POINTER TO OUR TEAM -->
+    </div>
+
+    <!-- POINTER TO OUR TEAM (always last) -->
     <section class="cta-band" aria-labelledby="ab-team-title">
       <div class="container">
         <div>
           <h2 id="ab-team-title">Meet the people behind the tournament</h2>
-          <p>Our officers and committee leads plan the invitational each year.</p>
+          <p>Our officers plan the invitational each year, with the support of our faculty advisor team.</p>
         </div>
         <div class="btn-duo btn-duo--dark">
           <a class="btn" href="about-team.html" data-icon="arrow">Our team</a>

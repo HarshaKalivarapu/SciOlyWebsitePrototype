@@ -35,12 +35,11 @@
   var NAV = [
     { id: "invitational", label: "Invitational", href: "invitational.html", side: "left", sections: [
       { id: "overview", label: "Overview", desc: "Date, venue, fees and registration", href: "invitational.html" },
-      { id: "announcements", label: "Announcements", desc: "Updates for registered teams", href: "invitational-announcements.html" },
+      { id: "treasurers", label: "Payment Details", desc: "Fees, due dates and the W-9", href: "invitational-treasurers.html" },
+      { id: "events", label: "Events & Rules", desc: "This season's events and the official rules", href: "invitational-events.html" },
       { id: "event-day", label: "Event Day", desc: "Schedule, map, parking and food", href: "invitational-event-day.html" },
-      { id: "events", label: "Events & Rules", desc: "This season's events and modifications", href: "invitational-events.html" },
       { id: "past-tests", label: "Past Tests & Results", desc: "Practice with our previous exams", href: "invitational-past-tests.html" },
-      { id: "faq", label: "FAQ", desc: "Common questions about the tournament", href: "invitational-faq.html" },
-      { id: "treasurers", label: "Payment Details", desc: "Fees, due dates and the W-9", href: "invitational-treasurers.html" }
+      { id: "faq", label: "FAQ", desc: "Common questions about the tournament", href: "invitational-faq.html" }
     ]},
     { id: "about", label: "About", href: "about.html", side: "left", sections: [
       { id: "who-we-are", label: "Who We Are", desc: "Our mission and our story", href: "about.html" },
@@ -48,10 +47,10 @@
       { id: "team", label: "Our Team", desc: "Our officers and advisors", href: "about-team.html" }
     ]},
     { id: "get-involved", label: "Get Involved", href: "get-involved.html", side: "right", sections: [
-      { id: "join", label: "Join the Club", desc: "For OSU students: committees and membership", href: "get-involved.html" },
+      { id: "join", label: "Join the Club", desc: "For OSU students: roles and how to join", href: "get-involved.html" },
       { id: "volunteer", label: "Volunteer", desc: "Help run a tournament day", href: "get-involved-volunteer.html" },
       { id: "sponsor", label: "Sponsor Us", desc: "Support Science Olympiad at Ohio State", href: "get-involved-sponsor.html" },
-      { id: "faq", label: "Student FAQ", desc: "Common questions from students", href: "get-involved-faq.html" }
+      { id: "faq", label: "FAQ", desc: "Joining, volunteering and sponsoring", href: "get-involved-faq.html" }
     ]},
     { id: "contact", label: "Contact", href: "contact.html", side: "right", sections: [] }
   ];

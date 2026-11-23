@@ -514,6 +514,10 @@ p { margin: 0 0 1em; }
 .steps li:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: 56px; right: -18px; height: 1px; background: var(--line); }
 .steps h3 { font-size: 20px; margin-bottom: 8px; }
 .steps p { color: var(--muted); margin: 0; }
+/* Prototype-only comparison (Undecided panel: "Numbered steps"): centered steps on every page */
+html[data-steps="center"] .steps li { text-align: center; }
+html[data-steps="center"] .steps li::before { left: 50%; transform: translateX(-50%); }
+html[data-steps="center"] .steps li:not(:last-child)::after { left: calc(50% + 29px); right: calc(-50% - 3px); }
 
 /* FAQ / expandable rows (Divi: Toggle or Accordion module) */
 .faq { border-top: 2px solid var(--ink); max-width: 880px; }

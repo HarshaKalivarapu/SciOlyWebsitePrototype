@@ -5,8 +5,8 @@
    so the same rules can be pointed at .et_pb_post in WordPress.
    ========================================================= */
 
-/* ---------- Layout: feed + sidebar (Divi: row with 2/3 + 1/3 columns) ---------- */
-.an-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 72px; align-items: start; }
+/* ---------- Layout: one column (Divi: row with one column, max width 960px) ---------- */
+.an-layout { max-width: 960px; }
 
 .an-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 28px; }
 .an-head h2 { margin: 0; }
@@ -54,27 +54,10 @@
 .an-empty__links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
 
 /* End of list: points to older seasons (Divi: Text module under the Blog module) */
-.an-end { display: flex; align-items: center; gap: 14px; margin-top: 28px; padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--muted); }
-.an-end .icon { width: 22px; height: 22px; color: var(--red); }
+.an-end { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 36px; padding: 20px 24px; background: var(--surface); border-radius: var(--radius); color: var(--muted); }
+.an-end > .icon { flex: none; width: 22px; height: 22px; color: var(--red); }
 .an-end p { margin: 0; font-size: 16px; }
-.an-end a { color: var(--red); font-weight: 600; text-decoration: none; }
-.an-end a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-/* ---------- Sidebar (Divi: 1/3 column of Text / Blurb modules) ---------- */
-.an-aside { position: sticky; top: 150px; display: grid; gap: 20px; }
-.an-box { padding: 26px 28px; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: 0 0 var(--radius) var(--radius); }
-.an-box h3 { font-size: 19px; margin-bottom: 10px; }
-.an-box p { color: var(--muted); font-size: 16px; margin-bottom: 14px; }
-.an-box > :last-child { margin-bottom: 0; }
-.an-box a[href^="mailto:"] { color: var(--red); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
-.an-box a[href^="mailto:"]:hover { text-decoration: underline; text-underline-offset: 3px; }
-.an-links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.an-links li { border-bottom: 1px solid var(--line); }
-.an-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; text-decoration: none; font-weight: 600; font-size: 16px; transition: color .2s; }
-.an-links a small { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
-.an-links a .icon { color: var(--red); transition: transform .25s var(--ease); }
-.an-links a:hover { color: var(--red); }
-.an-links a:hover .icon { transform: translateX(4px); }
+.an-end .text-link { margin-left: auto; }
 
 /* ---------- Page option: how many posts this season ---------- */
 .an-empty { display: none; }
@@ -82,6 +65,7 @@
 [data-an-count="0"] :is(.an-list, .an-pin, .an-head__note, .an-head .placeholder-note) { display: none; }
 [data-an-count="1"] .an-list .an-post:nth-child(n+2) { display: none; }
 [data-an-count="3"] .an-list .an-post:nth-child(n+4) { display: none; }
+[data-an-count="0"] .an-end { background: none; border: 1px solid var(--line); }
 /* Page option: pinned notice on/off */
 [data-an-pin="off"] .an-pin { display: none; }
 
@@ -117,8 +101,6 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
-  .an-layout { grid-template-columns: 1fr; gap: 56px; }
-  .an-aside { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .an-season { grid-template-columns: 1fr; gap: 24px; padding: 48px 0; }
   .an-season__label { position: static; display: flex; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; }
   .an-season__label .eyebrow { flex-basis: 100%; }
@@ -126,7 +108,9 @@
   .an-intro { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .an-aside { grid-template-columns: 1fr; }
+  .an-end { align-items: flex-start; padding: 20px 20px 18px; }
+  .an-end p { flex: 1 1 0; min-width: 0; }
+  .an-end .text-link { margin-left: 36px; flex-basis: 100%; }
   .an-post, .an-season .an-post { grid-template-columns: 1fr; padding: 24px 0 22px; }
   .an-post .post-meta { grid-row: 1; grid-column: 1; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 10px; }
   .an-post .entry-title, .an-post .post-content { grid-column: 1; }

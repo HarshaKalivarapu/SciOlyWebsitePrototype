@@ -43,6 +43,9 @@
       ]},
       { key: "paths", label: "“Start here” section", def: "columns", choices: [
         { v: "columns", label: "Columns" }, { v: "photo", label: "Photo tiles (needs real photos)" }
+      ]},
+      { key: "steps", label: "Numbered steps (every page)", def: "left", choices: [
+        { v: "left", label: "Left-aligned" }, { v: "center", label: "Centered" }
       ]}
     ]
   };
@@ -50,9 +53,15 @@
      "show 1 / 2 / 3 sponsors" to see how a section looks with more or less content.
      A page declares them in an inline script placed BEFORE boot.js:
        <script>window.SO_PAGE_OPTIONS = [{ key: "sponsor-count", label: "...", def: "2", choices: [...] }];</script>
+     Add `undecided: true` to list it in the "Undecided" panel instead.
      Keys must start with the page's own prefix (e.g. "sponsor-") so pages never collide.
      CSS then switches on the attribute, e.g. [data-sponsor-count="1"] .x { ... } */
-  OPTIONS.page = window.SO_PAGE_OPTIONS || [];
+  /* A page option with `undecided: true` is listed in the "Undecided" panel
+     (calls to settle later) instead of "This page". It still only exists on that page. */
+  OPTIONS.page = [];
+  (window.SO_PAGE_OPTIONS || []).forEach(function (o) {
+    (o.undecided ? OPTIONS.undecided : OPTIONS.page).push(o);
+  });
   window.SO_OPTIONS = OPTIONS;
 
   var root = document.documentElement, saved = {};

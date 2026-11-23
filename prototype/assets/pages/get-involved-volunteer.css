@@ -2,79 +2,75 @@
    Volunteer page (prefix vo-)
    ========================================================= */
 
-/* Two tournament panels (Divi: a row with 2 columns; each column = Text + Button modules,
-   column gets the class vo-tourney) */
-.vo-tourneys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.vo-tourney {
+/* Invitational intro (Divi: a row with 2 columns, 3/5 + 2/5.
+   Left: eyebrow + H2 + Text + Text link. Right column gets the class vo-inv:
+   Text (kicker + date) + Text (facts list) + Button) */
+.vo-intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+.vo-intro .lead { margin-bottom: 18px; }
+.vo-intro__more { color: var(--muted); max-width: 640px; margin-bottom: 26px; }
+.vo-inv {
   display: flex; flex-direction: column; padding: 36px 36px 32px;
   background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--red);
   border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow-card);
 }
-.vo-tourney--state { border-top-color: var(--second); }
-.vo-tourney--state .card__kicker { color: var(--second); }
-.vo-tourney h3 { font-size: clamp(24px, 2.4vw, 30px); margin-bottom: 6px; }
-.vo-tourney__date { font: 600 19px/1.35 var(--font-head); color: var(--red); margin: 0 0 16px; }
-.vo-tourney--state .vo-tourney__date { color: var(--second); }
-.vo-tourney > p { color: var(--muted); }
-.vo-tourney__facts { margin: 4px 0 28px; border-top: 1px solid var(--line); }
-.vo-tourney__facts > div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.vo-tourney__facts dt { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
-.vo-tourney__facts dd { margin: 0; font-weight: 600; }
-.vo-tourney__facts .placeholder-note { margin-top: 0; margin-left: 6px; vertical-align: 1px; }
-.vo-tourney__action { margin-top: auto; display: grid; gap: 14px; justify-items: start; }
-.vo-open { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
-.vo-open .placeholder-note { margin-top: 0; }
-.vo-soon { margin: 0; padding: 14px 18px; background: var(--surface); border-left: 3px solid var(--line); border-radius: 0 var(--radius) var(--radius) 0; color: var(--muted); font-size: 15.5px; }
-.vo-soon strong { color: var(--ink); }
-.vo-ext { font-size: 15px; }
+.vo-inv__date { font: 600 clamp(22px, 2.2vw, 27px)/1.3 var(--font-head); color: var(--ink); margin: 0 0 20px; }
+.vo-inv__facts { margin: 0 0 28px; border-top: 1px solid var(--line); }
+.vo-inv__facts > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.vo-inv__facts dt { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.vo-inv__facts dd { margin: 0; font-weight: 600; }
+.vo-inv__facts .placeholder-note { margin: 4px 0 0; }
+.vo-inv__action, .vo-signup-action { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.vo-inv__action .placeholder-note, .vo-signup-action .placeholder-note { margin-top: 0; }
+.vo-signup-action { margin-top: 48px; }
 
-/* Sign-up status (prototype page option): show a button or an "opens soon" note */
-.vo-soon { display: none; }
-[data-vo-signup="inv"] .vo-open--state,
-[data-vo-signup="none"] .vo-open { display: none; }
-[data-vo-signup="inv"] .vo-soon--state,
-[data-vo-signup="none"] .vo-soon { display: block; }
-
-.vo-note { margin-top: 32px; max-width: 880px; }
-.vo-note p { color: var(--muted); margin: 0; }
-
-/* Role cards: time commitment line + tournament chips */
-.vo-roles .card p.vo-time {
-  display: flex; gap: 10px; align-items: flex-start; margin: 0 0 16px; padding-top: 16px;
-  border-top: 1px solid var(--line); color: var(--ink); font-size: 15.5px; font-weight: 600;
+/* Role cards. Page option vo-roles: "3" = Check-in and Set-up folded into Runner (default),
+   "5" = all five roles as their own cards. Both use 3 columns.
+   3 roles: "Not sure" becomes a full-width strip under the row (Divi: its own row, one Blurb
+   with the icon on the left). 5 roles: "Not sure" is the 6th card, so both rows are full. */
+.vo-r5 { display: none; }
+html:not([data-vo-roles="5"]) .vo-any {
+  grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+  column-gap: 22px; padding: 22px 28px;
 }
-.vo-time .icon { width: 18px; height: 18px; margin-top: 3px; color: var(--red); }
-.vo-time .placeholder-note { margin-top: 4px; font-weight: 700; }
-.vo-roles .card > p:not(.vo-time) { flex: 1; }
-.vo-where { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.vo-where li, .vo-tag {
-  display: inline-block; padding: 4px 10px; border-radius: 999px;
-  background: var(--red-tint); color: var(--red-dark);
-  font: 700 12px/1.3 var(--font-body); letter-spacing: .06em; text-transform: uppercase;
-}
-.vo-where li + li, .vo-tag--state { background: color-mix(in srgb, var(--second) 10%, white); color: var(--second); }
+html:not([data-vo-roles="5"]) .vo-any .card__icon { margin: 0; grid-row: span 2; }
+html:not([data-vo-roles="5"]) .vo-any h3 { margin: 0 0 2px; }
+html:not([data-vo-roles="5"]) .vo-any p { margin: 0; grid-column: 2; }
+html:not([data-vo-roles="5"]) .vo-any .text-link { grid-column: 3; grid-row: 1 / span 2; margin: 0; white-space: nowrap; }
+html[data-vo-roles="5"] .vo-r5 { display: block; }
+html[data-vo-roles="5"] .card.vo-r5 { display: flex; }
+html[data-vo-roles="5"] .vo-r3 { display: none; }
+
+.vo-tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.vo-tasks li { position: relative; padding-left: 18px; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+.vo-tasks li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+.vo-tasks strong { color: var(--ink); }
+.vo-r3 > p { margin-bottom: 12px; }
+
 .vo-any { background: transparent; border-style: dashed; border-top: 3px solid var(--line); }
 .vo-any .card__icon { background: var(--white); }
-.vo-roles + .todo { margin-top: 32px; }
 
-/* Key dates */
-.vo-dates { margin-top: 80px; }
-.vo-dates h3 { font-size: 22px; margin-bottom: 18px; }
-.vo-dates .schedule { max-width: none; }
-.vo-dates .schedule li { grid-template-columns: 170px 1fr; }
-.vo-dates .schedule strong { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-.vo-dates .schedule__when { color: var(--muted); font-weight: 600; }
-.vo-dates .vo-day .schedule__when { color: var(--red); font-weight: 700; }
-.vo-dates .vo-day strong { font-size: 18px; }
+/* Other volunteer opportunities: smaller, quieter cards */
+.vo-other { max-width: 980px; }
+.vo-other .card { padding: 26px 28px 24px; border-top-color: var(--second); }
+.vo-other .card__kicker { color: var(--second); }
+.vo-other .card h3 { margin-bottom: 4px; }
+.vo-other p.vo-other__date { font: 600 17px/1.4 var(--font-head); color: var(--ink); margin-bottom: 12px; }
+.vo-other .card p:not(.vo-other__date) { flex: 1; }
+.vo-other .placeholder-note { margin-top: 6px; }
 
 @media (max-width: 980px) {
-  .vo-tourneys { grid-template-columns: 1fr; }
+  .vo-intro { grid-template-columns: 1fr; gap: 44px; }
+  /* 3 roles: 2 columns would orphan the Runner card, so stack the three role cards */
+  html:not([data-vo-roles="5"]) .vo-roles { --cards-cols: 1; }
 }
 @media (max-width: 640px) {
-  .vo-tourney { padding: 28px 22px 26px; }
-  .vo-tourney__facts > div { grid-template-columns: 1fr; gap: 2px; }
-  .vo-tourney__action, .vo-open { width: 100%; }
-  .vo-open .btn { width: 100%; justify-content: center; }
-  .vo-dates { margin-top: 56px; }
-  .vo-dates .schedule li { grid-template-columns: 1fr; }
+  html:not([data-vo-roles="5"]) .vo-any { grid-template-columns: 1fr; row-gap: 0; padding: 26px 24px; }
+  html:not([data-vo-roles="5"]) .vo-any .card__icon { grid-row: auto; margin-bottom: 16px; }
+  html:not([data-vo-roles="5"]) .vo-any p { grid-column: 1; margin-bottom: 16px; }
+  html:not([data-vo-roles="5"]) .vo-any .text-link { grid-column: 1; grid-row: auto; }
+  .vo-inv { padding: 28px 22px 26px; }
+  .vo-inv__facts > div { grid-template-columns: 1fr; gap: 2px; }
+  .vo-inv__action, .vo-signup-action { width: 100%; }
+  .vo-inv__action .btn, .vo-signup-action .btn { width: 100%; justify-content: center; }
+  .vo-signup-action { margin-top: 36px; }
 }

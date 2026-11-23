@@ -7,6 +7,10 @@ Tick items off as they're answered: put the answer under the item.
 ---
 
 ## Urgent (affects the live site now)
+- [ ] **The VP will send (said Nov 22):**
+  - registration open and close dates and the payment due date (FAQ Registration Q3, the Overview's Registration section, Payment Details);
+  - the exact numbers: team counts (35 or 36 in 2023, or the latest year), officer names; for Impact: the number of schools that have participated, the number of volunteers, and the second cell of the State Tournament row's table (VP to check). Also any cadaver-lab details the VP wants on Impact (none received yet). **Also:** the actual 2027 tournament-day schedule (to replace the schedule link and the times on Event Day), and the accepted payment options (for the new Payment options section on Payment Details). *Remind the VP when the prototype is final.*
+
 - [ ] **Remove the W-9 from the old site.** "Science Olympiad W-9" is a **published page in the main menu**, and it links the PDF "OSU ScioOly W-9 2025-2026" that anyone can download. Do all three:
   - Remove the page from the "Home" menu.
   - Set the page to Private with Quick Edit (don't open it in Divi).
@@ -20,9 +24,9 @@ Tick items off as they're answered: put the answer under the item.
 Placeholder labels only show to logged-in users, so to visitors these made-up values look like facts. Each must be confirmed or removed before launch (Phase 8, A2):
 - [ ] "36 teams in 2023" (Duosmium says 35), used on Home and a few other pages
 - [ ] "500+" competitors and "100+ volunteers" stats
-- [ ] Volunteer perks (lunch, t-shirt, record of hours, training)
+- [ ] Volunteer perks (lunch, record of hours, training). No t-shirts: not guaranteed (Nov 21).
 - [ ] "No dues"
-- [ ] The sponsor budget bars
+- [x] The sponsor budget bars: removed Nov 21 (no percentages; "Where funds go" is general now).
 - [ ] Officer names (placeholders only, "Officer Name"), and the coach quote (hidden until we have a real one, with permission)
 - [ ] **Registration deadline:** a placeholder date (Jan 9, 2027) runs the automations until the real date is known. *(Phase 7)*
 
@@ -58,8 +62,8 @@ Placeholder labels only show to logged-in users, so to visitors these made-up va
 
 ## The club
 - [ ] **Founding:** what year, who started the club, and why? (The first constitution on file is from Feb 2021, and the first invitational was 2022.) *(Who We Are)*
-- [ ] **Committees or coordinator roles?** The 2021 page lists Planning / Fundraising / Marketing / Outreach. The 2025 constitution lists coordinator roles instead (test writing, event supervisors, build events, volunteers, social media, outreach). Which is current? *(Join, Our Team)*
-- [ ] **Officers:** official titles and how many there are. Show photos, or initials/silhouettes only? List the faculty advisor? Keep "Past officers", and how far back? *(Our Team)*
+- [x] **Committees or coordinator roles?** Answered Nov 19: coordinator roles. No committees section on Our Team. *(Our Team; Join the Club still mentions committees and gets reviewed with the Get Involved pages.)*
+- [ ] **Officers:** answered Nov 19: Core = President, Vice President, Secretary, Treasurer. Executive board = Treasurer Liaison, Outreach Coordinator ×2, Build Event Coordinator ×2, Test Writer Coordinator ×2, Event Supervisor Coordinator, Volunteer Coordinator (13 officers total, confirmed Nov 21). Two faculty advisors. No past officers section. Cards show name, role and "Major · Year" (confirmed Nov 21). **Still open:** names, headshots, majors/years, the advisors' names and departments, and the role spellings. *(Our Team)*
 - [ ] **Meetings:** day, time, how often, and where. (The OSU listing says Mondays at 5:30.) *(Join)*
 - [ ] **Interest form link.** Is the test-writer form (forms.gle/eSsDVhhf5L88JGiM6) still in use? *(Join, Student FAQ)*
 - [ ] **Graduate students:** can they join as members? The constitution keeps officer seats for undergraduates. *(Student FAQ)*
@@ -70,11 +74,11 @@ Placeholder labels only show to logged-in users, so to visitors these made-up va
 
 ## Volunteering and sponsors
 - [ ] **State Tournament (Apr 17, 2027):** do our members sign up through our form, or directly on the Ohio Science Olympiad form? Which roles do they fill? *(Volunteer)*
-- [ ] **Keep the note** that the 2027 National Tournament (May 14–15) is also at OSU? *(Volunteer)*
-- [ ] **What volunteers get:** training, lunch, a t-shirt, a record of hours for service requirements? *(Volunteer, Student FAQ)*
+- [x] **Keep the note** that the 2027 National Tournament (May 14–15) is also at OSU? Answered Nov 21: yes, under "Other volunteer opportunities" with the State Tournament (both dates checked on soinc.org and ohso.osu.edu). *(Volunteer)*
+- [ ] **What volunteers get:** training, lunch, a record of hours for service requirements? *(Volunteer, Student FAQ)*
 - [ ] **Sponsorship tiers:** show them before they're final, or hide them until then? How do sponsors pay? *(Sponsor)*
 
 ## Contact
-- [ ] **Who gets each contact form answer** (coach, student, volunteer, sponsor, other)? *(Contact)*
-- [ ] **A contact form at all,** or email only? Embedding a Google Form works on our site (tested Nov 14), so it can sit right on the Contact page. Does the club have a contact form yet? If not, someone needs to create one in the club's Google account. *(Contact)*
+- [x] **Who gets each contact form answer:** answered Nov 21. No routing: every message goes to the club Gmail and officers reply by email. *(Contact)*
+- [ ] **A contact form at all,** or email only? *Leaning (Nov 21): a basic form (Name, Email, Message) using Divi's Contact Form module, which emails the club Gmail; still to discuss.* Earlier notes: Embedding a Google Form works on our site (tested Nov 14), so it can sit right on the Contact page. Does the club have a contact form yet? If not, someone needs to create one in the club's Google account. *(Contact)*
 - [ ] **A reply time** to promise ("we reply within 2 days")? *(FAQ, Contact)*

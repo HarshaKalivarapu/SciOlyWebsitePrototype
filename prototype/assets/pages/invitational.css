@@ -1,32 +1,42 @@
 /* Invitational > Overview (invitational.html). Page-only styles, prefix ov- */
 
-/* Links inside the key-facts notes */
-.ov-glance .kv dd small a { color: var(--red); font-weight: 600; text-decoration: none; }
-.ov-glance .kv dd small a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.ov-glance .kv dd .placeholder-note { display: none; }
-[data-notes="on"] .ov-glance .kv dd .placeholder-note { display: table; }
+/* About the tournament: split image + text (Divi: Image module | Text module) */
+.ov-intro > :last-child { margin-bottom: 0; }
 
-/* Registration steps: a link under each step, and the W-9 note below */
-.ov-step-link { margin-top: 14px; }
-.steps .placeholder-note { display: none; }
-[data-notes="on"] .steps .placeholder-note { display: table; }
-.ov-callout { margin-top: 56px; max-width: 880px; }
-.ov-callout p { color: var(--muted); }
-.ov-callout a { color: var(--ink); font-weight: 600; }
+/* Key details: six facts in the shared ruled grid (.kv), values a touch larger */
+.ov-facts dd { font-size: 19px; }
 
-/* Whole card is the link (Divi: Blurb module with a link URL) */
-.ov-card { text-decoration: none; color: inherit; transition: box-shadow .25s var(--ease), transform .25s var(--ease); }
-.ov-card:hover { box-shadow: var(--shadow-card); transform: translateY(-3px); }
-.ov-card:hover h3 { color: var(--red); }
-.ov-card:hover .text-link .icon { transform: translateX(4px); }
-.ov-card h3 { transition: color .2s; }
+/* ==========================================================================
+   How registration works: the steps, then the closing row
+   (the two dates on the left with a red bar each; a lead-in and the buttons on the right)
+   ========================================================================== */
+.ov-steps a { color: var(--red); font-weight: 600; text-underline-offset: 3px; }
 
-@media (max-width: 640px) {
-  .ov-glance .btn-duo { width: 100%; }
-  .ov-glance .btn-duo .btn, .cta-band .btn-duo .btn { width: 100%; justify-content: center; }
-  .cta-band .btn-duo { width: 100%; }
-  .ov-callout { margin-top: 40px; }
+.ov-end {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center;
+  margin-top: 72px; padding-top: 48px; border-top: 1px solid var(--line);
 }
+.ov-end h3 { font-size: 24px; margin-bottom: 10px; }
+.ov-end__go p { color: var(--muted); margin: 0 0 26px; max-width: 520px; }
+.ov-end .placeholder-note { margin: 0 0 0 6px; vertical-align: middle; }
+
+/* the two dates: small caps label over a serif value, side by side */
+.ov-end__dates { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 0; }
+.ov-end__dates > div { padding-left: 22px; border-left: 3px solid var(--red); }
+.ov-end__dates dt { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.ov-end__dates dd { margin: 0; font: 600 24px/1.25 var(--font-head); color: var(--ink); }
+
+@media (max-width: 980px) {
+  .ov-end { grid-template-columns: 1fr; gap: 36px; }
+}
+
 @media (max-width: 640px) {
-  .ov-card { padding: 24px 22px 22px; }
+  .ov-facts dd { font-size: 17.5px; }
+
+  .ov-end { margin-top: 56px; padding-top: 36px; }
+  .ov-end__dates { grid-template-columns: 1fr; gap: 20px; }
+  .ov-end__dates dd { font-size: 21px; }
+  .ov-end h3 { font-size: 22px; }
+  .ov-end .btn-duo, .cta-band .btn-duo { width: 100%; }
+  .ov-end .btn-duo .btn, .cta-band .btn-duo .btn { width: 100%; justify-content: center; }
 }

@@ -1,38 +1,132 @@
-/* Join the Club page (prefix jn-)
-   Small spacing tweaks only; every block on this page is a shared one. */
+/* Join the Club page (prefix jn-) */
 
-/* "Experience helps" line under the checklist */
+/* ---------- Prototype only: section order (page option "jn-order") ----------
+   The five sections sit in a flex column and are placed with `order`.
+   Backgrounds follow position (white, gray, white, gray, white), so the bands
+   always alternate. Padding is set here because the shared ".section + .section"
+   rules follow source order. In Divi, simply build the sections in the chosen order. */
+.jn-flow { display: flex; flex-direction: column; }
+.jn-flow > .jn-sec { padding: 104px 0; background: var(--white); }
+
+/* Roles · Time · Leadership · Why join · Ways to join (default, recommended) */
+html[data-jn-order="pitch"] .jn-sec--roles { order: 1; }
+html[data-jn-order="pitch"] .jn-sec--time  { order: 2; background: var(--surface); }
+html[data-jn-order="pitch"] .jn-sec--grow  { order: 3; }
+html[data-jn-order="pitch"] .jn-sec--why   { order: 4; background: var(--surface); }
+html[data-jn-order="pitch"] .jn-sec--join  { order: 5; }
+/* Why join · Roles · Leadership · Time · Ways to join (the current order) */
+html[data-jn-order="current"] .jn-sec--why   { order: 1; }
+html[data-jn-order="current"] .jn-sec--roles { order: 2; background: var(--surface); }
+html[data-jn-order="current"] .jn-sec--grow  { order: 3; }
+html[data-jn-order="current"] .jn-sec--time  { order: 4; background: var(--surface); }
+html[data-jn-order="current"] .jn-sec--join  { order: 5; }
+/* Roles · Time · Leadership · Ways to join · Why join */
+html[data-jn-order="why-last"] .jn-sec--roles { order: 1; }
+html[data-jn-order="why-last"] .jn-sec--time  { order: 2; background: var(--surface); }
+html[data-jn-order="why-last"] .jn-sec--grow  { order: 3; }
+html[data-jn-order="why-last"] .jn-sec--join  { order: 4; background: var(--surface); }
+html[data-jn-order="why-last"] .jn-sec--why   { order: 5; }
+
+/* ---------- Why join ---------- */
 .split p.jn-note { margin: -10px 0 30px; font-size: 16px; color: var(--ink); font-weight: 600; }
 
-/* Committees: the officer to-do sits a little further below the cards */
-.cards + .todo { margin-top: 40px; }
+/* ---------- Two roles ---------- */
+.jn-roles .card p { margin-bottom: 14px; }
+.jn-roles .card .text-link { margin-top: auto; padding-top: 8px; }
 
-/* Time commitment: the year timeline + callout row under the key facts */
-.jn-year { margin-top: 64px; }
+/* ---------- Time commitment: three key numbers (Divi: row with 3 columns, Text modules) ---------- */
+.jn-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 2px solid var(--ink); }
+.jn-tiles > div { padding: 26px 32px 28px; border-bottom: 1px solid var(--line); }
+.jn-tiles > div + div { border-left: 1px solid var(--line); }
+.jn-tiles > div:first-child { padding-left: 0; }
+.jn-tiles dt { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.jn-tiles dd { margin: 0; }
+.jn-tiles__num { display: block; font: 600 clamp(40px, 4.4vw, 54px)/1 var(--font-head); color: var(--red); font-variant-numeric: tabular-nums; }
+.jn-tiles__label { display: block; margin-top: 12px; font-size: 17px; line-height: 1.45; color: var(--ink); max-width: 300px; }
+
+/* Year outline + meetings box (Divi: row with 2/3 + 1/3 columns) */
+.jn-year { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 56px; align-items: start; margin-top: 72px; }
 .jn-year h3 { margin-bottom: 18px; }
 .jn-year .schedule { max-width: none; }
-.jn-year .schedule li { grid-template-columns: 120px 1fr; }
-.jn-small { margin: 14px 0 0; font-size: 14.5px; color: var(--muted); }
-.jn-aside { padding-top: 48px; }
+.jn-year .schedule li { grid-template-columns: 140px 1fr; }
+.jn-meet { padding: 28px 28px 10px; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--second); border-radius: 0 0 var(--radius) var(--radius); margin-top: 52px; }
+.jn-meet h3 { font-size: 21px; margin-bottom: 8px; }
+.jn-meet dl { margin: 0; }
+.jn-meet dl > div { padding: 14px 0 16px; }
+.jn-meet dl > div + div { border-top: 1px solid var(--line); }
+.jn-meet dt { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.jn-meet dd { margin: 0; font-weight: 600; color: var(--ink); }
+.jn-meet dd small { display: block; margin-top: 2px; font-size: 14.5px; font-weight: 400; color: var(--muted); }
 
-/* How to join: link at the bottom of a step */
-.steps .jn-step-link { margin-top: 12px; font-size: 16px; }
+/* ---------- Growing into leadership: the path (page option "jn-ladder") ---------- */
+.jn-ladder { list-style: none; margin: 0; padding: 0; counter-reset: jn-step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.jn-ladder li { counter-increment: jn-step; position: relative; display: flex; flex-direction: column; }
+.jn-ladder h3 { font-size: 22px; margin-bottom: 8px; }
+.jn-ladder p { margin: 0; color: var(--muted); }
+.jn-ladder__kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
 
-/* Meetings block under the steps */
-.jn-meet { margin-top: 72px; }
-.jn-meet h3 { margin-bottom: 18px; }
-.jn-join .kv { background: transparent; }
+/* Rising steps (default): three cards that climb, bottoms aligned.
+   Divi: give columns 1 and 2 a larger top margin than column 3 (desktop only). */
+html[data-jn-ladder="stairs"] .jn-ladder li { padding: 30px 30px 34px; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: 0 0 var(--radius) var(--radius); }
+html[data-jn-ladder="stairs"] .jn-ladder li::before { content: counter(jn-step, decimal-leading-zero); display: block; margin-bottom: 18px; font: 600 15px/1 var(--font-head); color: var(--muted); letter-spacing: .06em; }
+html[data-jn-ladder="stairs"] .jn-ladder li:nth-child(1) { margin-top: 96px; }
+html[data-jn-ladder="stairs"] .jn-ladder li:nth-child(2) { margin-top: 48px; }
+html[data-jn-ladder="stairs"] .jn-ladder li:nth-child(3) { background: var(--second); border-color: var(--second); border-top-color: var(--red); }
+html[data-jn-ladder="stairs"] .jn-ladder li:nth-child(3) h3 { color: #fff; }
+html[data-jn-ladder="stairs"] .jn-ladder li:nth-child(3) p,
+html[data-jn-ladder="stairs"] .jn-ladder li:nth-child(3)::before { color: rgba(255, 255, 255, .8); }
+html[data-jn-ladder="stairs"] .jn-ladder li:nth-child(3) .jn-ladder__kicker { color: color-mix(in srgb, var(--red) 45%, white); }
+
+/* Numbered steps: matches the shared .steps block (red number, thin line between) */
+html[data-jn-ladder="flat"] .jn-ladder { gap: 32px; }
+html[data-jn-ladder="flat"] .jn-ladder li { padding-top: 58px; }
+html[data-jn-ladder="flat"] .jn-ladder li::before { content: counter(jn-step); position: absolute; top: 0; left: 0; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: #fff; font: 600 18px/1 var(--font-head); }
+html[data-jn-ladder="flat"] .jn-ladder li:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: 56px; right: -18px; height: 1px; background: var(--line); }
+
+/* The officer board (Divi: row with 1/3 + 2/3 columns, Text modules) */
+.jn-board { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 56px; align-items: start; margin-top: 80px; padding-top: 40px; border-top: 2px solid var(--ink); }
+.jn-board__intro h3 { font-size: 24px; margin-bottom: 12px; }
+.jn-board__intro p { color: var(--muted); }
+.jn-board__label { margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.jn-exec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 0 0 32px; }
+.jn-exec > div { padding: 16px 0 18px; border-bottom: 1px solid var(--line); }
+.jn-exec dt { font-weight: 700; color: var(--ink); font-size: 17px; line-height: 1.35; }
+.jn-exec dd { margin: 4px 0 0; font-size: 15.5px; color: var(--muted); }
+.jn-seats { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--red-tint); color: var(--red); font-size: 12px; font-weight: 700; letter-spacing: .02em; vertical-align: 2px; white-space: nowrap; }
+.jn-core { margin: 10px 0 0; color: var(--muted); }
+
+/* ---------- Ways to join ---------- */
+.jn-ways .card p { margin-bottom: 14px; }
+.jn-ways .card .text-link { margin-top: auto; padding-top: 4px; }
+.jn-ways .card .placeholder-note { align-self: flex-start; }
+.jn-ways__when { margin-top: auto; font-weight: 600; color: var(--ink) !important; }
+.jn-ways__note { margin: 36px 0 0; font-size: 17px; color: var(--muted); }
+.jn-ways__note a { color: var(--red); font-weight: 600; text-decoration: none; }
+.jn-ways__note a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 980px) {
-  .jn-year { margin-top: 48px; }
-  .jn-aside { padding-top: 0; }
+  .jn-year { grid-template-columns: 1fr; gap: 40px; margin-top: 56px; }
+  .jn-meet { margin-top: 0; max-width: 560px; }
+  .jn-board { grid-template-columns: 1fr; gap: 28px; margin-top: 64px; }
+  .jn-ladder { grid-template-columns: 1fr; gap: 16px; max-width: 620px; }
+  html[data-jn-ladder="stairs"] .jn-ladder li:nth-child(1) { margin: 0 64px 0 0; }
+  html[data-jn-ladder="stairs"] .jn-ladder li:nth-child(2) { margin: 0 32px 0 32px; }
+  html[data-jn-ladder="stairs"] .jn-ladder li:nth-child(3) { margin: 0 0 0 64px; }
+  html[data-jn-ladder="flat"] .jn-ladder { gap: 28px; }
+  html[data-jn-ladder="flat"] .jn-ladder li::after { display: none; }
+  .jn-tiles > div { padding: 24px 20px 26px; }
 }
 @media (max-width: 640px) {
+  .jn-flow > .jn-sec { padding: 76px 0; }
+  .jn-tiles { grid-template-columns: 1fr; }
+  .jn-tiles > div, .jn-tiles > div:first-child { padding: 20px 0 22px; }
+  .jn-tiles > div + div { border-left: 0; }
+  .jn-tiles__num { font-size: 40px; }
   .jn-year .schedule li { grid-template-columns: 1fr; }
-  .jn-meet { margin-top: 56px; }
+  .jn-exec { grid-template-columns: 1fr; }
+  html[data-jn-ladder="stairs"] .jn-ladder li { padding: 24px 22px 26px; }
+  html[data-jn-ladder="stairs"] .jn-ladder li:nth-child(1) { margin: 0 32px 0 0; }
+  html[data-jn-ladder="stairs"] .jn-ladder li:nth-child(2) { margin: 0 16px 0 16px; }
+  html[data-jn-ladder="stairs"] .jn-ladder li:nth-child(3) { margin: 0 0 0 32px; }
+  .jn-ways__note { font-size: 16px; }
 }
-
-/* Photo above the "Busy semester?" callout (Divi: Image module) */
-.jn-photo { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
-.jn-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-.jn-aside .callout { margin-top: 24px; }

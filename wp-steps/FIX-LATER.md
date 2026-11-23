@@ -86,6 +86,11 @@ How this was checked: the saved source and `prototype/index.html` were rendered 
 - Card division reads "Division C (**High** school)"; the prototype says "(high school)".
 - The prototype's gray "IMAGE - …" and "Placeholder number" tags aren't on the WP page. Those were prototype-only notes. The real placeholders are tracked in OPEN-QUESTIONS.md (the "100+ volunteers" stat, team counts, photos), and the counters have `PLACEHOLDER` in their Admin Label.
 - The footer columns only list Overview and Join the Club until Phase 5 creates the subpages. Expected.
+- **Hero lead (decided Nov 19):** the alumni point lives only on About → Who We Are. On the Home hero, in Layers open Page › Hero › Hero - text › Column › **Text** (the one under Heading) and delete ", many of us Science Olympiad alumni," so it reads "We're OSU students who write the tests, run the events, and host the annual Ohio State Invitational for high school teams." The prototype is already changed; phase-4.md gets the new wording when we update it.
+- **"Join the club" column (decided Nov 21: no committees, and the alumni point stays on About):** in Layers open Page › Start here › Start - columns › **Column** (the 2nd one).
+  - The **Text** under the Heading: replace it with `Run an event, help plan the tournament, and support Science Olympiad in Ohio. Experience helps, but isn't required.`
+  - The last **Text** (the link): open its **Text** tab and change only the words between `>` and `</a>` from `Committees &amp; membership` to `Roles &amp; how to join`.
+  - The prototype is already changed; phase-4.md gets the new wording when we update it.
 
 ### Fix in the phase files (when we update them)
 - **Starter items are Block:** a new page's first section, row and column come out as Divi's **Block** layout; everything added later with **+** is Flex (answers item 7). Every phase that builds a new page gets a "switch the first section, row and column to Flex" step.
