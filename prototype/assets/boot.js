@@ -44,7 +44,7 @@
       { key: "paths", label: "“Start here” section", def: "columns", choices: [
         { v: "columns", label: "Columns" }, { v: "photo", label: "Photo tiles (needs real photos)" }
       ]},
-      { key: "steps", label: "Numbered steps (every page)", def: "left", choices: [
+      { key: "steps", label: "Numbered steps (every page)", def: "center", choices: [
         { v: "left", label: "Left-aligned" }, { v: "center", label: "Centered" }
       ]}
     ]
@@ -58,8 +58,12 @@
      CSS then switches on the attribute, e.g. [data-sponsor-count="1"] .x { ... } */
   /* A page option with `undecided: true` is listed in the "Undecided" panel
      (calls to settle later) instead of "This page". It still only exists on that page. */
+  /* A page option with `locked: true` is decided: its `def` is always applied and it is
+     left out of every panel. Its other choices stay in the HTML/CSS only as a record. */
   OPTIONS.page = [];
+  var LOCKED = [];
   (window.SO_PAGE_OPTIONS || []).forEach(function (o) {
+    if (o.locked) { LOCKED.push(o); return; }
     (o.undecided ? OPTIONS.undecided : OPTIONS.page).push(o);
   });
   window.SO_OPTIONS = OPTIONS;
@@ -72,4 +76,5 @@
     var ok = o.choices.some(function (c) { return c.v === v; });
     root.setAttribute("data-" + o.key, ok ? v : o.def);
   });
+  LOCKED.forEach(function (o) { root.setAttribute("data-" + o.key, o.def); });
 })();

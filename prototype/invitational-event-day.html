@@ -8,8 +8,8 @@
   <!-- PAGE OPTIONS (prototype only). The defaults are the recommended versions;
        the other choices exist only so the VP can compare them. -->
   <script>window.SO_PAGE_OPTIONS = [
-    { key: "ed-jump-look", label: "On this page links", def: "bar", undecided: true, choices: [{ v: "bar", label: "Bordered bar with label" }, { v: "divider", label: "Links with dividers" }, { v: "arrows", label: "Red links with arrows" }] },
-    { key: "ed-key-look", label: "Parking map key", def: "place", undecided: true, choices: [{ v: "place", label: "Place name first" }, { v: "numbered", label: "Numbered (before)" }] },
+    { key: "ed-jump-look", label: "On this page links", def: "bararrows", undecided: true, choices: [{ v: "bararrows", label: "Bordered bar with label + red links with arrows" }, { v: "bar", label: "Bordered bar with label" }, { v: "divider", label: "Links with dividers" }, { v: "arrows", label: "Red links with arrows" }] },
+    { key: "ed-key-look", label: "Parking map key", def: "numbered", undecided: true, choices: [{ v: "numbered", label: "Numbered (before)" }, { v: "place", label: "Place name first" }] },
     { key: "ed-bring", label: "What to bring section", def: "show", choices: [{ v: "show", label: "Show" }, { v: "off", label: "Remove" }] }
   ];</script>
   <script src="assets/boot.js"></script>
@@ -35,7 +35,7 @@
     <!-- ===== PAGE CONTENT START ===== -->
     <!-- PROTOTYPE NOTE: several sections hold more than one version so the VP can compare them
          in the "This page" and "Undecided" panels. The defaults (recommended) are: all sections aligned left,
-         the bordered "On this page" bar, "What to bring" as one open column (no box) and the "Place name first" parking key.
+         the bordered "On this page" bar with red arrow links, "What to bring" as one open column (no box) and the "Numbered" parking key.
          The other versions exist only for comparing; build only the chosen one in Divi. -->
     <!-- Section backgrounds alternate white / gray. "What to bring" is gray; if it is removed,
          every section after it swaps color (the ed-flip class does this in the prototype;
@@ -128,8 +128,8 @@
     <!-- PARKING: map beside the key (key format: undecided option ed-key-look)
          Divi: section (white) → row 1 column: Text module (eyebrow + h2 + p)
                → row 2 columns (1/2 + 1/2, Align Stretch): Code module with the Google My Maps iframe (class ed-map) | Text module with the key
-         Key formats (only one is built): "Place name first" (default) = Text module, class ed-key ed-key--place;
-         "Numbered (before)" = Text module, class ed-key ed-key--full.
+         Key formats (only one is built): "Numbered (before)" (default, Nov 22) = Text module, class ed-key ed-key--full;
+         "Place name first" = Text module, class ed-key ed-key--place.
          REAL BUILD: the map is a Google My Maps map owned by the club's Google account, embedded
          with its <iframe> code (My Maps → Share → Embed on my site) in a Divi Code module.
          Officers move or rename pins in Google My Maps; the website updates by itself, with no
@@ -280,7 +280,7 @@
 
     <!-- WHO TO CONTACT: columns like Impound
          Divi: section (gray) → row 1 column: Text module (eyebrow + h2 + p)
-               → row with 3 columns, class ed-contact: one Text module per column (h3 + one sentence, class ed-contact__col),
+               → row with 2 columns, class ed-contact: one Text module per column (h3 + one sentence, class ed-contact__col),
                  split by thin vertical rules. -->
     <section class="section section--surface ed-sec ed-flip" id="contact" aria-labelledby="contact-title">
       <div class="container">
@@ -289,18 +289,14 @@
           <h2 id="contact-title">Who to contact</h2>
           <p>If you have a question on tournament day, a member of our team will help you out.</p>
         </div>
-        <div class="ed-contact">
-          <div class="ed-contact__col">
-            <h3>Discord</h3>
-            <p>Message us on <a href="#">our Discord server</a> at any point during the day. <span class="placeholder-note">Invite link TBA</span></p>
-          </div>
+        <div class="ed-contact ed-contact--2">
           <div class="ed-contact__col">
             <h3>Help Desk</h3>
             <p>The Help Desk is at the Check-In Desk and is staffed by our team throughout the day.</p>
           </div>
           <div class="ed-contact__col">
-            <h3>Email</h3>
-            <p>Reach us at <a href="mailto:osuscienceolympiad@gmail.com">osuscienceolympiad@gmail.com</a> before, during or after the tournament.</p>
+            <h3>Email or Discord</h3>
+            <p>Our email and Discord server are provided to coaches and participants closer to the competition.</p>
           </div>
         </div>
       </div>

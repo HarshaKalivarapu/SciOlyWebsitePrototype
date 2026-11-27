@@ -36,7 +36,7 @@ html[data-ed-bring="off"] .ed-flip:not(.section--surface) .callout { background:
 
 /* ---------------------------------------------------------
    "On this page" links (Divi: Text module of plain links, class ed-jump)
-   Undecided option ed-jump-look: bar (default) / divider / arrows
+   Undecided option ed-jump-look: bararrows (default: the bar with red arrow links) / bar / divider / arrows
    --------------------------------------------------------- */
 .ed-jump { display: flex; align-items: baseline; gap: 8px 22px; margin-bottom: 56px; }
 .ed-jump__label { flex: none; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -46,11 +46,11 @@ html[data-ed-bring="off"] .ed-flip:not(.section--surface) .callout { background:
 
 /* Bordered bar with label: one outlined bar; the label sits in a gray cell on the left,
    the links are spaced out to its right. Reads as a navigation bar, not as filters. */
-html[data-ed-jump-look="bar"] .ed-jump { align-items: stretch; gap: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-html[data-ed-jump-look="bar"] .ed-jump__label { display: flex; align-items: center; padding: 0 22px; background: var(--surface); border-right: 1px solid var(--line); font-size: 12.5px; color: var(--ink); }
-html[data-ed-jump-look="bar"] .ed-jump__links { flex: 1; align-items: center; padding: 6px 10px; row-gap: 0; }
-html[data-ed-jump-look="bar"] .ed-jump__links a { padding: 10px 14px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; text-decoration-thickness: 2px; }
-html[data-ed-jump-look="bar"] .ed-jump__links a:hover { text-decoration-color: var(--red); }
+html:is([data-ed-jump-look="bar"], [data-ed-jump-look="bararrows"]) .ed-jump { align-items: stretch; gap: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+html:is([data-ed-jump-look="bar"], [data-ed-jump-look="bararrows"]) .ed-jump__label { display: flex; align-items: center; padding: 0 22px; background: var(--surface); border-right: 1px solid var(--line); font-size: 12.5px; color: var(--ink); }
+html:is([data-ed-jump-look="bar"], [data-ed-jump-look="bararrows"]) .ed-jump__links { flex: 1; align-items: center; padding: 6px 10px; row-gap: 0; }
+html:is([data-ed-jump-look="bar"], [data-ed-jump-look="bararrows"]) .ed-jump__links a { padding: 10px 14px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+html:is([data-ed-jump-look="bar"], [data-ed-jump-look="bararrows"]) .ed-jump__links a:hover { text-decoration-color: var(--red); }
 
 /* Links with dividers: thin vertical rules like a breadcrumb row. The negative margin + overflow
    clip hides the rule in front of the first link on each line, so wrapped lines stay clean. */
@@ -66,6 +66,9 @@ html[data-ed-jump-look="arrows"] .ed-jump__links { column-gap: 26px; }
 html[data-ed-jump-look="arrows"] .ed-jump__links a { color: var(--red); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 html[data-ed-jump-look="arrows"] .ed-jump__links a::after { content: "↓"; display: inline-block; margin-left: 5px; font-weight: 500; text-decoration: none; }
 html[data-ed-jump-look="arrows"] .ed-jump__links a:hover { text-decoration-color: currentColor; }
+/* Bordered bar with label + red links with arrows (default, Nov 22): the bar above, with the links in red and a down arrow */
+html[data-ed-jump-look="bararrows"] .ed-jump__links a { color: var(--red); }
+html[data-ed-jump-look="bararrows"] .ed-jump__links a::after { content: "↓"; display: inline-block; margin-left: 5px; font-weight: 500; text-decoration: none; }
 
 /* ---------------------------------------------------------
    Schedule: list + two notes (cards with a red top rule)
@@ -206,6 +209,7 @@ html[data-ed-key-look="numbered"] .ed-key--full { display: block; }
    Who to contact: columns like Impound (a heading and one sentence per column, split by thin rules)
    --------------------------------------------------------- */
 .ed-contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ed-contact--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ed-contact__col { padding: 4px 40px 0 0; }
 .ed-contact__col + .ed-contact__col { padding-left: 40px; border-left: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
 .ed-contact h3 { font-size: 24px; margin-bottom: 10px; }
@@ -251,10 +255,10 @@ html[data-ed-key-look="numbered"] .ed-key--full { display: block; }
   .ed-jump__links a { font-size: 15px; }
   html[data-ed-jump-look="divider"] .ed-jump__links { margin-left: -14px; row-gap: 10px; }
   html[data-ed-jump-look="divider"] .ed-jump__links a { padding: 0 14px; }
-  html[data-ed-jump-look="bar"] .ed-jump { gap: 0; align-items: stretch; }
-  html[data-ed-jump-look="bar"] .ed-jump__label { padding: 10px 16px; border-right: 0; border-bottom: 1px solid var(--line); }
-  html[data-ed-jump-look="bar"] .ed-jump__links { padding: 6px 4px; }
-  html[data-ed-jump-look="bar"] .ed-jump__links a { padding: 8px 12px; }
+  html:is([data-ed-jump-look="bar"], [data-ed-jump-look="bararrows"]) .ed-jump { gap: 0; align-items: stretch; }
+  html:is([data-ed-jump-look="bar"], [data-ed-jump-look="bararrows"]) .ed-jump__label { padding: 10px 16px; border-right: 0; border-bottom: 1px solid var(--line); }
+  html:is([data-ed-jump-look="bar"], [data-ed-jump-look="bararrows"]) .ed-jump__links { padding: 6px 4px; }
+  html:is([data-ed-jump-look="bar"], [data-ed-jump-look="bararrows"]) .ed-jump__links a { padding: 8px 12px; }
   html[data-ed-jump-look="arrows"] .ed-jump__links { column-gap: 20px; }
 
   /* schedule keeps time + label side by side: the most-scanned part of the page */
@@ -264,7 +268,6 @@ html[data-ed-key-look="numbered"] .ed-key--full { display: block; }
   .ed-side p { font-size: 16.5px; }
   .ed-side__note { padding: 20px 20px 22px; }
 
-  .ed-list { padding: 24px 20px; }
 
   .ed-map { height: 300px; }
   .ed-map__road i { font-size: 11px; }

@@ -2,7 +2,7 @@
    Our Team (about-team.html) · page-only styles, prefix tm-
    Prototype options (on <html>):
      data-tm-layout       groups (default) | lead   "Core + Exec" | "Pres & VP first"
-     data-tm-look         photo (default) | circle  "Photo cards" | "Portraits"
+     data-tm-look         circle (default, Nov 22) | photo  "Portraits" | "Photo cards"
      data-tm-group-color  gray (default) | red      group title color
    ========================================================= */
 
@@ -59,8 +59,8 @@ body .tm-board > h3.tm-group { font-size-adjust: var(--fsa-body, none) !importan
 .tm-card__photo img { width: 100%; height: 100%; object-fit: cover; }
 .tm-card__body { display: flex; flex-direction: column; align-items: inherit; width: 100%; }
 
-/* roles that wrap to 2 lines keep the names in a row aligned: reserve 2 lines, text sits on the bottom one */
-.tm-card__role { display: flex; align-items: flex-end; justify-content: center; min-height: 2.7em; margin: 18px 0 8px; font-size: 12.5px; font-weight: 700; line-height: 1.35; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+/* roles that wrap to 2 lines keep the names in a row aligned: reserve 2 lines; a one-line role is centered in that space */
+.tm-card__role { display: flex; align-items: center; justify-content: center; min-height: 2.7em; margin: 18px 0 8px; font-size: 12.5px; font-weight: 700; line-height: 1.35; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
 .tm-card--adv .tm-card__role { min-height: 0; }
 /* a two-word role (Treasurer Liaison) breaks after each word, so it wraps to 2 lines like the Exec roles beside it
    (Divi: extra module class so-officer--stack on that Person module) */
@@ -75,7 +75,7 @@ body .tm-card__name { font-size-adjust: var(--fsa-head, none) !important; }
 [data-tm-layout="lead"] .tm-card--lead .tm-card__role { min-height: 0; margin-top: 0; justify-content: flex-start; font-size: 13px; }
 [data-tm-layout="lead"] .tm-card--lead .tm-card__meta { font-size: 16px; }
 
-/* ---------- Look 1: Photo cards (default) ---------- */
+/* ---------- Look 1: Photo cards ---------- */
 [data-tm-look="photo"][data-tm-layout="lead"] .tm-board { --n: 4; }               /* 11 below the pair: 4 + 4 + 3 */
 [data-tm-look="photo"][data-tm-layout="lead"] .tm-card--lead {
   gap: 30px; padding: 30px 34px;
@@ -84,11 +84,13 @@ body .tm-card__name { font-size-adjust: var(--fsa-head, none) !important; }
 [data-tm-look="photo"][data-tm-layout="lead"] .tm-card--lead .tm-card__photo { width: 148px; height: 148px; }
 [data-tm-look="photo"][data-tm-layout="lead"] .tm-card--lead .tm-card__name { font-size: 27px; }
 
-/* ---------- Look 2: Portraits (round photo, no card box) ---------- */
-[data-tm-look="circle"] .tm-board { --rgap: 44px; }                                /* exec 9: 5 + 4 */
+/* ---------- Look 2: Portraits (default: round photo, a card box only on hover) ---------- */
+[data-tm-look="circle"] .tm-board { --rgap: 12px; }                                /* exec 9: 5 + 4; the cards' own padding adds the rest of the space */
 [data-tm-look="circle"][data-tm-layout="lead"] .tm-board { --n: 6; }               /* 11: 6 + 5 */
-[data-tm-look="circle"] .tm-card { padding: 0; border: 0; border-radius: 0; background: none; }
-.js [data-tm-look="circle"] .tm-card.reveal.is-in:hover, [data-tm-look="circle"] .tm-card:hover { transform: none; box-shadow: none; }
+/* no box at rest; on hover a white card lifts out around the portrait, with more room below the text than above the photo, like a normal card
+   (Divi: Person module padding 20 / 12 / 30, hover background white + box shadow + move up 4px) */
+[data-tm-look="circle"] .tm-card { padding: 20px 12px 30px; border: 0; border-radius: 8px; background: none; }
+.js [data-tm-look="circle"] .tm-card.reveal.is-in:hover, [data-tm-look="circle"] .tm-card:hover { background: var(--white); box-shadow: var(--shadow-card); }
 [data-tm-look="circle"] .tm-card__photo { width: 124px; height: 124px; border: 0; box-shadow: 0 0 0 6px var(--white), 0 0 0 7px var(--line); transition: box-shadow .3s; }
 [data-tm-look="circle"] .tm-card:hover .tm-card__photo { box-shadow: 0 0 0 6px var(--white), 0 0 0 8px var(--red); }
 /* role labels: tighter tracking so every Exec role ("Event Supervisor Coordinator") fits in two lines */
@@ -146,7 +148,8 @@ body .tm-card__name { font-size-adjust: var(--fsa-head, none) !important; }
   [data-tm-look="photo"][data-tm-layout="lead"] .tm-card--lead .tm-card__meta { font-size: 15px; }
 
   /* Portraits: two per row, last one centered; the President and VP each get a full sideways row */
-  [data-tm-look="circle"][data-tm-layout] .tm-board { --n: 2; --rgap: 32px; }
+  [data-tm-look="circle"][data-tm-layout] .tm-board { --n: 2; --rgap: 4px; }
+  [data-tm-look="circle"] .tm-card { padding: 16px 8px 24px; }
   [data-tm-look="circle"] .tm-card__photo { width: 104px; height: 104px; box-shadow: 0 0 0 5px var(--white), 0 0 0 6px var(--line); }
   [data-tm-look="circle"] .tm-card__role { margin-top: 16px; font-size: 11.5px; }
   [data-tm-look="circle"] .tm-card__name { font-size: 18px; }

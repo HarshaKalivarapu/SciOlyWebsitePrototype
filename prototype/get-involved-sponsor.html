@@ -4,10 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sponsor Us · Science Olympiad at Ohio State</title>
-  <meta name="description" content="Sponsor the Ohio State Invitational, a Science Olympiad tournament for Ohio high school teams run entirely by OSU students.">
-  <!-- Prototype-only page option. Default = recommendation: "Row" (all three past sponsors side by side).
-       "Carousel" exists only for comparing; the real page is built with one of them. -->
-  <script>window.SO_PAGE_OPTIONS = [{ key: "sp-past", label: "Past sponsors", def: "row", choices: [{ v: "row", label: "Row" }, { v: "carousel", label: "Carousel" }] }];</script>
+  <meta name="description" content="Sponsor the Ohio State Invitational, our Science Olympiad tournament for high school teams: where funds go, example sponsorship levels, and how to get in touch.">
+  <!-- Prototype-only page options. Defaults are the recommended versions; the others are only for comparing. -->
+  <script>window.SO_PAGE_OPTIONS = [
+    { key: "sp-intro", label: "Opening section", def: "center", locked: true, choices: [
+      { v: "side", label: "Image + text" },
+      { v: "center", label: "Centered" }
+    ]},
+    { key: "sp-levels-look", label: "Sponsorship levels", def: "cols", locked: true, choices: [
+      { v: "cols", label: "Open columns" },
+      { v: "headed", label: "Boxes with colored top bands (like the tier sheet)" }
+    ]},
+    { key: "sp-order", label: "Section order", def: "funds", undecided: true, choices: [
+      { v: "funds", label: "Why sponsor, Where funds go, Levels" },
+      { v: "levels", label: "Why sponsor, Levels, Where funds go" }
+    ]}
+  ];</script>
   <script src="assets/boot.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,121 +35,156 @@
       <div class="container">
         <div class="crumbs"><a href="index.html">Home</a> / <a href="get-involved.html">Get Involved</a> / Sponsor Us</div>
         <h1>Sponsor Us</h1>
-        <p>Support a Science Olympiad tournament for Ohio high school teams, run entirely by OSU students.</p>
+        <p>Help us keep the Ohio State Invitational well supplied and affordable for high school teams.</p>
       </div>
     </section>
     <div id="subnav"></div>
 
     <!-- ===== PAGE CONTENT START ===== -->
+    <!-- Sections: Opening · Why sponsor · Where funds go · Sponsorship levels · Join us.
+         Backgrounds alternate white / gray / white / gray / white. -->
 
-    <!-- SECTION 1: WHY SPONSOR. Divi: one row, 2 columns (Image | Text) -->
-    <section class="section" aria-labelledby="sp-why-title">
-      <div class="container split">
+    <!-- SECTION 1: OPENING. Page option "sp-intro" (prototype only; build the chosen one):
+           "center" (default, Nov 23) = row with 1 column: Text module centered + two Buttons, centered. No image.
+           "side" = row with 2 columns: Image module (class "framed") | Text module + two Buttons.
+         The two Buttons sit in one column with class btn-duo btn-duo--light (as on Home's Invitational card). -->
+    <section class="section sp-open" aria-labelledby="sp-open-title">
+      <div class="container split sp-o sp-o--side">
         <div class="framed reveal-clip" data-img-label="4:3 · awards ceremony, teams on stage with medals">
           <img src="assets/img/photo-rpac.jpg" alt="The RPAC on Ohio State's campus" loading="lazy">
         </div>
         <div class="reveal" style="--d:.15s">
+          <span class="eyebrow">Sponsor the Invitational</span>
+          <h2 id="sp-open-title">Support Science Olympiad at Ohio State</h2>
+          <p>Science Olympiad at Ohio State is a student organization that hosts the Ohio State Invitational, a Science Olympiad tournament for high school teams, each January. Teams and their coaches come from schools across Ohio for a full day of competition on campus.</p>
+          <p>Sponsorship keeps the tournament well supplied and affordable for the schools that attend.</p>
+          <div class="btn-duo btn-duo--light sp-open__btns">
+            <a class="btn" href="contact.html#form" data-icon="arrow">Get in touch</a>
+            <a class="btn" href="invitational.html" data-icon="arrow">About the Invitational</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container sp-o sp-o--center">
+        <div class="intro-center reveal">
+          <span class="eyebrow">Sponsor the Invitational</span>
+          <h2 id="sp-open-title-c">Support Science Olympiad at Ohio State</h2>
+          <p class="lead">Science Olympiad at Ohio State is a student organization that hosts the Ohio State Invitational, a Science Olympiad tournament for high school teams, each January. Teams and their coaches come from schools across Ohio for a full day of competition on campus.</p>
+          <p class="intro-center__more">Sponsorship keeps the tournament well supplied and affordable for the schools that attend.</p>
+          <div class="intro-center__actions btn-duo btn-duo--light">
+            <a class="btn" href="contact.html#form" data-icon="arrow">Get in touch</a>
+            <a class="btn" href="invitational.html" data-icon="arrow">About the Invitational</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WHY SPONSOR (gray). Divi: section; Text module for the heading;
+         row with 3 columns, one Text module each: a large red number (01, 02, 03) over a 2px rule, a heading and a sentence. -->
+    <section class="section section--surface sp-why" id="sp-why" aria-labelledby="sp-why-title">
+      <div class="container">
+        <div class="section-head reveal">
           <span class="eyebrow">Why sponsor</span>
-          <h2 id="sp-why-title">Put your support where Ohio's STEM students compete</h2>
-          <p>Each January, the Ohio State Invitational brings high school Science Olympiad teams and their coaches to campus for a full day of competition. OSU students write every test and run every event. Sponsorship helps us keep the tournament well supplied and affordable for schools.</p>
-          <ul class="checklist sp-why-list">
-            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Reach high school STEM students, coaches and families from schools across Ohio</span></li>
-            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Support an event planned and staffed entirely by OSU student volunteers</span></li>
-            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Show your organization's commitment to science education in Ohio</span></li>
+          <h2 id="sp-why-title">Why sponsor the Invitational</h2>
+        </div>
+        <ol class="sp-reasons reveal">
+          <li>
+            <h3>Reach Ohio's STEM students</h3>
+            <p>High school teams bring students, coaches and parents from schools across Ohio to campus for a full day of competition.</p>
+          </li>
+          <li>
+            <h3>Support hands-on science</h3>
+            <p>Your support goes straight into the tournament, from the materials for each event to the awards for the top teams.</p>
+          </li>
+          <li>
+            <h3>Show your commitment to science education</h3>
+            <p>Sponsors are recognized on our website and, at higher levels, at the awards ceremony and on a banner at the tournament.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROTOTYPE ONLY: page option "sp-order" places the next two sections with CSS `order`, and sets their
+         backgrounds so the page still alternates. "funds" (default) = Where funds go (white), then Sponsorship
+         levels (gray). "levels" = Sponsorship levels (white), then Where funds go (gray). In Divi, build them
+         in the chosen order, the first one white and the second gray. -->
+    <div class="sp-flow">
+
+    <!-- SECTION 3: WHERE FUNDS GO (kept general on purpose: no amounts or percentages).
+         Like Event Day's "What to bring": row with 2 columns (2/5 + 3/5):
+         Text module (eyebrow, heading, paragraph) | Text module with a ruled bulleted list (class sp-list). -->
+    <section class="section sp-funds" aria-labelledby="sp-funds-title">
+      <div class="container sp-funds-list">
+        <div class="section-head reveal">
+          <span class="eyebrow">Where funds go</span>
+          <h2 id="sp-funds-title">What your support makes possible</h2>
+          <p>We are a student organization with no paid staff, so sponsorship goes to putting on the Ohio State Invitational.</p>
+        </div>
+        <div class="sp-list reveal">
+          <p class="sp-list__intro">Your support pays for:</p>
+          <ul>
+            <li>Materials and supplies for each event</li>
+            <li>Rooms and event spaces on campus</li>
+            <li>Printing the tests and tournament materials</li>
+            <li>Medals and awards for the top teams</li>
+            <li>Food on tournament day</li>
+            <li>Swag for our organizers</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: SPONSORSHIP LEVELS (examples). Divi: Head, Text (notice), 3 Blurbs, Text -->
-    <section class="section section--surface" aria-labelledby="sp-levels-title">
+    <!-- SECTION 4: SPONSORSHIP LEVELS (from the officers' tier sheet, Nov 23; may still change).
+         Page option "sp-levels-look" (prototype only; build the chosen one):
+           "cols" (default) = open columns, built like Home's "Start here" columns (row with 3 columns, one Text module each).
+           "headed" = like the tier sheet: each level in a bordered box with a colored top band (gray, red, charcoal), no icons.
+         Amounts are typed in the Text modules; update them here when the officers change them. -->
+    <section class="section sp-levels" aria-labelledby="sp-levels-title">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Sponsorship levels</span>
           <h2 id="sp-levels-title">Ways to support the Invitational</h2>
-          <p>Any amount helps. We're glad to shape a sponsorship around what your organization wants to support.</p>
+          <p>Any amount helps. We're glad to shape a sponsorship around what your organization wants to support. <span class="placeholder-note">Placeholder: levels may change; officers to confirm</span></p>
         </div>
 
-        <div class="sp-draft reveal">
-          <strong>Example levels only.</strong> These are not current offers. Amounts and benefits will be set by our officers before we accept sponsors.
-        </div>
-
-        <div class="cards sp-tiers">
-          <article class="card sp-tier reveal" style="--d:0s">
-            <span class="sp-tier__flag">Example</span>
-            <span class="card__kicker">Supporter</span>
-            <p class="sp-tier__amt">$[TBA]</p>
+        <div class="paths-cols sp-tiers reveal">
+          <div class="pc sp-tier sp-tier--1">
+            <h3>Entry-Level Sponsor</h3>
+            <p class="sp-amt">$500–$749</p>
+            <p class="sp-incl">Includes:</p>
             <ul class="sp-perks">
-              <li>Name listed on this page</li>
-              <li>Thank-you post on our Instagram</li>
+              <li>Recognition on our website</li>
+              <li>Your organization's brochures, flyers or other approved materials handed out to participating teams</li>
             </ul>
-          </article>
-          <article class="card sp-tier sp-tier--mid reveal" style="--d:.1s">
-            <span class="sp-tier__flag">Example</span>
-            <span class="card__kicker">Partner</span>
-            <p class="sp-tier__amt">$[TBA]</p>
-            <ul class="sp-perks">
-              <li>Everything in Supporter</li>
-              <li>Logo on this page and in the tournament program</li>
-            </ul>
-          </article>
-          <article class="card sp-tier reveal" style="--d:.2s">
-            <span class="sp-tier__flag">Example</span>
-            <span class="card__kicker">Presenting sponsor</span>
-            <p class="sp-tier__amt">$[TBA]</p>
-            <ul class="sp-perks">
-              <li>Everything in Partner</li>
-              <li>Recognition at the awards ceremony</li>
-              <li>Option to table or speak at the tournament</li>
-            </ul>
-          </article>
-        </div>
-
-        <p class="sp-inkind reveal"><strong>In-kind gifts are welcome too.</strong> Printing, lab and build supplies, food for volunteers, or prizes for teams all go directly into tournament day.</p>
-      </div>
-    </section>
-
-    <!-- SECTION 3: WHERE FUNDS GO (kept general on purpose: no amounts or percentages).
-         Divi: Head, one row of 3 Blurbs, then a row with Text (callout) + Text (placeholder) -->
-    <section class="section" aria-labelledby="sp-funds-title">
-      <div class="container">
-        <div class="section-head sp-funds-head reveal">
-          <span class="eyebrow">Where funds go</span>
-          <h2 id="sp-funds-title">What your support makes possible</h2>
-          <p>We are a student organization with no paid staff, and all support goes to our Science Olympiad work. How it is used depends on each year's needs and on the grants we receive.</p>
-        </div>
-
-        <div class="cards sp-uses">
-          <article class="card reveal" style="--d:0s">
-            <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-            <h3>The Ohio State Invitational</h3>
-            <p>Rooms on campus, supplies and materials for events, printing the tests, and awards for the top teams.</p>
-          </article>
-          <article class="card reveal" style="--d:.1s">
-            <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            <h3>Outreach</h3>
-            <p>Seminars and STEM outreach that connect students in Central Ohio with Science Olympiad and with Ohio State.</p>
-          </article>
-          <article class="card reveal" style="--d:.2s">
-            <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg></div>
-            <h3>Our year-round work</h3>
-            <p>Writing and preparing tests through the year, and helping run the Ohio State Tournament on campus each spring.</p>
-          </article>
-        </div>
-
-        <div class="sp-funds-foot">
-          <div class="callout callout--info sp-w9 reveal">
-            <strong>Need our W-9 or payment details?</strong>
-            <p>Our W-9 is available on request. <a href="mailto:osuscienceolympiad@gmail.com?subject=W-9%20request">Email us</a> and we'll send it directly.</p>
           </div>
-          <div class="todo"><strong>Officers to supply:</strong> how sponsors pay (check, OSU account, online), and whether gifts are tax-deductible. Don't state that they are until it's confirmed.</div>
+          <div class="pc sp-tier sp-tier--2">
+            <h3>Featured Sponsor</h3>
+            <p class="sp-amt">$750&ndash;$1,999</p>
+            <p class="sp-incl">Everything in Entry-Level, plus:</p>
+            <ul class="sp-perks">
+              <li>Recognition during the awards ceremony</li>
+              <li>Your logo on a sponsor banner displayed at the tournament</li>
+            </ul>
+          </div>
+          <div class="pc sp-tier sp-tier--3">
+            <h3>Premier Sponsor</h3>
+            <p class="sp-amt">$2,000+</p>
+            <p class="sp-incl">Everything in Entry-Level and Featured, plus:</p>
+            <ul class="sp-perks">
+              <li>A promotional table throughout tournament day</li>
+              <li>The chance to meet students, coaches and other attendees</li>
+              <li>The option to run a workshop for attendees, subject to availability</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: JOIN US (invitation, past sponsors, get in touch).
-         Divi: centered Text (head) → past sponsors (Row: 3 Blurbs; Carousel: Slider module) → Button + Text → Placeholder -->
-    <section class="section section--surface" aria-labelledby="sp-join-title">
+    </div>
+
+    <!-- SECTION 5: JOIN US (invitation, past sponsors, get in touch).
+         Divi: centered Text (head) → past sponsors (row with 3 columns, one Blurb each) → Button + Text → Placeholder -->
+    <section class="section sp-join" aria-labelledby="sp-join-title">
       <div class="container">
         <div class="section-head sp-join-head reveal">
           <span class="eyebrow">Join us</span>
@@ -147,8 +194,7 @@
 
         <div class="sp-past-wrap reveal">
           <p class="sp-past-label">With thanks to our past sponsors <span class="placeholder-note">Placeholder names</span></p>
-          <!-- Each sponsor is a name with an optional logo (a person usually has none).
-               Prototype default = "Row". "Carousel" (one at a time, rotating) is only for comparing. -->
+          <!-- Each sponsor is a name with an optional logo (a person usually has none). -->
           <ul class="sp-past" role="list">
             <li class="sp-sponsor">
               <span class="sp-sponsor__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>Logo</span>
@@ -163,18 +209,28 @@
               <span class="sp-sponsor__note">Individual supporter</span>
             </li>
           </ul>
-          <div class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
 
         <div class="sp-join-cta reveal">
           <a class="btn btn--primary" href="contact.html#form" data-icon="arrow">Get in touch</a>
-          <p>Or email us at <a href="mailto:osuscienceolympiad@gmail.com?subject=Sponsorship%20inquiry">osuscienceolympiad@gmail.com</a></p>
         </div>
 
         <div class="todo sp-join-todo"><strong>Officers to supply:</strong> the names of our three past sponsors, a logo for any that are organizations, and their permission to be listed. A person may prefer to be listed by name only, or not at all.</div>
       </div>
     </section>
 
+    <!-- SECTION: QUESTIONS (Divi: section with the secondary background; Text module + one Button module linking to Contact) -->
+    <section class="cta-band" aria-labelledby="sp-cta-title">
+      <div class="container">
+        <div>
+          <h2 id="sp-cta-title">Questions about sponsoring?</h2>
+          <p>Contact us, and a member of our team will help you out.</p>
+        </div>
+        <div class="btn-duo btn-duo--dark">
+          <a class="btn" href="contact.html" data-icon="arrow">Contact us</a>
+        </div>
+      </div>
+    </section>
     <!-- ===== PAGE CONTENT END ===== -->
 
     <div id="page-next"></div>

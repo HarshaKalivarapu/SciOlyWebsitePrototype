@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Payment Details · Science Olympiad at Ohio State</title>
-  <meta name="description" content="The Ohio State Invitational registration fee, when payment is due, how to pay, and how to request a W-9.">
+  <meta name="description" content="The Ohio State Invitational entry fee, the registration and payment deadline, how to pay by Zelle, PayPal or check, and how to request a W-9.">
   <script>window.SO_PAGE_OPTIONS = [
-    { key: "tr-options-look", label: "Payment options design", def: "cols", choices: [
-      { v: "cols", label: "Columns (like Home's Start here)" },
-      { v: "list", label: "Numbered list" },
-      { v: "rows", label: "Rows: method left, details right" }
+    { key: "tr-options-look", label: "Payment options design", def: "grouped", locked: true, choices: [
+      { v: "grouped", label: "Two columns: online and by mail" },
+      { v: "cols", label: "Three columns: one per method" },
+      { v: "rows", label: "Rows: method left, details right" },
+      { v: "list", label: "Numbered list" }
     ]}
   ];</script>
   <script src="assets/boot.js"></script>
@@ -33,22 +34,20 @@
     <div id="subnav"></div>
 
     <!-- ===== PAGE CONTENT START ===== -->
-    <!-- SECTION: FEE + PAYMENT OPTIONS, in two parts with the same structure (an h3 with a one-sentence lead-in, then the content)
+    <!-- SECTION: FEE + PAYMENT OPTIONS, in two parts with the same structure (an h3 with a short lead-in, then the content)
          (The registration steps live only on the Overview, under "How registration works".)
-         Divi: one section (white), five rows.
+         Divi: one section (white), four rows.
          Row 1: Text module (eyebrow + h2).
-         Part 1, "Details" (id tr-details):
-           Row 2: Text module (h3 "Details" + one sentence).
-           Row 3: the fee and the payment due date, the shared ruled grid: one column with class so-kv so-kv--2, 2 Text modules (label line, value line).
-             The due date is typed only here (and in the Overview's Registration section).
+         Part 1, "Details" (id tr-details): one row, 2 equal columns.
+           Left: Text module (h3 "Details" + paragraph). Right: the fee and the deadline, 2 Text modules (label line, value line), red bar on the left.
+           The deadline is two Divi variables, "New - Deadline date" and "New - Deadline time" (registration and payment share one deadline), also used on the Overview and in the Invitational FAQ.
          Part 2, "Payment options" (id tr-options; the Overview's "acceptable forms of payment" link points here):
-           Row 4: Text module (h3 "Payment options" + one sentence).
-           Row 5: the three payment options. The VP will supply each method, its description and its details.
-             Default "Columns": a row with class so-paths-cols (the Home page's Start here columns), 3 columns,
-             each one Text module: small red label "Option 1", h4 method name, one description paragraph, one details paragraph.
-         PROTOTYPE-ONLY ALTERNATIVES ("Payment options design" in the This page panel): the same three options, styled three ways.
-           The default is "Columns"; Numbered list and Rows (one column, one Text module per option) are just for comparing.
-           Build only the version the VP picks. -->
+           Row 3: Text module (h3 "Payment options" + paragraph).
+           Row 4: the methods. Default "Two columns": a row with class so-paths-cols (the Home page's Start here columns), 2 columns
+             (Zelle or PayPal | Check), each one Text module: small red label, h4 method name, one sentence, then the details
+             (label line + value line, a thin rule above).
+         PROTOTYPE-ONLY ALTERNATIVES ("Payment options design" in the This page panel). The default is "Two columns";
+           "Three columns" (one per method), "Rows" and "Numbered list" are just for comparing. Build only the version the VP picks. -->
     <section class="section">
       <div class="container">
         <div class="section-head tr-head">
@@ -59,37 +58,65 @@
         <div class="tr-part" id="tr-details">
           <div class="tr-part__head">
             <h3>Details</h3>
-            <p>Each team's entry fee must be received by the payment due date.</p>
+            <p>Registration and payment share one deadline. A team is fully registered only once its payment has been received, and tournament spots are limited and assigned on a first-come, first-served basis.</p>
           </div>
           <dl class="kv kv--2 tr-facts">
             <div><dt>Entry fee</dt><dd>$110 per team</dd></div>
-            <div><dt>Payment due</dt><dd>[TBA] <span class="placeholder-note">Placeholder: payment due date</span></dd></div>
+            <div><dt>Deadline</dt><dd><span data-site="invitational.deadlineDate">Friday, December 4, 2026</span>at <span data-site="invitational.deadlineTime">11:59 PM</span></dd></div>
           </dl>
         </div>
 
         <div class="tr-part tr-options" id="tr-options">
           <div class="tr-part__head">
             <h3>Payment options</h3>
-            <p>You may pay the entry fee using any of the options below.</p>
+            <p>We accept Zelle, PayPal and mailed checks. We strongly recommend Zelle or PayPal to avoid payment delays. Please include your school's name with your payment.</p>
           </div>
           <div class="tr-opts">
             <div class="tr-opt">
-              <span class="tr-opt__num">Option 1</span>
-              <h4 class="tr-opt__name">[Method TBA]</h4>
-              <p class="tr-opt__desc">[A short description of this payment method.]</p>
-              <p class="tr-opt__details">[Details: payee, address or link] <span class="placeholder-note">VP will supply</span></p>
+              <span class="tr-opt__num">Online</span>
+              <h4 class="tr-opt__name">Zelle</h4>
+              <p class="tr-opt__desc">Send the payment with Zelle, using the email address below.</p>
+              <dl class="tr-opt__details">
+                <div><dt>Send to</dt><dd>osuscienceolympiad@gmail.com</dd></div>
+              </dl>
             </div>
             <div class="tr-opt">
-              <span class="tr-opt__num">Option 2</span>
-              <h4 class="tr-opt__name">[Method TBA]</h4>
-              <p class="tr-opt__desc">[A short description of this payment method.]</p>
-              <p class="tr-opt__details">[Details: payee, address or link] <span class="placeholder-note">VP will supply</span></p>
+              <span class="tr-opt__num">Online</span>
+              <h4 class="tr-opt__name">PayPal</h4>
+              <p class="tr-opt__desc">Send the payment to our PayPal account, using the email address below.</p>
+              <dl class="tr-opt__details">
+                <div><dt>Send to</dt><dd>osuscienceolympiad@gmail.com</dd></div>
+              </dl>
             </div>
             <div class="tr-opt">
-              <span class="tr-opt__num">Option 3</span>
-              <h4 class="tr-opt__name">[Method TBA]</h4>
-              <p class="tr-opt__desc">[A short description of this payment method.]</p>
-              <p class="tr-opt__details">[Details: payee, address or link] <span class="placeholder-note">VP will supply</span></p>
+              <span class="tr-opt__num">By mail</span>
+              <h4 class="tr-opt__name">Check</h4>
+              <p class="tr-opt__desc">Mail the check well in advance, so that it arrives by the deadline.</p>
+              <dl class="tr-opt__details">
+                <div><dt>Payable to</dt><dd>Science Olympiad at The Ohio State University</dd></div>
+                <div><dt>Mail to</dt><dd>1739 N. High Street<br>Columbus, OH 43210</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- The default "Two columns" (Zelle and PayPal share a column, since they use the same address). The block above is the prototype-only three-method version. -->
+          <div class="tr-opts tr-opts--grouped">
+            <div class="tr-opt">
+              <span class="tr-opt__num">Online (recommended)</span>
+              <h4 class="tr-opt__name">Zelle or PayPal</h4>
+              <p class="tr-opt__desc">Send the payment with Zelle or PayPal. Online payments reach us the fastest.</p>
+              <dl class="tr-opt__details">
+                <div><dt>Send to</dt><dd>osuscienceolympiad@gmail.com</dd></div>
+              </dl>
+            </div>
+            <div class="tr-opt">
+              <span class="tr-opt__num">By mail</span>
+              <h4 class="tr-opt__name">Check</h4>
+              <p class="tr-opt__desc">Mail the check well in advance, so that it arrives by the deadline.</p>
+              <dl class="tr-opt__details">
+                <div><dt>Payable to</dt><dd>Science Olympiad at The Ohio State University</dd></div>
+                <div><dt>Mail to</dt><dd>1739 N. High Street<br>Columbus, OH 43210</dd></div>
+              </dl>
             </div>
           </div>
         </div>

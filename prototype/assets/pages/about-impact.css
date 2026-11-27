@@ -53,3 +53,14 @@
   .im-quote blockquote p { font-size: 18px; }
   .im-quote::before { font-size: 60px; height: 36px; }
 }
+
+/* Instagram row (page option "im-insta") */
+html[data-im-insta="off"] .im-insta { display: none; }
+.im-insta { padding: 88px 0; }
+.im-insta__row { display: flex; align-items: center; justify-content: space-between; gap: 24px 56px; flex-wrap: wrap; }
+.im-insta h2 { margin-bottom: 8px; }
+.im-insta p { margin: 0; color: var(--muted); font-size: 18px; }
+@media (max-width: 640px) {
+  .im-insta { padding: 64px 0; }
+  .im-insta .btn { width: 100%; justify-content: center; }
+}

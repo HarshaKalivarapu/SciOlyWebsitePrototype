@@ -8,7 +8,7 @@
   <script>window.SO_PAGE_OPTIONS = [
     { key: "tm-layout", label: "Officer layout", def: "groups", undecided: true, choices: [
       { v: "groups", label: "Core + Exec" }, { v: "lead", label: "Pres & VP first" }] },
-    { key: "tm-look", label: "Officer card style", def: "photo", undecided: true, choices: [
+    { key: "tm-look", label: "Officer card style", def: "circle", undecided: true, choices: [
       { v: "photo", label: "Photo cards" }, { v: "circle", label: "Portraits" }] },
     { key: "tm-group-color", label: "Group title color", def: "gray", undecided: true, choices: [
       { v: "gray", label: "Gray" }, { v: "red", label: "Red" }] }
@@ -42,7 +42,7 @@
     <!-- Team. Divi: one section. Row 1: Text module (heading). Then one row per group: a Text module for the
          group title (H3, class so-tm-group: small uppercase label, thin rule to its right) above a column of
          Person modules (preset "New - Officer", class so-officer). Groups: Core officers, Executive board,
-         Faculty advisors. Layout "Pres & VP first": President and VP sit in their own row above the rest
+         Faculty advisors (three). Layout "Pres & VP first": President and VP sit in their own row above the rest
          (extra module class so-officer--lead), and one "Officers" title replaces the Core / Exec titles. -->
     <section class="section" aria-labelledby="tm-board-title">
       <div class="container">
@@ -168,7 +168,7 @@
             <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
             <div class="tm-card__body">
               <p class="tm-card__role">Faculty Advisor</p>
-              <h4 class="tm-card__name">Advisor Name</h4>
+              <h4 class="tm-card__name">Alan Chalker</h4>
               <p class="tm-card__meta">Department name</p>
             </div>
           </article>
@@ -176,13 +176,21 @@
             <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
             <div class="tm-card__body">
               <p class="tm-card__role">Faculty Advisor</p>
-              <h4 class="tm-card__name">Advisor Name</h4>
+              <h4 class="tm-card__name">Maria</h4>
+              <p class="tm-card__meta">Department name</p>
+            </div>
+          </article>
+          <article class="tm-card tm-card--adv reveal" style="--d:0.12s">
+            <div class="tm-card__photo"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="45" r="21"/><path d="M14 112c0-27 19-42 42-42s42 15 42 42z"/></svg></div>
+            <div class="tm-card__body">
+              <p class="tm-card__role">Faculty Advisor</p>
+              <h4 class="tm-card__name">Nick Maurer</h4>
               <p class="tm-card__meta">Department name</p>
             </div>
           </article>
         </div>
 
-        <div class="todo reveal"><strong>To supply each year:</strong> a square headshot for each officer (at least 600&nbsp;&times;&nbsp;600&nbsp;px, face centered; it is cropped to a circle), plus name, major and class year. For the two faculty advisors: name, title and department, and a headshot if they want one. Anyone who prefers not to share a photo keeps the silhouette.</div>
+        <div class="todo reveal"><strong>To supply each year:</strong> a square headshot for each officer (at least 600&nbsp;&times;&nbsp;600&nbsp;px, face centered; it is cropped to a circle), plus name, major and class year. For the three faculty advisors: full name, title and department, and a headshot if they want one. Anyone who prefers not to share a photo keeps the silhouette.</div>
       </div>
     </section>
 
@@ -191,7 +199,7 @@
       <div class="container">
         <div>
           <h2 id="tm-join-title">Want to help run the next invitational?</h2>
-          <p>Members run events as Event Supervisors or help as volunteers on tournament day.</p>
+          <p>Members run events as Event Supervisors, or help throughout the year as General Members.</p>
         </div>
         <div class="btn-duo btn-duo--dark">
           <a class="btn" href="get-involved.html" data-icon="arrow">Join the club</a>

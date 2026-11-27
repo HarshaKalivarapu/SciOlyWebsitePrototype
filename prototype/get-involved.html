@@ -4,17 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Join the Club · Science Olympiad at Ohio State</title>
-  <meta name="description" content="For OSU students: the two member roles, the time it takes, how to grow into an officer role, and the ways to join Science Olympiad at Ohio State.">
+  <meta name="description" content="For OSU students: what the club does, the two club roles, a year in the club, the time it takes, and how to join Science Olympiad at Ohio State.">
   <!-- Prototype only. Defaults are the recommended versions; the other choices are just for comparing. -->
   <script>window.SO_PAGE_OPTIONS = [
-    { key: "jn-order", label: "Section order", def: "pitch", choices: [
-      { v: "pitch", label: "Roles · Time · Leadership · Why join · Ways to join" },
-      { v: "current", label: "Why join first (current order)" },
-      { v: "why-last", label: "Roles · Time · Leadership · Ways to join · Why join" }
+    { key: "jn-roles-look", label: "Club roles", def: "cols", locked: true, choices: [
+      { v: "cols", label: "Open columns" },
+      { v: "table", label: "Table" }
     ]},
-    { key: "jn-ladder", label: "Leadership path", def: "stairs", choices: [
-      { v: "stairs", label: "Rising steps" },
-      { v: "flat", label: "Numbered steps" }
+    { key: "jn-ladder", label: "Take on more as you go", def: "arrows", locked: true, choices: [
+      { v: "arrows", label: "Three cards with arrows between (red top edge)" },
+      { v: "stairs", label: "Three rising steps" }
+    ]},
+    { key: "jn-time-look", label: "Time commitment", def: "row", locked: true, choices: [
+      { v: "side", label: "Heading left, facts stacked on the right" },
+      { v: "row", label: "Facts in one row" },
+      { v: "stats", label: "Large numbers" }
+    ]},
+    { key: "jn-core-look", label: "Core officers", def: "list", locked: true, choices: [
+      { v: "list", label: "Two-column list, like the Executive board" },
+      { v: "row", label: "Four in a row" }
     ]}
   ];</script>
   <script src="assets/boot.js"></script>
@@ -38,216 +46,202 @@
     <div id="subnav"></div>
 
     <!-- ===== PAGE CONTENT START ===== -->
-    <!-- PROTOTYPE ONLY: section order. The five sections below sit in one wrapper and are placed
-         with CSS `order` (page option "jn-order"). The default, "pitch", is the recommended order:
-         Roles · Time commitment · Growing into leadership · Why join · Ways to join, then the CTA.
-         The other orders are only for comparing. In Divi, build the sections in the chosen order,
-         alternating white and gray backgrounds (white, gray, white, gray, white). -->
-    <div class="jn-flow">
+    <!-- Section order (Nov 23, second pass): What our club does (with why join) · Club roles · The year ·
+         Time commitment (dark band) · Growing in the club · Ways to join (numbered steps), then the CTA.
+         Each section uses a different form, so the page doesn't read as a stack of tables. -->
 
-    <!-- SECTION: Why join (Divi: section, row with 2 columns.
-         Left: Image module with class "framed". Right: Text module (eyebrow, heading, paragraph, checklist) + Button module.) -->
-    <section class="section jn-sec jn-sec--why" id="jn-why" aria-labelledby="jn-why-title">
+    <!-- SECTION: What our club does (Divi: section; row with 2 columns.
+         Left: Image module with class "framed". Right: Text module (eyebrow, heading, paragraphs, checklist).) -->
+    <section class="section" id="jn-intro" aria-labelledby="jn-intro-title">
       <div class="container split">
         <div class="framed reveal-clip" data-img-label="4:3 · members at a general body meeting">
           <img src="assets/img/page-thompson-dome.jpg" alt="Inside Thompson Library on Ohio State's campus">
         </div>
         <div class="reveal" style="--d:.15s">
-          <span class="eyebrow">Why join</span>
-          <h2 id="jn-why-title">Stay part of Science Olympiad after high school</h2>
-          <p>Our members are OSU students who build a full Division C tournament each year. They come from every major. Some competed in Science Olympiad in high school, and some never did.</p>
-          <ul class="checklist">
+          <span class="eyebrow">Our club</span>
+          <h2 id="jn-intro-title">What our club does</h2>
+          <p>Science Olympiad at Ohio State is a student organization that hosts the Ohio State Invitational, a Science Olympiad tournament for high school teams, every January. Our members prepare the events, plan the tournament and run it on the day.</p>
+          <p>Students from any major are welcome, and you don't need to have competed in Science Olympiad before. As a member, you can:</p>
+          <ul class="checklist jn-why-list">
             <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Write and run an event at a high school tournament</span></li>
             <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Help plan and run the Ohio State Invitational on campus</span></li>
             <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Take on more responsibility, up to a seat on the officer board</span></li>
             <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Meet OSU students across majors who share your interests</span></li>
           </ul>
-          <p class="jn-note">Science Olympiad experience helps, but it is not required to join.</p>
-          <a class="btn btn--outline" href="#jn-join" data-icon="arrow">See the ways to join</a>
         </div>
       </div>
     </section>
 
-    <!-- SECTION: Member roles (Divi: section; Text module for the heading; row with 2 columns, one Blurb module each.) -->
-    <section class="section jn-sec jn-sec--roles" id="jn-roles" aria-labelledby="jn-roles-title">
+    <!-- SECTION: Club roles (Divi: section, gray; Text module for the heading; then the roles.
+         Page option "jn-roles-look": CHOSEN Nov 26 = "cols", the open two-column row, built like Home's
+         "Start here" columns (row with 2 columns, one Text module each). The ruled table below it is kept only as a record. -->
+    <section class="section section--surface" id="jn-roles" aria-labelledby="jn-roles-title">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">What members do</span>
-          <h2 id="jn-roles-title">Two roles in the club</h2>
-          <p>Every member takes on one of these roles for the Invitational. Both are needed to run the tournament.</p>
+          <h2 id="jn-roles-title">Club roles</h2>
+          <p>Every club member falls into one of these roles for the Invitational. Both are equally important to run the tournament. <span class="placeholder-note">Placeholder: check both role descriptions and fix later</span></p>
         </div>
-        <div class="cards cards--2 jn-roles">
-          <article class="card reveal" style="--d:0s">
-            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
-            <span class="card__kicker">Fall semester and tournament day</span>
+        <div class="paths-cols paths-cols--2 jn-roles jn-roles--cols reveal">
+          <div class="pc">
+            <span class="pc__who">Fall semester and tournament day</span>
             <h3>Event Supervisor</h3>
-            <p>Write the test for one event in the fall, then run that event at the Invitational: give the test or judge the builds, and score the results. Each event has one or two event supervisors, who do both parts together.</p>
-            <p>Our test writer coordinators review every draft for length and quality. Event supervisors should know the event or its subject well.</p>
-            <a class="text-link" href="get-involved-faq.html#sf-es" data-icon="arrow">How event supervisors are chosen</a>
-          </article>
-          <article class="card reveal" style="--d:.1s">
-            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-            <span class="card__kicker">Through the year</span>
-            <h3>Member / Volunteer</h3>
-            <p>Come to general body meetings, help plan the Invitational, and work on tournament day as a proctor, grader or runner. Members also volunteer at the Ohio State Tournament, held on campus in April.</p>
-            <p>No experience is needed. We train every volunteer before the tournament.</p>
-            <a class="text-link" href="get-involved-volunteer.html" data-icon="arrow">Tournament-day roles</a>
-          </article>
+            <p>Write the test for one event in the fall, then run that event at the Invitational: give the test or judge the builds, and score the results. Each event has one or two Event Supervisors, who do both parts together.</p>
+            <p>Our test writer coordinators review every draft for length and quality. Event Supervisors should know the event or its subject well.</p>
+          </div>
+          <div class="pc">
+            <span class="pc__who">Through the year</span>
+            <h3>General Member</h3>
+            <p>Help out throughout the year, wherever you're needed or wherever your interests lie, from planning the Invitational to running it on tournament day. It's a flexible, low-commitment way to be part of the club.</p>
+            <p>No experience is needed. We train every member before the tournament.</p>
+          </div>
         </div>
+        <table class="table table--open jn-roles jn-roles--table reveal">
+          <thead><tr><th scope="col">Role</th><th scope="col">When</th><th scope="col">What you do</th></tr></thead>
+          <tbody>
+            <tr><td>Event Supervisor</td><td>Fall semester and tournament day</td><td><p>Write the test for one event in the fall, then run that event at the Invitational: give the test or judge the builds, and score the results. Each event has one or two Event Supervisors, who do both parts together.</p><p>Our test writer coordinators review every draft for length and quality. Event Supervisors should know the event or its subject well.</p></td></tr>
+            <tr><td>General Member</td><td>Through the year</td><td><p>Help out throughout the year, wherever you're needed or wherever your interests lie, from planning the Invitational to running it on tournament day. It's a flexible, low-commitment way to be part of the club.</p><p>No experience is needed. We train every member before the tournament.</p></td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- SECTION: Time commitment (Divi: section; Text module for the heading;
-         row with 3 columns, one Text module each (the three key numbers);
-         row with 2 columns (2/3 + 1/3): Text module "Through the year" schedule + Text module "Meetings" box.) -->
-    <section class="section jn-sec jn-sec--time" id="jn-time" aria-labelledby="jn-time-title">
-      <div class="container">
+    <!-- SECTION: The year (Divi: section; row with 2 columns, 1/3 + 2/3.
+         Left: Text module for the heading. Right: Text module with the timeline list (class jn-timeline).) -->
+    <section class="section" id="jn-year" aria-labelledby="jn-year-title">
+      <div class="container jn-year">
+        <div class="section-head reveal">
+          <span class="eyebrow">The year</span>
+          <h2 id="jn-year-title">What a year in the club looks like</h2>
+          <p>We work throughout the year to make the Invitational happen, with most of the work in the fall, leading up to the tournament in January.</p>
+        </div>
+        <ol class="jn-timeline reveal">
+          <li><span class="jn-timeline__when">August</span><strong>Involvement fair and first meeting</strong><p>Meet us at the involvement fair, then come to the first general body meeting to hear about the roles and choose yours.</p></li>
+          <li><span class="jn-timeline__when">September</span><strong>Event Supervisors announced</strong><p>Event Supervisors are announced, and several meetings teach the foundations and guidelines for writing tests and preparing events.</p></li>
+          <li><span class="jn-timeline__when">October to December</span><strong>Writing the tests</strong><p>Event Supervisors draft and finalize their tests, and prepare everything their events need for the competition.</p></li>
+          <li><span class="jn-timeline__when">Early January</span><strong>Mock invitational</strong><p>We hold a mock invitational and finish the last remaining preparations.</p></li>
+          <li><span class="jn-timeline__when">Late January</span><strong>The Ohio State Invitational</strong><p>The tournament is held on campus. Event Supervisors run their events, and General Members help run the day.</p></li>
+          <li><span class="jn-timeline__when">Post-Invitational</span><strong>Wrap-up, outreach and elections</strong><p>We prepare and send materials to teams, host Cadaver Labs and other outreach events, and hold officer elections and interviews.</p></li>
+          <li><span class="jn-timeline__when">April</span><strong>Ohio State Tournament</strong><p>Members volunteer at the state tournament, held on campus.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION: Time commitment (gray). Three facts, each a number and a short label.
+         Page option "jn-time-look" (prototype only; build the chosen one):
+           CHOSEN Nov 25 = "row": heading, then the three facts in one row, each with a red left line (row with 3 columns).
+           "side" = heading on the left (1/3), the three facts stacked on the right, each with a red left line,
+                  like Payment Details' Entry fee and Deadline (row with 2 columns; one Text module per fact).
+           "row" = heading, then the three facts in one row, each with a red left line (row with 3 columns).
+           "stats" = heading, then three large numbers split by thin lines (row with 3 columns). -->
+    <section class="section section--surface jn-time" id="jn-time" aria-labelledby="jn-time-title">
+      <div class="container jn-time__wrap">
         <div class="section-head reveal">
           <span class="eyebrow">Time commitment</span>
-          <h2 id="jn-time-title">What a year in the club looks like</h2>
-          <p>Most of the work happens in the fall, when tests are written, and on the day of the Invitational in January.</p>
+          <h2 id="jn-time-title">How much time you spend</h2>
         </div>
-        <dl class="jn-tiles reveal">
-          <div>
-            <dt>Meetings</dt>
-            <dd><span class="jn-tiles__num">4&ndash;6</span><span class="jn-tiles__label">general body meetings per semester</span></dd>
-          </div>
-          <div>
-            <dt>Each week</dt>
-            <dd><span class="jn-tiles__num">Under 5</span><span class="jn-tiles__label">hours a week, including meetings and work for your role</span></dd>
-          </div>
-          <div>
-            <dt>Tournament day</dt>
-            <dd><span class="jn-tiles__num">1</span><span class="jn-tiles__label">Saturday in January, about 7:00 AM to 5:00 PM <span class="placeholder-note">Placeholder times</span></span></dd>
-          </div>
-        </dl>
-
-        <div class="jn-year">
-          <div class="reveal">
-            <h3>Through the year</h3>
-            <ol class="schedule">
-              <li><span class="schedule__when">August</span><div><strong>Involvement fair and first meeting</strong><p>Meet us at the involvement fair, then come to the first general body meeting to hear about the roles and choose yours. <span class="placeholder-note">Placeholder: confirm month</span></p></div></li>
-              <li><span class="schedule__when">Sept &ndash; Dec</span><div><strong>Tests are written</strong><p>Event supervisors write and revise their tests with our test writer coordinators. Members help plan the Invitational.</p></div></li>
-              <li><span class="schedule__when">Early January</span><div><strong>Final preparation</strong><p>Tests are finalized, and volunteers are trained for tournament day. <span class="placeholder-note">Placeholder: confirm</span></p></div></li>
-              <li><span class="schedule__when">Late January</span><div><strong>The Ohio State Invitational</strong><p><span data-site="invitational.dateLong">Saturday, January 23, 2027</span>, on campus. Event supervisors run their events, and members volunteer.</p></div></li>
-              <li><span class="schedule__when">April</span><div><strong>Ohio State Tournament</strong><p>Members volunteer at the state tournament, held on campus.</p></div></li>
-              <li><span class="schedule__when">Spring</span><div><strong>Officer elections</strong><p>Members can run for next year's officer board. <span class="placeholder-note">Placeholder: officers to confirm timing</span></p></div></li>
-            </ol>
-          </div>
-          <aside class="jn-meet reveal" style="--d:.15s" aria-labelledby="jn-meetings">
-            <h3 id="jn-meetings">Meetings</h3>
-            <dl>
-              <div><dt>Day &amp; time</dt><dd>Mondays, 5:30 PM <span class="placeholder-note">Placeholder: from our Student Life listing</span></dd></div>
-              <div><dt>Where</dt><dd>[TBA], Columbus campus<small>The room is posted before each meeting.</small></dd></div>
-              <div><dt>Updates</dt><dd>Email and Instagram<small>Day-to-day updates on Slack.</small></dd></div>
-            </dl>
-          </aside>
+        <div class="jn-facts reveal">
+          <div><span class="jn-facts__num">4&ndash;6</span><span class="jn-facts__label">general body meetings per semester</span></div>
+          <div><span class="jn-facts__num">&lt;5</span><span class="jn-facts__label">hours per week of work</span></div>
+          <div><span class="jn-facts__num">1</span><span class="jn-facts__label">full Saturday in January for the Invitational (usually the fourth Saturday)</span></div>
         </div>
       </div>
     </section>
 
     <!-- SECTION: Growing into leadership (Divi: section; Text module for the heading;
-         row with 3 columns, one Blurb module each (the path). For the "Rising steps" look, give columns 2 and 3
+         row with 3 columns, one Blurb module each (the path). For the "Rising steps" look, give columns 1 and 2
          a larger top margin on desktop (Design > Spacing), so the cards climb.
          Row with 2 columns (1/3 + 2/3): left Text module (officer board intro, elections placeholder) + Button;
          right Text module with the executive board list, then a Text module for the core officers line.) -->
-    <section class="section jn-sec jn-sec--grow" id="jn-grow" aria-labelledby="jn-grow-title">
+    <section class="section" id="jn-grow" aria-labelledby="jn-grow-title">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Growing in the club</span>
           <h2 id="jn-grow-title">Take on more as you go</h2>
-          <p>Most members start as a member or volunteer. Once you know how the tournament runs, you can take on an event of your own, and later run for the officer board.</p>
+          <p>Most members start as an Event Supervisor, and General Members can take on an event too. Once you know how the tournament runs, you can run for a core officer role or apply for the executive board.</p>
         </div>
-
+        <!-- The path. Page option "jn-ladder" (prototype only; build the chosen one):
+               "arrows" (CHOSEN Nov 26) = three equal cards in a row, each with a red top edge and square corners, and an
+                        arrow between each: General Member, Event Supervisor, Officer. Each card is a little stronger
+                        in color than the last. On phones the cards stack and the arrows point down.
+                        (Divi: row with 3 columns, one Text module each; the arrows come from our CSS.)
+               "stairs" = the same three cards rising from left to right, no arrows. -->
         <ol class="jn-ladder">
-          <li class="reveal" style="--d:0s">
-            <span class="jn-ladder__kicker">Start here</span>
-            <h3>Member / Volunteer</h3>
-            <p>Come to meetings, help plan the Invitational, and work on tournament day.</p>
+          <li class="jn-step jn-step--gm reveal" style="--d:0s">
+            <h3>General Member</h3>
+            <p>Help throughout the year, wherever you're needed or wherever your interests lie.</p>
           </li>
-          <li class="reveal" style="--d:.1s">
-            <span class="jn-ladder__kicker">Next</span>
+          <li class="jn-step jn-step--es reveal" style="--d:.1s">
             <h3>Event Supervisor</h3>
-            <p>Write and run one event, on your own or with a second supervisor.</p>
+            <p>Write and run one event, on your own or with a second Event Supervisor.</p>
           </li>
-          <li class="reveal" style="--d:.2s">
-            <span class="jn-ladder__kicker">Later</span>
+          <li class="jn-step jn-step--off reveal" style="--d:.2s">
             <h3>Officer</h3>
-            <p>Run for a role on the executive board, or for one of the four core officer roles.</p>
+            <p>Run for one of the four core officer roles, or apply for the executive board.</p>
           </li>
         </ol>
 
         <div class="jn-board">
           <div class="jn-board__intro reveal">
             <h3>The officer board</h3>
-            <p>Thirteen officers run the club: four core officers and nine on the executive board. Officers for the next year are chosen each [TBA: month], by [TBA: election or application]. <span class="placeholder-note">Placeholder: officers to confirm timing and process</span></p>
-            <a class="text-link" href="about-team.html" data-icon="arrow">Meet our officers</a>
+            <p>We have a variety of roles on our board, each covering distinct and essential tasks. Every year, the Core officers are chosen by election, and the new Core then interviews and selects the Executive Board.</p>
+            <a class="btn btn--outline" href="about-team.html" data-icon="arrow">Meet our officers</a>
           </div>
           <div class="jn-board__roles reveal" style="--d:.1s">
+            <!-- Core officers. Page option "jn-core-look": "list" (default) = the same two-column list as the
+                 Executive board; "row" = the four core roles in one row, each under a red line. -->
+            <p class="jn-board__label">Core officers</p>
+            <dl class="jn-exec jn-core">
+              <div><dt>President</dt><dd>Leads the club and oversees the planning of the Invitational.</dd></div>
+              <div><dt>Vice President</dt><dd>Works with the President to lead the board and the Invitational.</dd></div>
+              <div><dt>Secretary</dt><dd>Keeps the club's records, meeting notes and communications.</dd></div>
+              <div><dt>Treasurer</dt><dd>Manages the club's budget, school payments and sponsorships.</dd></div>
+            </dl>
             <p class="jn-board__label">Executive board</p>
             <dl class="jn-exec">
-              <div><dt>Test Writer Coordinator <span class="jn-seats">2 seats</span></dt><dd>Guides event supervisors through writing their tests and reviews every draft.</dd></div>
-              <div><dt>Event Supervisor Coordinator</dt><dd>Recruits and trains event supervisors before tournament day.</dd></div>
-              <div><dt>Build Event Coordinator <span class="jn-seats">2 seats</span></dt><dd>Coordinates the build events, from rules review to tournament day.</dd></div>
+              <div><dt>Test Writer Coordinator</dt><dd>Guides Event Supervisors through writing their tests and reviews every draft.</dd></div>
+              <div><dt>Event Supervisor Coordinator</dt><dd>Recruits and trains Event Supervisors before tournament day.</dd></div>
+              <div><dt>Build Event Coordinator</dt><dd>Coordinates the build events, from rules review to tournament day.</dd></div>
               <div><dt>Volunteer Coordinator</dt><dd>Recruits and schedules tournament-day volunteers.</dd></div>
-              <div><dt>Outreach Coordinator <span class="jn-seats">2 seats</span></dt><dd>Plans STEM activities for K&ndash;12 students in Central Ohio.</dd></div>
-              <div><dt>Treasurer Liaison</dt><dd>Works with the treasurer on school invoices and payments.</dd></div>
+              <div><dt>Outreach Coordinator</dt><dd>Plans STEM activities for K&ndash;12 students in Central Ohio.</dd></div>
+              <div><dt>Treasurer Liaison</dt><dd>Works with the Treasurer on school invoices and payments.</dd></div>
             </dl>
-            <p class="jn-board__label">Core officers</p>
-            <p class="jn-core">The President, Vice President, Secretary and Treasurer lead the club and the planning of the Invitational.</p>
+            <span class="placeholder-note">Placeholder: check every role and description here (core and executive board) and fix later</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION: Ways to join (Divi: section; Text module for the heading; row with 3 columns, one Blurb module each;
-         Text module for the note below.) -->
-    <section class="section jn-sec jn-sec--join" id="jn-join" aria-labelledby="jn-join-title">
+    <!-- SECTION: Ways to join (Divi: section, gray; Text module for the heading; the shared numbered steps
+         (centered); then a Text module styled as a callout for the "Missed the start" note.) -->
+    <section class="section section--surface" id="jn-join" aria-labelledby="jn-join-title">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Ways to join</span>
-          <h2 id="jn-join-title">Three ways to join us</h2>
-          <p>New members join at the start of the semester. Any one of these is enough. There is no application. <span class="placeholder-note">Placeholder: confirm fall and spring</span></p>
+          <h2 id="jn-join-title">How to join</h2>
+          <p>Members can join at the start of the semester. After the introductory meeting, you may apply to be an Event Supervisor.</p>
         </div>
-        <div class="cards jn-ways">
-          <article class="card reveal" style="--d:0s">
-            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
-            <span class="card__kicker">Online</span>
-            <h3>Find us on Student Life</h3>
-            <p>Our listing in Student Life, OSU's student organization directory, shows our officers, our advisor and our constitution.</p>
-            <a class="text-link" href="https://activities.osu.edu/involvement/student_organizations/find_a_student_org?i=6610" target="_blank" rel="noopener" data-icon="external">Open our Student Life listing</a>
-            <span class="placeholder-note">Placeholder: confirm link</span>
-          </article>
-          <article class="card reveal" style="--d:.1s">
-            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
-            <span class="card__kicker">Start of the semester</span>
-            <h3>Talk to us at the involvement fair</h3>
-            <p>Find our table at the student involvement fair. Officers can answer your questions and tell you about the first meeting.</p>
-            <p class="jn-ways__when">[TBA: date and location] <span class="placeholder-note">Placeholder</span></p>
-          </article>
-          <article class="card reveal" style="--d:.2s">
-            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
-            <span class="card__kicker">First weeks of the semester</span>
-            <h3>Come to our first general body meeting</h3>
-            <p>Our first general body meeting of the semester covers the club, the two roles and the year ahead.</p>
-            <p class="jn-ways__when">[TBA: date, time and room] <span class="placeholder-note">Placeholder</span></p>
-          </article>
+        <ol class="steps jn-steps reveal">
+          <li><h3>Find us on Student Life</h3><p>You may find us in the Student Life directory at <a href="https://activities.osu.edu/involvement/student_organizations/find_a_student_org?i=6610" target="_blank" rel="noopener">the following link</a>.</p></li>
+          <li><h3>Meet us at the involvement fair</h3><p>Find our table at the fair to fill out an interest form and learn more about our first meeting.</p></li>
+          <li><h3>Come to our first meeting</h3><p>We will cover all the duties of the club, the two roles for members, and the year ahead of us.</p></li>
+        </ol>
+        <!-- A callout (the shared gray box with a red left edge), white here because the section is gray. -->
+        <div class="callout jn-flag reveal">
+          <p><strong>Missed the start of the semester?</strong> <a href="contact.html">Contact us</a>, and a member of our team will tell you when you can join.</p>
         </div>
-        <p class="jn-ways__note reveal">Missed the start of the semester? <a href="contact.html">Contact us</a> and an officer will tell you when you can join.</p>
       </div>
     </section>
-
-    </div>
 
     <!-- SECTION: Call to action (Divi: section with the secondary background color; row with 2 columns: Text module + 2 Button modules with class btn-duo on the column.) -->
     <section class="cta-band" aria-labelledby="jn-cta-title">
       <div class="container">
         <div>
           <h2 id="jn-cta-title">Questions before you join?</h2>
-          <p>The Get Involved FAQ covers joining, the roles and the time it takes. For anything else, contact us, and a member of our team will help you out.</p>
+          <p>Check out the FAQ for getting involved, or contact us, and a member of our team will help you out.</p>
         </div>
         <div class="btn-duo btn-duo--dark">
-          <a class="btn" href="get-involved-faq.html" data-icon="arrow">Read the Get Involved FAQ</a>
+          <a class="btn" href="get-involved-faq.html" data-icon="arrow">Get Involved FAQ</a>
           <a class="btn" href="contact.html" data-icon="arrow">Contact us</a>
         </div>
       </div>

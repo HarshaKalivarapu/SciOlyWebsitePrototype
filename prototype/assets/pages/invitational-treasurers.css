@@ -18,12 +18,20 @@
 .tr-facts dd .placeholder-note { margin: 0 0 0 6px; vertical-align: middle; }
 #tr-details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
 #tr-details .tr-part__head { margin-bottom: 0; }
-.tr-facts { max-width: none; column-gap: 32px; border-top: 0; }
+/* the fee column only as wide as its value, so the deadline date fits on one line */
+.tr-facts { max-width: none; grid-template-columns: auto minmax(0, 1fr); column-gap: 40px; border-top: 0; }
 .tr-facts > div { padding: 0 0 0 22px; border-bottom: 0; border-left: 3px solid var(--red); }
 .tr-facts dt { margin-bottom: 8px; }
 .tr-facts dd { font: 600 24px/1.25 var(--font-head); color: var(--ink); }
+/* the deadline: the date on one line, "at 11:59 PM" on the next (Divi: a line break in the Text module) */
+.tr-facts dd span { display: block; }
+.tr-facts dd span + span { display: inline; }
+@media (max-width: 1199px) {
+  .tr-facts { grid-template-columns: 1fr; row-gap: 24px; }
+}
 @media (max-width: 980px) {
   #tr-details { grid-template-columns: 1fr; gap: 28px; }
+  .tr-facts { grid-template-columns: auto minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .tr-facts { grid-template-columns: 1fr; row-gap: 20px; }
@@ -31,21 +39,33 @@
 }
 
 /* ==========================================================================
-   Payment options: three options (the VP will supply them), styled three ways ("Payment options design")
-   cols (default, like Home's Start here) · list · rows
+   Payment options: Zelle, PayPal, check, styled four ways ("Payment options design")
+   grouped (default: Zelle and PayPal share a column) · cols · rows · list
    ========================================================================== */
 .tr-opt__num { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; }
-.tr-opt__name { font: 600 22px/1.25 var(--font-head); color: var(--ink); margin: 0 0 10px; }
-.tr-opt__desc { color: var(--muted); margin: 0 0 12px; }
-.tr-opt__details { margin: 0; font-weight: 600; color: var(--ink); }
-.tr-opt .placeholder-note { margin: 0 0 0 6px; vertical-align: middle; }
+.tr-opt__name { font: 600 24px/1.25 var(--font-head); color: var(--ink); margin: 0 0 10px; }
+.tr-opt__desc { color: var(--muted); margin: 0 0 22px; }
+/* the details: label line + value line (like Key details), under a thin rule */
+.tr-opt__details { display: grid; gap: 16px; margin: 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.tr-opt__details dt { font: 700 13px/1.2 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.tr-opt__details dd { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
 
-/* Columns: open columns under a dark rule, thin lines between (Divi: the shared so-paths-cols row) */
-html[data-tr-options-look="cols"] .tr-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
-html[data-tr-options-look="cols"] .tr-opt { padding: 32px 36px 8px 0; }
-html[data-tr-options-look="cols"] .tr-opt + .tr-opt { padding-left: 36px; border-left: 1px solid var(--line); }
+/* only one of the two option blocks shows */
+.tr-opts--grouped,
+html[data-tr-options-look="grouped"] .tr-opts:not(.tr-opts--grouped) { display: none; }
 
-/* Numbered list: a large red numeral on the left, ruled rows (the numeral replaces the "Option" label) */
+/* Columns (3) and Two columns: open columns under a dark rule, thin lines between (Divi: the shared so-paths-cols row) */
+html[data-tr-options-look="cols"] .tr-opts:not(.tr-opts--grouped),
+html[data-tr-options-look="grouped"] .tr-opts--grouped { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+html[data-tr-options-look="grouped"] .tr-opts--grouped { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-tr-options-look="cols"] .tr-opt,
+html[data-tr-options-look="grouped"] .tr-opt { padding: 32px 36px 8px 0; }
+html[data-tr-options-look="cols"] .tr-opt + .tr-opt,
+html[data-tr-options-look="grouped"] .tr-opt + .tr-opt { padding-left: 36px; border-left: 1px solid var(--line); }
+html[data-tr-options-look="grouped"] .tr-opt { padding-right: 56px; }
+html[data-tr-options-look="grouped"] .tr-opt + .tr-opt { padding-left: 56px; }
+
+/* Numbered list: a large red numeral on the left, ruled rows (the numeral replaces the small label) */
 html[data-tr-options-look="list"] .tr-opts { max-width: 880px; border-top: 2px solid var(--ink); counter-reset: tr-opt; }
 html[data-tr-options-look="list"] .tr-opt {
   counter-increment: tr-opt; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 24px;
@@ -54,17 +74,19 @@ html[data-tr-options-look="list"] .tr-opt {
 html[data-tr-options-look="list"] .tr-opt::before { content: counter(tr-opt); grid-column: 1; grid-row: 1 / span 3; font: 600 44px/1 var(--font-head); color: var(--red); }
 html[data-tr-options-look="list"] .tr-opt > * { grid-column: 2; }
 html[data-tr-options-look="list"] .tr-opt__num { display: none; }
+html[data-tr-options-look="list"] .tr-opt__desc { margin-bottom: 16px; }
+html[data-tr-options-look="list"] .tr-opt__details { grid-template-columns: repeat(2, minmax(0, max-content)); column-gap: 48px; padding-top: 0; border-top: 0; }
 
-/* Rows: the option and method on the left, the description and details on the right */
+/* Rows: the label and method on the left, the sentence and details on the right */
 html[data-tr-options-look="rows"] .tr-opts { border-top: 2px solid var(--ink); }
 html[data-tr-options-look="rows"] .tr-opt {
-  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-areas: "num desc" "name details";
-  column-gap: 48px; align-items: baseline; padding: 30px 0; border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto 1fr; grid-template-areas: "num desc" "name details";
+  column-gap: 48px; padding: 32px 0; border-bottom: 1px solid var(--line);
 }
 html[data-tr-options-look="rows"] .tr-opt__num { grid-area: num; margin-bottom: 8px; }
 html[data-tr-options-look="rows"] .tr-opt__name { grid-area: name; margin: 0; }
-html[data-tr-options-look="rows"] .tr-opt__desc { grid-area: desc; margin-bottom: 6px; }
-html[data-tr-options-look="rows"] .tr-opt__details { grid-area: details; }
+html[data-tr-options-look="rows"] .tr-opt__desc { grid-area: desc; margin-bottom: 14px; }
+html[data-tr-options-look="rows"] .tr-opt__details { grid-area: details; grid-template-columns: repeat(2, minmax(0, max-content)); column-gap: 56px; padding-top: 0; border-top: 0; align-content: start; }
 
 /* ---------- W-9 request ---------- */
 #tr-w9 { scroll-margin-top: 90px; }
@@ -95,25 +117,32 @@ html[data-tr-options-look="rows"] .tr-opt__details { grid-area: details; }
 @media (max-width: 980px) {
   .tr-w9 { grid-template-columns: 1fr; gap: 40px; }
   .tr-w9__form, .tr-w9__todo { grid-column: auto; grid-row: auto; }
-  html[data-tr-options-look="cols"] .tr-opts { grid-template-columns: 1fr; }
+  html[data-tr-options-look="cols"] .tr-opts:not(.tr-opts--grouped),
+  html[data-tr-options-look="grouped"] .tr-opts--grouped { grid-template-columns: 1fr; }
   html[data-tr-options-look="cols"] .tr-opt,
-  html[data-tr-options-look="cols"] .tr-opt + .tr-opt { padding: 28px 0 24px; border-left: 0; }
-  html[data-tr-options-look="cols"] .tr-opt + .tr-opt { border-top: 1px solid var(--line); }
+  html[data-tr-options-look="cols"] .tr-opt + .tr-opt,
+  html[data-tr-options-look="grouped"] .tr-opt,
+  html[data-tr-options-look="grouped"] .tr-opt + .tr-opt { padding: 28px 0 28px; border-left: 0; }
+  html[data-tr-options-look="cols"] .tr-opt + .tr-opt,
+  html[data-tr-options-look="grouped"] .tr-opt + .tr-opt { border-top: 1px solid var(--line); }
 }
 @media (max-width: 640px) {
 
   .tr-part + .tr-part { margin-top: 60px; }
   .tr-part__head { margin-bottom: 26px; }
   .tr-part__head h3 { font-size: 23px; }
-  .tr-opt__name { font-size: 20px; }
+  .tr-opt__name { font-size: 22px; }
+  html[data-tr-options-look] .tr-opt__details { grid-template-columns: 1fr; }
   html[data-tr-options-look="list"] .tr-opt { grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; padding: 24px 0; }
   html[data-tr-options-look="list"] .tr-opt::before { font-size: 34px; }
   html[data-tr-options-look="rows"] .tr-opt { grid-template-columns: 1fr; grid-template-areas: "num" "name" "desc" "details"; grid-template-rows: none; padding: 24px 0; }
+  html[data-tr-options-look="rows"] .tr-opt__details { row-gap: 14px; }
   html[data-tr-options-look="rows"] .tr-opt__name { margin-bottom: 10px; }
 
   .tr-form { padding: 26px 20px 24px; }
   .tr-submit { width: 100%; justify-content: center; }
 }
 
-/* Closing band: a slightly wider line so the sentence doesn't leave one word behind */
-.tr-cta p { max-width: 680px; }
+/* Closing band: a slightly wider line so the sentence doesn't leave one word behind; the email is a plain white underlined link */
+.tr-cta p { max-width: 740px; }
+.tr-cta p a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }

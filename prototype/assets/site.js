@@ -22,6 +22,8 @@
       edition: "6th Annual",
       dateLong: "Saturday, January 23, 2027",
       dateShort: "Jan 23, 2027",
+      deadlineDate: "Friday, December 4, 2026",   /* registration AND payment deadline (one date; Divi variables "New - Deadline date" and "New - Deadline time") */
+      deadlineTime: "11:59 PM",
       startsAt: "2027-01-23T07:30:00-05:00"
     }
   };
@@ -129,8 +131,6 @@
           return row + "</li>";
         }).join("") +
       "</ul>" +
-      '<div class="mm-cta"><a class="btn btn--primary btn--block" href="' + SITE.registerUrl + '" target="_blank" rel="noopener">Register for the ' + SITE.invitational.dateShort.slice(-4) + " Invitational " + icon("arrow") + "</a></div>" +
-      '<p class="mm-contact">Questions? <a href="mailto:' + SITE.email + '">' + SITE.email + "</a></p>" +
     "</div>";
   }
 
@@ -152,7 +152,6 @@
           "<div><h4>Invitational</h4><ul>" + links("invitational", 5) + "</ul></div>" +
           "<div><h4>Get Involved</h4><ul>" + links("get-involved") + '<li><a href="about-team.html">Our Team</a></li></ul></div>' +
           '<div class="footer__contact"><h4>Contact</h4><ul>' +
-            '<li><a href="mailto:' + SITE.email + '">' + icon("mail") + SITE.email + "</a></li>" +
             '<li><a href="' + SITE.instagram + '" target="_blank" rel="noopener">' + icon("instagram") + SITE.instagramHandle + "</a></li>" +
             '<li><a href="contact.html#form">Contact form</a></li>' +
           "</ul></div>" +

@@ -71,7 +71,7 @@
          Row B: one column, class steps, 3 Text modules (or 3 Blurbs with the number as the icon).
            Step 1 links the registration form (variable "New - Registration Form"); step 2 links Payment Details' #tr-options and #tr-w9.
          Row C (class ov-end): a row with a 1px top border, 2 columns.
-           Left: 2 Text modules side by side (label + value, red bar on the left). The two dates are the only place they are typed on this page.
+           Left: 2 Text modules side by side (label + value, red bar on the left): the entry fee and the deadline (variables "New - Deadline date" / "New - Deadline time"; registration and payment share one deadline).
            Right: Text module (h3 "Ready to register?" + one sentence) + 2 Button modules (class btn-duo btn-duo--light). -->
     <section class="section" id="ov-register" aria-labelledby="ov-register-title">
       <div class="container">
@@ -84,7 +84,7 @@
         <ol class="steps ov-steps">
           <li class="reveal" style="--d:0s">
             <h3>Register your teams</h3>
-            <p>Register each team using our <a href="#" data-register>registration form</a>. A school may register up to two teams. Registration closes on the date below, or earlier if every spot is filled.</p>
+            <p>Register each team using our <a href="#" data-register>registration form</a>. A school may register up to two teams. Registration closes at the deadline below, or earlier if every spot is filled.</p>
           </li>
           <li class="reveal" style="--d:.1s">
             <h3>Pay the entry fee</h3>
@@ -92,18 +92,18 @@
           </li>
           <li class="reveal" style="--d:.2s">
             <h3>Look out for confirmation</h3>
-            <p>We must receive your payment by the deadline below for your team's spot to be confirmed. Teams are confirmed on a first-come, first-served basis.</p>
+            <p>We must receive your payment by the same deadline for your team's spot to be confirmed. Spots are limited and confirmed on a first-come, first-served basis.</p>
           </li>
         </ol>
 
         <div class="ov-end reveal">
           <dl class="ov-end__dates">
-            <div><dt>Registration closes</dt><dd>[TBA] <span class="placeholder-note">Placeholder: registration deadline</span></dd></div>
-            <div><dt>Payment due</dt><dd>[TBA] <span class="placeholder-note">Placeholder: payment due date</span></dd></div>
+            <div><dt>Entry fee</dt><dd>$110 per team</dd></div>
+            <div><dt>Deadline</dt><dd><span data-site="invitational.deadlineDate">Friday, December 4, 2026</span>at <span data-site="invitational.deadlineTime">11:59 PM</span></dd></div>
           </dl>
           <div class="ov-end__go">
             <h3>Ready to register?</h3>
-            <p>Complete the registration form for each team, then send payment by the due date to confirm your spot.</p>
+            <p>Complete the registration form for each team, then send payment by the deadline to confirm your spot.</p>
             <div class="btn-duo btn-duo--light">
               <a class="btn" data-register href="#" data-icon="arrow">Register your team</a>
               <a class="btn" href="invitational-treasurers.html" data-icon="arrow">Payment Details</a>
