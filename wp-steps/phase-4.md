@@ -1,6 +1,6 @@
 # Phase 4: Home page
 
-> **Note (Nov 17):** the site is now on **Divi 5.19** (this file was written for 5.13.1). Two places may look different:
+> **Note:** the site runs **Divi 5.19** (updated around Nov 17; this file was written for 5.13.1). Two places may look different:
 > - Step 5, "Save as Global" (the invitational card): 5.15+ may call it a **Component**. Screenshot the save window as the step says.
 > - Typed years and dates can now be variables inside the sentence (5.18+).
 >
@@ -470,6 +470,8 @@ The white text and the red line before "OUR IMPACT" come from the dark-section C
 ## Part C
 
 ## Step 8: Start here (25 min)
+> **The final Start here has one column per tab** (Invitational, About, Get Involved) and a different lead sentence. The lead and columns 2 and 3 below are what Home was first built with; [Phase 8, step A0](phase-8.md#part-a-pre-launch-checklist-the-days-before) changes them to the final values. If you are building Home from scratch, use the A0 values for the lead and columns 2 and 3 instead.
+
 **Where:** Home in the builder. Compare with "Find what you're looking for" (the **Columns** version, the default).
 
 1. Hover Impact → blue **+** → **Regular** → single column. Section preset **New - Section**. **Admin Label:** `Start here`.

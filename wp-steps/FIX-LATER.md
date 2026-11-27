@@ -1,6 +1,6 @@
 # Fix later (Phase 7b: polish pass)
 
-Small things to fix in what's already built. This is its own phase, **7b**, done in one pass before launch, once there are real pages to compare with the prototype. Add to it as we go. Nothing here blocks the next phase.
+Small things to fix in what's already built, so it matches the final prototype. This is its own phase, **7b**, done in one pass before launch, once there are real pages to compare with the prototype. Add to it as we go. Nothing here blocks the next phase.
 
 **Order for the pass:** first the preset fixes below (in Desktop view), then re-run the preset audit, then the CSS fixes, then the phone check, page by page.
 
@@ -21,7 +21,7 @@ You don't need to open each preset. The page source of the test page lists every
 | New - Row | ⚠ width | Width is `92% - 48px`. It should be `100% - 48px`, and on phone `100% - 32px`. Divi wraps whatever you type in `calc()` itself, so type just `100% - 48px` (no "calc"). **Max Width 1200px:** set it on desktop only. Phone inherits it, as the source shows (one rule, no phone override), and on a phone 100% is narrower anyway. |
 | New - H1 | ✅ | |
 | New - Lead | ✅ | |
-| New - Body Text | ⚠ | On desktop, **Font Weight** is missing (so it falls back to Divi's Medium 500, which is why it looked heavy) and **Line Height** is missing. Both were set on phone only. Set **Regular (400)** and **1.6em** in Desktop view. (Since Nov 17, `02-base.css` makes Regular the default on our pages anyway, so the weight is a tidy-up, not a visible fix.) |
+| New - Body Text | ⚠ | On desktop, **Font Weight** is missing (so it falls back to Divi's Medium 500, which is why it looked heavy) and **Line Height** is missing. Both were set on phone only. Set **Regular (400)** and **1.6em** in Desktop view. (`02-base.css` makes Regular the default on our pages anyway, so the weight is a tidy-up, not a visible fix.) |
 | New - Eyebrow | ⚠ | **Letter Spacing** is missing. Set `0.14em` (or `1.8px`). |
 | New - H2 | ⚠ | On desktop, **Text Color** (New - Ink) and **Line Height** (1.15em) are missing; both are on phone only. Set them in Desktop view. |
 | New - H3 | ✅ | |
@@ -33,26 +33,19 @@ You don't need to open each preset. The page source of the test page lists every
 
 ## Other fixes
 1. **Button arrow touches the right edge.** Divi places the arrow *outside* the text flow, so the 22px right padding has to hold it, and our hover nudge moves it 4px further. Fix: a few lines in `02-base.css` that put the arrow back in line with the text, with an 8px gap. I'll write it in the CSS pass.
-2. **Gaps between modules are about twice the prototype's.** Divi 5 puts a **30px** gap between every module in a column (its "module gutter", from its own stylesheet), on top of the headings' own bottom margin. Fix: one rule in `02-base.css` that sets that gap for our pages, so headings and paragraphs space themselves like the prototype. I'll write it once we can compare a real page (Phase 4). **Nov 18:** on Home, "Column: Vertical Gap 0" plus the margins in the tables already gives the prototype's spacing wherever it was set on desktop (the one miss is H2 below). A site-wide rule isn't needed; the phase files just keep the Vertical Gap step.
-3. **The first sampler section** still has Divi's sample text ("Your content goes here…"). Replace it with the Body Text content from phase-2.md Step 4f, so the sampler shows the real look.
-
-4. **Header badge may be a little large** (Nov 17). Compare it with the prototype at the same browser zoom (Ctrl+0 in both tabs). If it's still bigger, right-click the logo → **Inspect** and send me a screenshot of the highlighted element's size, and I'll adjust the CSS.
-
-5. **Move CSS into Divi wherever Divi can do it** (Nov 17). Go through each `wp-css/` file and, for every rule that a Divi setting or preset could do instead (e.g. menu text colors, the dropdown's look), try the setting. If it works on the real page, including hover and the current-page color, delete the CSS rule. Goal: CSS only holds looks Divi has no setting for.
-
-6. **Phone menu vs the prototype** (Nov 17). Decide in Phase 5, once the real subpages are in the menu:
-   - **Collapsible sub-items:** the site is now on Divi 5.19, which has them (5.16+). Look for the setting in the Menu module (likely Content → Elements or Design → Mobile Menu) and turn it on. The phone-menu CSS may then need a small adjustment.
-   - **"Home" item:** add a Home menu item that CSS hides on desktop. Put it first, so the logo still sits between About and Get Involved.
-   - **"Register for the 2027 Invitational" button and "Questions? email" line** at the bottom of the menu: add them as menu items styled by CSS, or leave them out (the bar's Register button covers it). The Register one can't switch off by date, so it would need editing by hand after the deadline.
-
-7. **Do new columns default to Block on Divi 5.19?** (Nov 18). The Home hero's column was on **Block**, and we don't know whether that's the new default or was changed by accident. Check once: add a throwaway row, look at its column's **Layout Style**, then delete the row. If the default is Block, every phase file gets a "set the column to Flex" line. Until then, the Quick reference in Phases 3–4 says to check it. The page-source check in Phase 4 Step 11 will also show it (columns marked `et_block_column` instead of `et_flex_column`). Nov 18 partial source: all 16 columns so far are Flex, but the hero's was switched by hand, so the default is still unknown. **Answered by the final source (Nov 18):** the Hero section and its "Hero - text" row are still Block. They were the starter items Divi created with the page, and everything added with + is Flex. So it's only a new page's first section, row and column (see "Fix in the phase files" below).
-
-8. ~~**Hero button arrow sits too high**~~ Fixed Nov 18 in `04-home.css`: Divi's `.et_pb_button::after { top: 50%; transform: translateY(-50%) }` is meant for an absolutely placed icon, and our arrow is inline, so the transform just lifted it 8px. The arrow rule now says `transform: none`.
-
-9. **Home Impact stats** (Nov 18). The grid works. Still to match the prototype:
-   - the gap between each number and its label (about 60px; the prototype has 12px);
-   - the labels look heavier than Regular (check the New - Stat preset's Title Text weight in Desktop view);
-   - "OUR IMPACT" has no letter spacing (the New - Eyebrow item in the preset audit above).
+2. **The first sampler section** still has Divi's sample text ("Your content goes here…"). Replace it with the Body Text content from phase-2.md Step 4f, so the sampler shows the real look.
+3. **Header badge may be a little large.** Compare it with the prototype at the same browser zoom (Ctrl+0 in both tabs). If it's still bigger, right-click the logo → **Inspect** and send me a screenshot of the highlighted element's size, and I'll adjust the CSS.
+4. **Move CSS into Divi wherever Divi can do it.** Go through each `wp-css/` file and, for every rule that a Divi setting or preset could do instead (e.g. menu text colors, the dropdown's look), try the setting. If it works on the real page, including hover and the current-page color, delete the CSS rule. Goal: CSS only holds looks Divi has no setting for.
+5. **Home Impact stats.** The grid works. Still to match the prototype:
+   - the gap between each number and its label (about 60px; the prototype has 12px; C3 below);
+   - the labels look heavier than Regular (H5 below);
+   - "OUR IMPACT" has no letter spacing (H10 below).
+6. **Phone menu vs. the prototype.** The prototype's phone menu lists **Home** first, then the four tabs, each with its pages folded under a ▾ button. The menu panel has no Register button and no "Questions?" line: the bar's **Register** button stays in view while the menu is open, and Contact is a menu item. So nothing is added at the bottom of the menu.
+   - **Collapsible sub-items:** Divi 5.19 has them (5.16+). **Where:** Theme Builder → our card → **Custom Header** → ✏ → the **Main menu** module. Look for the setting (likely **Content → Elements** or **Design → Mobile Menu**) and turn it on. 🛑 If you can't find it, 📸 the module's list of groups and stop. The phone-menu CSS may then need a small adjustment (me).
+   - **"Home" item:** **Where:** Appearance → Menus → **Main menu (new)**. Add the **Home** page (under New site) from the Pages box, drag it to the **top** of the menu (first tab, no sub items), Navigation Label `Home`, then **Save Menu**. It must be first, so the logo still sits between About and Get Involved.
+   - **Its CSS class:** `03-header-footer.css` hides the item with the class `so-menu-home` in the desktop and tablet bar, so only the phone menu shows it. **Where:** Appearance → Menus → **Main menu (new)**. At the top right of the screen, click **Screen Options** and tick **CSS Classes**. Open the **Home** item (the ▾ on its right) → **CSS Classes (optional)**: `so-menu-home` → **Save Menu**.
+   - **Check:** on a computer the header still shows four tabs with the logo between About and Get Involved, and on a phone (DevTools, 390px) the menu starts with Home. If either looks wrong: 📸🛑
+7. **Footer "Contact form" link.** In the prototype it jumps straight to the form (`contact.html#form`; the form section has the id `form`). A page item in a WordPress menu can't carry `#form`, so until launch it opens the top of Contact. That's fine for now: page items follow the page when it moves. The fix is made after launch, in [Phase 8, C12](phase-8.md#c12-fix-the-new-links-20-min).
 
 ## Home page vs. the prototype (Nov 18, from `wp-notes/phase4-home-source.html`)
 How this was checked: the saved source and `prototype/index.html` were rendered side by side at 1440px and 390px, and every block was measured. The page width, the section heights, the card overlap, the gallery and most of the type already match within a few px. Everything below is a real difference. Each item says **who fixes it**:
@@ -70,8 +63,8 @@ How this was checked: the saved source and `prototype/index.html` were rendered 
 | H6 | Preset **New - Stat** → Number Text → **Text Size**, **Phone** value | Saved as `44px,5vw,60pxpx` (broken; it works by luck). | Phone value `44px`. |
 | H7 | Home › Start here › the heading row → Advanced → Attributes | The class is typed **`so-section-header`**; it should be **`so-section-head`**. That's why the heading block there is 1200px wide (prototype 680px), the paragraph wraps differently, and the spacing under it is off. | Change it to `so-section-head`. |
 | H8 | Theme Builder › New site template › **Footer** section, Design → Layout → **Vertical Gap** | Divi's 60px gap between the footer's top part and its bottom line. The footer is 36px taller than the prototype. | `0px`. |
-| H9 | Preset **New - Row** (already in the audit table above) | Phone width is `92% - 32px`, so phones have **32px side margins instead of 16px**. Every text block is 31px narrower, and headings wrap an extra line (the hero title is 3 lines instead of 2). | Width `100% - 48px` desktop, `100% - 32px` phone. |
-| H10 | Preset **New - Eyebrow** (already in the audit table) | No letter spacing on WHO WE ARE / OUR IMPACT / START HERE / GALLERY. | Letter Spacing `0.14em`. |
+| H9 | Preset **New - Row** (also in the audit table above) | Phone width is `92% - 32px`, so phones have **32px side margins instead of 16px**. Every text block is 31px narrower, and headings wrap an extra line (the hero title is 3 lines instead of 2). | Width `100% - 48px` desktop, `100% - 32px` phone. |
+| H10 | Preset **New - Eyebrow** (also in the audit table) | No letter spacing on WHO WE ARE / OUR IMPACT / START HERE / GALLERY. | Letter Spacing `0.14em`. |
 
 ### CSS (me)
 | # | File | What's wrong | Fix (tested on the saved source) |
@@ -81,27 +74,19 @@ How this was checked: the saved source and `prototype/index.html` were rendered 
 | C3 | `04-home.css` | **Impact:** 32px between each number and its label (prototype 12px). The Number Counter module has its own 20px gap, plus the 12px margin. | `.so-stats .et_pb_number_counter { row-gap: 0 }`. |
 | C4 | `02-base.css` | Single buttons ("More about us") are 26px narrower than the prototype, with the arrow in the padding. | Item 1 above. |
 
-### Content (decide when reviewing)
-- Card date reads "Saturday, **January** 23, 2027"; the prototype says "Saturday, **Jan** 23, 2027" (it fits better on phones).
-- Card division reads "Division C (**High** school)"; the prototype says "(high school)".
-- The prototype's gray "IMAGE - …" and "Placeholder number" tags aren't on the WP page. Those were prototype-only notes. The real placeholders are tracked in OPEN-QUESTIONS.md (the "100+ volunteers" stat, team counts, photos), and the counters have `PLACEHOLDER` in their Admin Label.
-- The footer columns only list Overview and Join the Club until Phase 5 creates the subpages. Expected.
-- **Hero lead (decided Nov 19):** the alumni point lives only on About → Who We Are. On the Home hero, in Layers open Page › Hero › Hero - text › Column › **Text** (the one under Heading) and delete ", many of us Science Olympiad alumni," so it reads "We're OSU students who write the tests, run the events, and host the annual Ohio State Invitational for high school teams." The prototype is already changed; phase-4.md gets the new wording when we update it.
-- **"Join the club" column (decided Nov 21: no committees, and the alumni point stays on About):** in Layers open Page › Start here › Start - columns › **Column** (the 2nd one).
-  - The **Text** under the Heading: replace it with `Run an event, help plan the tournament, and support Science Olympiad in Ohio. Experience helps, but isn't required.`
-  - The last **Text** (the link): open its **Text** tab and change only the words between `>` and `</a>` from `Committees &amp; membership` to `Roles &amp; how to join`.
-  - The prototype is already changed; phase-4.md gets the new wording when we update it.
+### Content (you)
+Do these in the builder on **Home**. The card is a Component: **Save** Home → select the **Invitational card** section → **Edit Component**, make the change, save the Component, then go back to Home.
+- **Hero lead.** In Layers open Page › Hero › Hero - text › Column › **Text** (the one under the Heading) and delete ", many of us Science Olympiad alumni," so it reads `We're OSU students who write the tests, run the events, and host the annual Ohio State Invitational for high school teams.`
+- **Card date.** The prototype says `Saturday, Jan 23, 2027` (it fits better on phones). In the card, Layers → **Card - facts** → column 1 → the value Text module (under `Date`). Remove the **New - Invitational Date** chip, type `Saturday, ` (with the space), then insert **New - Invitational Date Short** with the Dynamic Content icon, right after the space. 🛑 The first time you put a variable after typed words, 📸 the module and check the real page shows `Saturday, Jan 23, 2027`.
+- **Card division.** The value under `Division` reads "Division C (**High** school)". Retype it as `Division C (high school)`.
+- **Start here and the footer email:** not here. They're [Phase 8, steps A0 and A0b](phase-8.md#part-a-pre-launch-checklist-the-days-before).
+- **Prototype-only notes.** The prototype's gray "IMAGE - …" and "Placeholder number" tags aren't on the WP page, and don't need to be. The real placeholders are tracked in OPEN-QUESTIONS.md (the "100+ volunteers" stat, team counts, photos), and the counters have `PLACEHOLDER` in their Admin Label.
 
-### Fix in the phase files (when we update them)
-- **Starter items are Block:** a new page's first section, row and column come out as Divi's **Block** layout; everything added later with **+** is Flex (answers item 7). Every phase that builds a new page gets a "switch the first section, row and column to Flex" step.
-- **Section gap:** any section with more than one row that should touch (like the card) needs "Section → Vertical Gap 0". Phase 5's page heroes, subnav bars and CTA bands need checking for this.
+### Build rules from Home (the later phase files follow them)
+- **Starter items are Block:** a new page's first section, row and column come out as Divi's **Block** layout; everything added later with **+** is Flex. Every phase that builds a new page switches them to Flex.
+- **Section gap:** any section with more than one row that should touch (like the card) needs "Section → Vertical Gap 0".
+- **Column gap:** "Column → Vertical Gap 0" plus the margins in the tables gives the prototype's spacing between modules. No site-wide gap rule is needed.
 - **Min Height on phone:** always type the unit (`0px`, not `0`).
-- **Links in Text modules:** always the HTML line in the Text tab, never Module Link URL. Already fixed in Phase 4; Phases 5, 5b, 6 and 7 need the same wording.
-- Phase 4's own steps for H1–H8 get corrected, so a rebuild comes out right the first time.
-
-## Done already (Nov 16–17)
-- **The Custom CSS box was deleting parts of our CSS** (anything between a `<` and the next `>`, and every backslash). That's what broke the phone header. All CSS files are now written without those characters, and `tools/css-safe.py` checks it.
-- Header fixes: no gap between the two bars, the announcement link on one line, the tabs centered, and dropdown items full width.
-- All names in the steps now use a plain hyphen (`New - Body Text`), matching what you typed in Divi.
-- Every new page will be password-protected instead of Private (Phases 3, 4, 5, 5b, 6 and 8 updated).
-- phase-2.md's card table now matches Divi 5.13.1's Blurb (nested icon groups, the two alignment settings).
+- **Links in Text modules:** always the HTML line in the Text tab, never Module Link URL.
+- **No "<" and no backslash in Custom CSS,** not even in a comment: the Custom CSS box deletes everything from a `<` to the next `>`, and every backslash. `tools/css-safe.py` checks the `wp-css/` files.
+- Phase 4's own tables still show the values as first typed. H1–H8 above are the corrections, so a rebuild of Home uses both.

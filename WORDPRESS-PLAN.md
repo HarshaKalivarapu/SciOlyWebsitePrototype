@@ -4,7 +4,7 @@ How we move the prototype into the real site (org.osu.edu/osuscioly) without bre
 
 The site is a WordPress multisite hosted by **CampusPress**, running **Divi 5**. You are a **site admin**, not a network admin: you run our site, but OSU/CampusPress run the network.
 
-**Status:** Draft 6 (Nov 16, 2026). Phases 0–2 done. Every phase has click-by-click steps in [wp-steps/](wp-steps/README.md). Fixes to make later are collected in [wp-steps/FIX-LATER.md](wp-steps/FIX-LATER.md).
+**Status:** Phases 0–4 are done on the real site (Home was finished Nov 18, 2026). Phases 4b–9 are written from the final prototype; the status of each is in [wp-steps/README.md](wp-steps/README.md). Every phase has click-by-click steps in [wp-steps/](wp-steps/README.md). Fixes to what's already built are collected in [wp-steps/FIX-LATER.md](wp-steps/FIX-LATER.md) (the Phase 7b polish pass).
 - **(test)** marks something we must check on the real site before relying on it.
 - **(decide)** marks a choice for you.
 
@@ -30,7 +30,7 @@ Every phase ends with a **checkpoint**. Nothing goes public until the launch pha
    - the **built-in variables**: Primary/Secondary color, Heading/Body font
    - Theme Options and the Theme Customizer
 
-   We always create **our own**: a new template, named presets, and new variables, all named starting with "New –".
+   We always create **our own**: a new template, named presets, and new variables, all named starting with "New -".
 4. **Divi first, CSS second, scripts and embeds only where nothing else works.** Every feature uses a built-in Divi module or setting first (sticky header, display conditions, Interactions), then CSS. Officers can edit all of it.
 
    **Test result (Nov 14):** a Code module with a `<script>` and an `<iframe>` survived saving, and both ran. So an embedded Google Form or map is possible. We still keep them rare:
@@ -40,8 +40,8 @@ Every phase ends with a **checkpoint**. Nothing goes public until the launch pha
    Every embed lives in one clearly labeled Code module, and the handoff guide says only Administrators edit those pages.
 5. **Everything changeable is changed in one place:**
    - Colors and fonts are Divi **variables**.
-   - Repeated pieces (announcement bar, subtab bars, the invitational card) are **global** Library items.
-   - The yearly facts (date, year, form link) live in as few places as possible.
+   - Repeated pieces (the subtab bars, the invitational card) are **Components** (Divi 5.19's name for global Library items). The announcement bar lives once, in the site-wide header.
+   - The yearly facts (date, year, deadline, fee, form links) are **variables**, and the few that stay typed are listed in the handoff guide.
 6. **One stylesheet, fenced in.** Our CSS must only affect new pages (see "CSS fence").
 7. **Back up before every risky step.** That means before launch, and before touching the Theme Builder.
 
@@ -62,12 +62,11 @@ No. In "My Sites" you have no "Add New Site" option. On CampusPress only the net
 | What | How |
 |---|---|
 | A parent page for the new site | A page **"New site"** (slug `new`), **published with a password**. WordPress won't let a *private* page be a parent, so the parent is password-protected: visitors who find it see only a password box. Only you and the officers get the password. |
-| New pages | Each new page is a **child** of "New site" (or of a tab page) and is **password-protected** with the New site password (decided Nov 16). WordPress only lists published pages in Parent dropdowns and menus, and a password page counts as published. URLs look like `/osuscioly/new/invitational/event-day/`. |
+| New pages | Each new page is a **child** of "New site" (or of a tab page) and is **password-protected** with the New site password. WordPress only lists published pages in Parent dropdowns and menus, and a password page counts as published. URLs look like `/osuscioly/new/invitational/event-day/`. |
 | Page names | Normal names: "Invitational", "Event Day". The parent keeps them apart from the old pages; WordPress allows the same slug under different parents. |
 | New header/footer | A **new Theme Builder template** assigned to "New site" and its children ("Children of Specific Pages" exists, tested in Phase 0). It gets its **own** custom header and footer. We never touch the Default template. |
 | New menu | A new menu in Appearance → Menus, **"Main menu (new)"**. Only the new header uses it. The old menu stays as it is. |
 | New CSS | Behind the fence, so old pages ignore it. |
-| Announcements | New Posts in a new category ("2027 season"). Posts stay **Private** until launch (Divi's post list can't show drafts). |
 
 **Check before creating the parent page:** in Appearance → Menus, the old menu may have **"Automatically add new top-level pages"** ticked. If it does, a new published page would show up in the old site's menu. We untick it first, or confirm it's already off.
 
@@ -78,22 +77,20 @@ No. In "My Sites" you have no "Add New Site" option. On CampusPress only the net
 
 ### Launch day: the swap
 
-At the end, in one sitting:
+At the end, in one sitting ([Phase 8](wp-steps/phase-8.md) has every click):
 1. **Back up:**
    - Tools → Export (all content)
    - the Theme Builder export (Portability icon)
-   - our variables and presets export
+   - the Divi Library export, and screenshots of the variables
    - a copy of Custom CSS
-   - screenshots of Settings → Reading and the menus
+   - screenshots of Settings → Reading, the menus, the Pages list and the Theme Builder
 2. **Move the old pages out of the way.** Create a parent **"Old site (2019–2026)"** (slug `old-site`) and make the old top-level pages its children. Their content and layouts are untouched. Only their URLs change, to `/old-site/...`.
-3. **Move the new pages in.** Set each new top-level page's parent to none, so `/new/invitational/` becomes `/invitational/`. Publish them.
-4. **Settings → Reading:** set the homepage to the new Home.
-5. **Theme Builder:** give the new template "All Pages" and keep the old pages on their current template (we'll write exact steps then).
-6. **Menus:** switch the menu location to "Main menu (new)".
-7. **Old links:** WordPress does **not** redirect pages whose address changed. Links people bookmarked, like `/osuscioly/resources/`, will break unless we handle them (decide, closer to launch):
-   - **(a)** Give a new page the old address where it fits. For example, the new Past Tests page could take the `resources` slug once the old page moves.
-   - **(b)** Switch on **Safe Redirect Manager**. It's already available in our Plugins list, so there's no need to ask CampusPress. It does nothing until we add a redirect.
-8. **Check every page** on desktop and phone.
+3. **Theme Builder:** give the new template "All Pages", and exclude the Old site branch, so the old pages keep their current look.
+4. **Move the new pages in.** Set each new top-level page's parent to none, so `/new/invitational/` becomes `/invitational/`, and remove their passwords.
+5. **Settings → Reading:** set the homepage to the new Home.
+6. **Old links:** WordPress does **not** redirect pages whose address changed. **Safe Redirect Manager** (already in our Plugins list, so there's no need to ask CampusPress) sends bookmarked addresses like `/osuscioly/resources/` to the matching new page, and `/new/…` addresses to their final ones.
+7. **Menus:** nothing to switch. Our header's Menu module points at "Main menu (new)" directly; the menu location only matters for the old-site pages.
+8. **Check every page** on desktop and phone, then fix the links that were typed with `/new/`.
 
 **Decision for you: what happens to the old site after launch?**
 - **(a) Private** (my recommendation): officers can still open every old page, but the public can't. The public W-9 and the past president's phone number disappear with it.
@@ -107,9 +104,10 @@ Either way, nothing is deleted.
 
 Custom CSS loads on old pages too, so new rules must only match new pages:
 - **Our own classes start with `so-`** (e.g. `so-hero`, `so-card`). Old pages never contain them, so those rules are safe.
-- **How to add a class in Divi 5.13:** module → Advanced → **Attributes** → Add Attribute. Name `class`, Target Element "Module", Value e.g. `so-card`. There is no separate "CSS Class" field.
+- **How to add a class in Divi 5:** module → Advanced → **Attributes** → Add Attribute. Name `class`, Target Element "Module", Value e.g. `so-card`. There is no separate "CSS Class" field.
 - **Rules that would otherwise be global** (headings, links, body text) only apply on pages that contain our header, e.g. `body:has(.so-header) h2 { … }`.
-- **Where the CSS lives:** most of it goes in the new Theme Builder template's own Page Settings → Custom CSS, which loads only where that template applies (test in Phase 1). Anything that must load everywhere goes in Appearance → Custom CSS behind the fence.
+- **Where the CSS lives:** in Appearance → Custom CSS, between the two `NEW SITE CSS (so-)` marker lines, pasted from the `wp-css/` files in order (02, 03, 04, 05-blocks, 05-pages-invitational, 05-pages-about-involved). Every rule starts with `body:has(.so-header)`, so it only applies where our header is.
+- **No "<" and no backslash** anywhere in the CSS, not even in a comment: the Custom CSS box deletes everything from a "<" to the next ">", and every backslash, when it saves. `tools/css-safe.py` checks the files.
 - **Load order (tested):** Appearance → Custom CSS loads **before** Divi's own module styles. So when one of our rules targets the same thing as a Divi setting, Divi wins. Our rules therefore start with an extra `body` (e.g. `body .so-card`), or the setting is made in Divi itself.
 - **Ignore the red ✗ marks in the Custom CSS editor.** Its built-in checker is old: it flags modern CSS that works fine, such as `--variables`, `translate` and `:has()`. Tested: those rules saved unchanged and worked.
 - **The old site's Custom CSS** (copied to `wp-notes/old-custom-css.css`) only hides WordPress's default page title and header. Divi pages don't use those, so it doesn't affect our pages. We leave it as is.
@@ -119,25 +117,25 @@ Custom CSS loads on old pages too, so new rules must only match new pages:
 
 ## How the prototype's moving parts get built in Divi
 
-| Prototype feature | In Divi | Status |
+| Prototype feature | In Divi | Where |
 |---|---|---|
-| Header that shrinks on scroll | Sticky Position "Stick to Top" + sticky-state values (smaller logo and padding) + transitions | native (test the smoothness) |
-| Arc badge behind the logo | CSS | CSS |
-| Dropdowns: red borders, gray dividers | Menu module dropdown settings + CSS | native + CSS |
-| Gray description line under each dropdown item | Not supported. Either put the text in each menu item's "Title Attribute" field and show it with CSS, or drop it | decide after testing |
-| Phone menu | Menu module's mobile menu. The site is on **Divi 5.19** since Nov 17, which has collapsible submenus (5.16+), like the prototype | native + CSS (test the setting) |
-| Countdown | Countdown Timer module, restyled | native + CSS |
-| Count-up numbers | Number Counter (the "th"/"+" suffix is CSS or typed into the number) | test |
-| Fade-in as you scroll | Each module's Animation settings | native |
-| Button hover swap | 2 Buttons in a column with class `so-btn-duo` | CSS |
-| Drifting dots | Section class `so-impact` | CSS |
-| Announcement bar hides by date | Conditions → Date & Time | native |
-| Subtab bar | A global Library row per tab (Text or Menu module) | native |
-| Previous/Next links | 2 Buttons per page, or dropped (decide) | native |
-| Announcements list | Blog module (or Loop Builder) filtered by season category | native + CSS |
-| FAQ | Toggle modules (an Accordion forces one item open) | native + CSS |
-| Contact form | Three options: **embed the Google Form** in a Code module (iframes survive saving, tested); **a button** that opens it; or **Formidable Forms** (available on our site), a real form on the page with answers saved in WordPress and emailed to us | decide |
-| Campus map | A Google Maps embed in a Code module (tested: works, no API key needed), or an image | native |
+| Header that shrinks on scroll | Sticky Position "Stick to Top"; the shrink is CSS on the class Divi adds while the bar is stuck | Phase 3 (built) |
+| Arc badge behind the logo | CSS | Phase 3 (built) |
+| Dropdowns: red borders, gray dividers | Menu module dropdown settings + CSS | Phase 3 (built) |
+| Gray description line under each dropdown item | Each menu item's **Title Attribute**, shown by CSS | Phase 3 (built), Phase 4b (the final lines) |
+| Phone menu | The Menu module's phone menu + CSS. Home first, each tab's pages folding under a ▾ (Divi 5.16+), no Register button or "Questions?" line inside it | Phase 3 (built); Home and folding in Phase 7b |
+| Countdown | Countdown Timer module, restyled | Phase 4 (built) |
+| Count-up numbers | Number Counter (the "th"/"+" suffix is CSS) | Phase 4 (built) |
+| Fade-in as you scroll | Each row's or column's Animation settings | Phases 4–5 |
+| Button hover swap | 2 Buttons in a column with class `so-btn-duo` | Phase 4 (built) |
+| Drifting dots | Section class `so-impact` | Phase 4 (built) |
+| Announcement bar and Register buttons by date | Conditions → Date & Time | Phase 7 |
+| Subtab bar | A Menu module showing a small "Subtabs - …" menu, saved as a Component per tab | Phases 5 and 5b |
+| Previous/Next links | Not built: the sticky subtab bar does the same job | |
+| FAQ | Toggle modules (an Accordion forces one item open) | Phases 5 and 5b |
+| Contact form | Divi's Contact Form module, which emails the club Gmail | Phase 5b |
+| W-9 request form | A Google Form in a Code module; a Google Apps Script emails the W-9 from the club's Drive | Phase 5 |
+| Parking map | A Google My Maps embed in a Code module (iframes survive saving, tested) | Phase 5 |
 
 ---
 
@@ -148,37 +146,38 @@ Custom CSS loads on old pages too, so new rules must only match new pages:
 | # | Phase | Where you work | What you end with | Checkpoint |
 |---|---|---|---|---|
 | 0 | Look around and test ✅ | Admin screens; the test page | We know what Divi 5.13.1 on CampusPress allows. Results: [wp-steps/phase-0.md](wp-steps/phase-0.md) | Passed Nov 14 |
-| 1 | Set up the new site's space | Pages list (Quick Edit), Appearance → Menus, Divi → Theme Builder | Backups; the **New site** parent (password, `/new/`); the test page under it; **Main menu (new)**; a **"New site" template** with a placeholder header (class `so-header`) and footer | Test page shows the placeholder header/footer; old site unchanged |
-| 2 | Colors, fonts, button styles | The **test page** in the builder: the Variable Manager, module presets, and Appearance → Custom CSS | "New –" color and font variables; "New –" presets for buttons, headings, cards and FAQs; base CSS behind the fence | Test page headings, text, buttons and colors match the prototype; old site unchanged |
-| 3 | Header and footer | Theme Builder → **New site** template → its Custom Header and Custom Footer layouts | Announcement bar; main bar (Menu module with Inline Centered Logo, arc badge, dropdowns); sticky shrink; phone menu; 4-column footer | The test page has the real header/footer on desktop and phone |
-| 4 | Home page | A new Private page **Home** under New site | Every home section (hero, invitational card, who we are, impact, start here, gallery) | Matches `prototype/index.html` on desktop and phone |
-| 5 | Inner pages | New Private pages under New site, following the [page tree](wp-steps/README.md#the-page-tree-were-building) | A Library layout "Subtab page", one global subtab bar per tab, then every subtab page | Each page matches its prototype file |
-| 6 | Announcements | **Posts** (category "2027 season", kept as drafts) + the Announcements and Past updates pages | Blog module lists filtered by season | A test post shows in the right place |
+| 1 | Set up the new site's space ✅ | Pages list (Quick Edit), Appearance → Menus, Divi → Theme Builder | Backups; the **New site** parent (password, `/new/`); the test page under it; **Main menu (new)**; a **"New site" template** with a placeholder header (class `so-header`) and footer | Test page shows the placeholder header/footer; old site unchanged |
+| 2 | Colors, fonts, button styles ✅ | The **test page** in the builder: the Variable Manager, module presets, and Appearance → Custom CSS | "New -" color, font and season-fact variables; "New -" presets for buttons, headings, cards and FAQs; base CSS behind the fence | Test page headings, text, buttons and colors match the prototype; old site unchanged |
+| 3 | Header and footer ✅ | Theme Builder → **New site** template → its Custom Header and Custom Footer layouts; the five top-level pages | Announcement bar; main bar (Menu module with Inline Centered Logo, arc badge, dropdowns); sticky shrink; phone menu; 4-column footer | The test page has the real header/footer on desktop and phone |
+| 4 | Home page ✅ | The password-protected page **Home** under New site | Every home section (hero, invitational card, who we are, impact, start here, gallery) | Matches `prototype/index.html` on desktop and phone (passed Nov 18) |
+| 4b | Subpages, menus, deadline variables | Pages list, Appearance → Menus, the Variable Manager | The ten subpages of the [page tree](wp-steps/README.md#the-page-tree-were-building), the full header and footer menus, **New - Deadline date** / **New - Deadline time** | Every page exists, password-protected, at its final address |
+| 5 | Inner pages: shared pieces + Invitational | The Phase 4b pages in the builder, the Divi Library | The Library layout **New - Subtab page**, one subtab bar Component per tab, **New - CTA band**, the shared block recipes, then the six Invitational pages and the W-9 request form | Each page matches its prototype file |
+| 5b | Inner pages: About, Get Involved, Contact | The Phase 4b pages in the builder | The three About pages, the four Get Involved pages and Contact | Each page matches its prototype file |
+| 6 | Announcements | Nothing to build: coaches get tournament updates by email | | |
 | 7 | Automations | The header's announcement bar, the Home invitational card, buttons | The date conditions and variables from AUTOMATIONS.md | Each one switches at the right time (allowing for page caching) |
-| 8 | Launch | Pages list, Settings → Reading, Theme Builder, Menus | The swap described above, plus redirects with Safe Redirect Manager | Full click-through on desktop and phone |
-| 9 | Handoff | A guide file | **How to edit the site** for future officers: the yearly checklist, adding an announcement, swapping officer cards, adding a past test, the "never touch" list | An officer follows it without help |
+| 7b | Polish pass | Everything built so far | The fixes in [wp-steps/FIX-LATER.md](wp-steps/FIX-LATER.md) | Every page matches the prototype on desktop and phone |
+| 8 | Launch | Pages list, Settings → Reading, Theme Builder, Menus | The last changes to Home and the footer, then the swap described above, with redirects | Full click-through on desktop and phone |
+| 9 | Handoff | Users, and a Google Doc in the club's Drive | **How to edit the site** for future officers: the yearly checklist, updating the parking map and event lists, swapping officer cards, adding a past test, the "never touch" list | An officer follows it without help |
 
-The steps for the next phase are written once the previous checkpoint passes, because each phase depends on what the last one showed.
+Every phase is written ahead of time. A step marked 🛑 is adjusted when you reach it, based on what your screen shows.
 
 ---
 
 ## Prototype → Divi map
-Filled in as we build.
+The main blocks. The full list of recipes is in [wp-steps/phase-5.md](wp-steps/phase-5.md), "Block recipes"; every name is in [wp-steps/CONVENTIONS.md](wp-steps/CONVENTIONS.md).
 
 | Prototype block | Divi module | Preset / class | Notes |
 |---|---|---|---|
 | `.btn` variants | Button | New - Button Red / Outline / On Dark | |
-| `.btn-duo` | 2 Buttons in one column | class `so-btn-duo` | Divi wraps each button in its own div; CSS written to match (test the markup) |
+| `.btn-duo` | 2 Buttons in one column | class `so-btn-duo` | Divi wraps each button in its own div; the CSS matches that markup (checked on Home) |
 | `.faq` | Toggle | New - FAQ | |
 | `.card` | Blurb | New - Card | |
-| `.kv` | Text modules in columns | class `so-kv` | |
-| `.steps` | Blurbs with the number as the icon | class `so-steps` | |
+| `.kv` | One Text module per fact, in one column | class `so-kv` | |
+| `.steps` | One Text module per step, in one column | class `so-steps` | The CSS draws the numbered circles |
 | `.callout` | Text | class `so-callout` | |
-| `.doc-list` | Text (list of links) | class `so-doc-list` | Files in the Media Library are public by URL, so never upload the W-9 |
 | `.schedule` | Text | class `so-schedule` | |
 | `.table` | Text containing a table | class `so-table` | |
 | `.cta-band` | Section + Text + Buttons | class `so-cta-band` | |
 | `.stats` | Number Counter ×4 | class `so-stats` | |
 | Countdown | Countdown Timer | class `so-countdown` | Shows zeros when it ends; hide with a date condition |
-| Officer cards | Person or Blurb | New - Officer | |
-| Post list | Blog module | class `so-posts` | Hide Divi's "No Results Found" with CSS |
+| Officer cards | Person | New - Officer | Round photo; a white card on hover |

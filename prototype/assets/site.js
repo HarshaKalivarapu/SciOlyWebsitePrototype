@@ -187,9 +187,28 @@
         note: "Options for this page only: placeholder amounts and layout versions to compare.", opts: OPTS.page, reset: true }
     ].filter(function (p) { return p.opts && p.opts.length; });
 
+    var here = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+    var PAGE_NAMES = { index: "Home", about: "Who We Are", "about-team": "Our Team", "get-involved-sponsor": "Sponsor Us",
+      "invitational-event-day": "Event Day", "invitational-past-tests": "Past Tests & Results" };
+    function pageName(o) { return PAGE_NAMES[o.target.page.replace(/\.html$/, "")] || "other"; }
+    function otherPage(o) { return o.target && o.target.page && o.target.page.replace(/\.html$/, "") !== here; }
+    function head(o) {
+      var h = '<div class="dp-head"><span class="dp-label">' + o.label + "</span>";
+      if (o.global) h += '<span class="dp-tag" title="Changes every page">Global</span>';
+      else if (o.target && o.target.page) h += '<span class="dp-tag dp-tag--page" title="Only on this page">' + pageName(o) + "</span>";
+      if (o.info) h += '<button type="button" class="dp-info-btn" data-info="' + o.key + '" aria-expanded="false" aria-controls="dp-info-' + o.key + '" aria-label="About this option">i</button>';
+      h += "</div>";
+      if (o.info) {
+        h += '<div class="dp-info" id="dp-info-' + o.key + '" hidden><p>' + o.info + "</p>";
+        if (o.target) h += '<button type="button" class="dp-show" data-show="' + o.key + '">' +
+          (otherPage(o) ? "Go to it on the " + pageName(o) + " page" : "Show me on this page") + " →</button>";
+        h += "</div>";
+      }
+      return h;
+    }
     function control(o) {
       var cls = o.key === "palette" ? "dp-swatches" : o.key === "font" ? "dp-fonts" : "dp-seg";
-      return '<span class="dp-label">' + o.label + '</span><div class="' + cls + '">' +
+      return head(o) + '<div class="' + cls + '">' +
         o.choices.map(function (c) {
           var inner = c.label;
           if (o.key === "palette") inner = '<span class="chips"><i style="background:#BA0C2F"></i><i style="background:' + c.swatch + '"></i></span><span>' + c.label + "</span>";
@@ -223,9 +242,42 @@
         b.setAttribute("aria-pressed", String(root.getAttribute("data-" + b.getAttribute("data-opt")) === b.getAttribute("data-val")));
       });
     }
+    var ALL = [].concat(OPTS.design, OPTS.compare, OPTS.undecided, OPTS.page);
+    function findOpt(key) { return ALL.filter(function (o) { return o.key === key; })[0]; }
+    function closePanels() {
+      document.querySelectorAll(".proto-dock .design-panel").forEach(function (p) { p.hidden = true; });
+      document.querySelectorAll(".proto-dock [data-panel]").forEach(function (f) { f.setAttribute("aria-expanded", "false"); });
+    }
+    function openPanelFor(key) {
+      var panel = PANELS.filter(function (p) { return p.opts.some(function (o) { return o.key === key; }); })[0];
+      if (!panel) return;
+      document.querySelectorAll(".proto-dock .design-panel").forEach(function (p) { p.hidden = p.id !== panel.id; });
+      document.querySelectorAll(".proto-dock [data-panel]").forEach(function (f) { f.setAttribute("aria-expanded", String(f.getAttribute("data-panel") === panel.id)); });
+    }
+    // Scroll to the part of the page an option changes, and outline it for a moment.
+    function showTarget(o, arrived) {
+      if (!o || !o.target) return;
+      if (!arrived && otherPage(o)) { location.href = o.target.page + "#proto-show=" + o.key; return; }
+      // The first match that is showing (a list like "#bring, #parking" falls back when a section is switched off)
+      var el = [].filter.call(document.querySelectorAll(o.target.sel), function (x) { return x.getClientRects().length; })[0];
+      if (!el) return;
+      document.querySelectorAll(".reveal, .reveal-clip").forEach(function (r) { r.classList.add("is-in"); });
+      var y = el.getBoundingClientRect().top + window.scrollY - 150;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      el.classList.remove("proto-spot"); void el.offsetWidth; el.classList.add("proto-spot");
+      setTimeout(function () { el.classList.remove("proto-spot"); }, 2800);
+      if (window.innerWidth < 760) closePanels();
+    }
     function onClick(e) {
       var b = e.target.closest("button");
       if (!b) return;
+      if (b.hasAttribute("data-info")) {
+        var box = document.getElementById("dp-info-" + b.getAttribute("data-info"));
+        box.hidden = !box.hidden;
+        b.setAttribute("aria-expanded", String(!box.hidden));
+        return;
+      }
+      if (b.hasAttribute("data-show")) { showTarget(findOpt(b.getAttribute("data-show"))); return; }
       if (b.hasAttribute("data-panel")) {
         var id = b.getAttribute("data-panel");
         document.querySelectorAll(".proto-dock .design-panel").forEach(function (p) { p.hidden = p.id === id ? !p.hidden : true; });
@@ -249,6 +301,20 @@
     docks.left.addEventListener("click", onClick);
     docks.right.addEventListener("click", onClick);
     sync();
+    // Arriving from another page's "Go to it" button: #proto-show=<key>
+    var m = /^#proto-show=([\w-]+)$/.exec(location.hash);
+    if (m) {
+      history.replaceState(null, "", location.pathname + location.search);
+      var o = findOpt(m[1]);
+      setTimeout(function () {
+        showTarget(o, true);
+        if (window.innerWidth >= 760) {
+          openPanelFor(m[1]);
+          var box = document.getElementById("dp-info-" + m[1]);
+          if (box) { box.hidden = false; var ib = document.querySelector('[data-info="' + m[1] + '"]'); if (ib) ib.setAttribute("aria-expanded", "true"); }
+        }
+      }, 350);
+    }
   }
 
   /* ---------- Behaviors ---------- */

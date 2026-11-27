@@ -7,30 +7,29 @@ One file per phase, with every click written out. The overview, rules and reason
 | 0. Look around and test | [phase-0.md](phase-0.md) | ✅ done |
 | 1. Set up the new site's space | [phase-1.md](phase-1.md) | ✅ done |
 | 2. Colors, fonts, button styles | [phase-2.md](phase-2.md) | ✅ done (fixes collected in [FIX-LATER.md](FIX-LATER.md)) |
-| 3. Header and footer (starts by creating the 5 top-level pages) | [phase-3.md](phase-3.md) | ✅ done |
-| 4. Home page | [phase-4.md](phase-4.md) | ✅ done Nov 18 (differences from the prototype listed in [FIX-LATER.md](FIX-LATER.md)) |
-| 5. Inner pages: shared system + Invitational pages | [phase-5.md](phase-5.md) | draft: review together after Phase 4 |
-| 5b. Inner pages: About, Get Involved, Contact | [phase-5b.md](phase-5b.md) | draft: review together after Phase 4 |
-| 6. Announcements | [phase-6.md](phase-6.md) | draft: updated after the Phase 5 review |
-| 7. Automations | [phase-7.md](phase-7.md) | draft: updated after the Phase 5 review |
-| 7b. Polish pass: match the prototype exactly | [FIX-LATER.md](FIX-LATER.md) | list grows as we build; done before launch |
-| 8. Launch | [phase-8.md](phase-8.md) | draft: updated after the Phase 5 review |
-| 9. Handoff guide | [phase-9.md](phase-9.md) | draft: updated after the Phase 5 review |
+| 3. Header and footer (starts by creating the 5 top-level pages) | [phase-3.md](phase-3.md) | ✅ done (the footer's email link comes out in Phase 8, A0b) |
+| 4. Home page | [phase-4.md](phase-4.md) | ✅ done Nov 18 (differences from the final prototype: [FIX-LATER.md](FIX-LATER.md) and Phase 8, A0) |
+| 4b. Subpages, menus and deadline variables (do before Phase 5) | [phase-4b.md](phase-4b.md) | ready: written from the final prototype |
+| 5. Inner pages: shared system + Invitational pages | [phase-5.md](phase-5.md) | ready: written from the final prototype |
+| 5b. Inner pages: About, Get Involved, Contact | [phase-5b.md](phase-5b.md) | ready: written from the final prototype |
+| 6. Announcements | [phase-6.md](phase-6.md) | nothing to build (no announcements; coaches get updates by email) |
+| 7. Automations | [phase-7.md](phase-7.md) | ready: written from the final prototype |
+| 7b. Polish pass: match the prototype exactly | [FIX-LATER.md](FIX-LATER.md) | a running list; done before launch |
+| 8. Launch | [phase-8.md](phase-8.md) | ready: written from the final prototype |
+| 9. Handoff guide | [phase-9.md](phase-9.md) | ready: written from the final prototype |
 
-**Divi was updated to 5.19.0 around Nov 17, 2026** (from 5.13.1, which Phases 0–3 were written for). Phases 4 onward still say "5.13.1" in places. They'll be revised in the review after Phase 4. Expect small differences, e.g. "Global" Library items may now be called **Components** (Divi 5.15+), and variables can now sit inside sentences (5.18+).
+**The site runs Divi 5.19.0** (updated from 5.13.1 around Nov 17, 2026; Phases 0–3 were written for 5.13.1). Confirmed while building Home: "Global" Library items are **Components** (edit one with **Edit Component**); variables can sit inside sentences (5.18+); phone submenus can collapse (5.16+); a new page's starter section, row and column are **Block** (switch them to Flex where the layout needs it), while everything added with **+** is Flex.
 
 All names (variables, presets, classes, menus, Library items) are in [CONVENTIONS.md](CONVENTIONS.md). The CSS to paste is in [../wp-css/](../wp-css/).
 
-**The steps were written ahead of time.** Every step we couldn't confirm on your Divi version is marked 🛑 or "If your screen differs: 📸🛑". Stop there and send a screenshot, and I'll adjust the step before you go on. Expect a few per phase, most of them in Phases 2, 3 and 5.
+**The steps were written ahead of time.** Every step we couldn't confirm on your Divi version is marked 🛑 or "If your screen differs: 📸🛑". Stop there and send a screenshot, and I'll adjust the step before you go on. Expect a few per phase, most of them in Phases 5, 5b and 7.
 
-### Decided (Nov 16): every new page is password-protected
+### Every new page is password-protected
 WordPress's menu editor and Parent dropdown only list *published* pages, and a password-protected page counts as published. So every new page gets the New site password instead of being Private:
 - menus use real page items, which follow the pages when they move at launch;
 - officers can review everything with the password.
 
 Before launch, only page *titles* can show up anywhere (e.g. "Protected: Event Day" in the site's search). At launch, Phase 8 removes the passwords one page at a time. The test page stays Private.
-
-**For the review after Phase 4:** Phases 5 and 5b still say "build it with the [so-kv] block recipe in phase-5.md" instead of spelling out the steps. When we revise them, each page will get its steps written in place, or at least a clickable link that jumps straight to the recipe.
 
 ## How to use a phase file
 - Every step starts with **Where:**, meaning the exact admin screen or page you should be on.
@@ -57,38 +56,40 @@ Before launch, only page *titles* can show up anywhere (e.g. "Protected: Event D
 ## The page tree we're building
 Everything new lives under **New site** until launch. At launch, each top-level page moves out from under it, keeping its children.
 
+The top-level pages are made in [Phase 3](phase-3.md), the subpages in [Phase 4b](phase-4b.md). Page title, then the menu label where it differs, then the slug. Listed in menu order.
+
 ```
-New site            (published, password-protected; address /new/)
-├── Home
-├── Invitational    (= the Overview subtab)
-│   ├── Announcements
-│   ├── Past updates
-│   ├── Event Day
-│   ├── Events & Rules
-│   ├── Past Tests & Results
-│   ├── FAQ
-│   └── For School Treasurers
-├── About           (= Who We Are)
-│   ├── What We Do
-│   ├── Impact
-│   └── Our Team
-├── Get Involved    (= Join the Club)
-│   ├── Volunteer
-│   ├── Sponsor Us
-│   └── FAQ
-├── Contact
+New site                  (published, password-protected; address /new/)
+├── Home                  home
+├── Invitational          invitational   (menu: Overview)
+│   ├── Payment Details   treasurers
+│   ├── Events & Rules    events
+│   ├── Event Day         event-day
+│   ├── Past Tests & Results   past-tests
+│   └── Invitational FAQ  faq            (menu: FAQ)
+├── About                 about          (menu: Who We Are)
+│   ├── Our Impact        impact         (menu: Impact)
+│   └── Our Team          team
+├── Get Involved          get-involved   (menu: Join the Club)
+│   ├── Volunteer         volunteer
+│   ├── Sponsor Us        sponsor
+│   └── Get Involved FAQ  faq            (menu: FAQ)
+├── Contact               contact
 └── Test - new site (delete later)
 ```
-**Status:** every page here is published with **the same password as New site**. Only the test page is **Private**.
+**Status:** every page here is published with **the same password as New site**. Only the test page is **Private**. 15 pages, plus the test page.
 
-## Making a new page (used in Phase 3, Step 1)
+**Not part of the site:** Announcements and Past updates (coaches get updates by email) and What We Do (Our Impact covers it). Their prototype files are kept for reference only. If one of these pages exists on the real site, Phase 4b sets it to Draft.
+
+## Making a new page (used in Phase 3, Step 1 and Phase 4b, Step 2)
 **Pages → Add Page** opens the classic editor: an "Add title" box, a blue **Use The Divi Builder** button, and **Publish**, **Page Attributes** and **Divi Page Settings** boxes on the right.
 1. Type the title.
-2. **Page Attributes → Parent:** choose its parent from the page tree below (e.g. **Invitational** for Event Day).
-3. **Publish → Visibility: Edit** → **Private** → **OK**. The blue Publish button becomes **Update**: click it. The page is saved as Private ("Status: Privately Published").
-4. Then click **Use The Divi Builder**.
+2. **Page Attributes → Parent:** choose its parent from the page tree above (e.g. **Invitational** for Event Day).
+3. **Divi Page Settings → Page Layout:** **No Sidebar**.
+4. **Publish → Visibility: Edit** → **Password protected** → the New site password → **OK** → **Publish**.
+5. Check the **Permalink** line against the slug in the page tree; if it differs, **Edit** → type the slug → **OK** → **Update**.
 
-The order matters: set Private **before** opening the builder. That way the page is never public, not even for a second.
+The order matters: set the password **before** publishing. That way the page is never public, not even for a second.
 
 ## Getting around the Divi 5 builder
 

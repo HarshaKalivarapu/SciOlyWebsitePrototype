@@ -8,6 +8,7 @@
        - row .so-announce : announcement bar (Text module + Button .so-announce-link)
        - row .so-bar      : main bar, sticky (Menu module, Inline Centered Logo, arc badge,
                             dropdowns, shrink on scroll, phone menu; Button .so-bar-register)
+       - menu item .so-menu-home : the Home item of Main menu (new), shown in the phone menu only
      Footer section .so-footer: rows .so-footer-top (4 columns) and .so-footer-bottom.
    Fonts, sizes and button colors are set in Divi. This file only does what Divi can't:
    the badge, the shrink, the dropdown look, the phone menu, the menu colors (so hover and
@@ -46,7 +47,7 @@ body:has(.so-header) .so-bar.et_pb_sticky { --so-bar-h: 64px; --so-bs: .7; }
   body:has(.so-header) { --so-gutter: 16px; }
 }
 
-/* ---------- 1b. The header section: no gap between its rows (fix, Nov 17) ----------
+/* ---------- 1b. The header section: no gap between its rows ----------
    Divi 5 puts a 60px gap between rows in a section (its "section gutter"). */
 body:has(.so-header) .so-header { --vertical-gap: 0px; row-gap: 0; }
 
@@ -63,7 +64,7 @@ body:has(.so-header) .so-announce .et_pb_column > .et_pb_module { width: auto; m
    #page-container matches how Divi prints button styles, so these win without !important. */
 body:has(.so-header) #page-container .so-announce :is(a.so-announce-link, .so-announce-link a) {
   display: inline-flex; align-items: center; gap: 6px;
-  --flex-direction: row; flex-direction: row;   /* Divi 5 makes the button itself a column flexbox, which put the arrow under the text (fix, Nov 17) */
+  --flex-direction: row; flex-direction: row;   /* Divi 5 makes the button itself a column flexbox, which would put the arrow under the text */
   padding: 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .6); border-radius: 0;
   background: none; color: #fff; letter-spacing: 0; text-decoration: none; white-space: nowrap;
   font: 700 15px/1.45 var(--so-font-body);
@@ -98,13 +99,16 @@ body:has(.so-header) .so-bar .et_pb_menu_inner_container {
 @media (min-width: 981px) {
   body:has(.so-header) .so-bar :is(.et_pb_menu__wrap, .et_pb_menu__menu, .et-menu-nav) { align-items: stretch; }
   /* Divi 5 doesn't let the menu grow inside its box (flex: 0 1 auto), so the tabs sat
-     left. Let it fill the bar and center the tabs (fix, Nov 17). */
+     left. Let it fill the bar and center the tabs. */
   body:has(.so-header) .so-bar .et_pb_menu__wrap { flex: 1 1 auto; justify-content: center; }
 }
 body:has(.so-header) .so-bar .et-menu-nav > ul {
   gap: 62px; margin: 0; flex-wrap: nowrap; justify-content: center; align-items: stretch;
 }
 body:has(.so-header) .so-bar .et-menu-nav > ul > li { padding: 0; }
+/* The "Home" item (first in Main menu (new), menu item CSS Class so-menu-home) is for the
+   phone menu only, as in the prototype. The desktop bar never shows it: the logo is its home link. */
+body:has(.so-header) .so-bar .et-menu-nav > ul > li.so-menu-home { display: none; }
 body:has(.so-header) .so-bar .et-menu-nav > ul > li > a { padding: 0 2px; line-height: 1; opacity: 1; color: var(--so-ink); }
 body:has(.so-header) .so-bar .et-menu-nav > ul > li.menu-item-has-children > a { padding-right: 24px; }
 /* red underline: hover, keyboard focus, and the tab you're in */
@@ -135,11 +139,11 @@ body:has(.so-header) .so-bar .et-menu-nav > ul > li > .sub-menu {
 /* open away from the logo: left tabs open leftward, right tabs rightward */
 body:has(.so-header) .so-bar .et-menu-nav > ul > li:has(~ .et_pb_menu__logo-slot) > .sub-menu { left: auto; right: 0; }
 body:has(.so-header) .so-bar .et-menu-nav > ul > .et_pb_menu__logo-slot ~ li > .sub-menu { left: 0; right: auto; }
-@media (min-width: 981px) and (max-width: 1199px) {   /* narrow laptops: the leftmost tab opens rightward */
-  body:has(.so-header) .so-bar .et-menu-nav > ul > li:first-child > .sub-menu { left: 0; right: auto; }
+@media (min-width: 981px) and (max-width: 1199px) {   /* narrow laptops: the leftmost tab opens rightward (the first after the hidden Home item) */
+  body:has(.so-header) .so-bar .et-menu-nav > ul > li:is(:first-child, .so-menu-home + li) > .sub-menu { left: 0; right: auto; }
 }
 body:has(.so-header) .so-bar .et-menu-nav > ul > li:focus-within > .sub-menu { opacity: 1; visibility: visible; }
-body:has(.so-header) .so-bar .et-menu-nav .sub-menu li { display: block; width: 100%; padding: 0; line-height: 1.4; }   /* full width, so the divider and hover reach the edge (fix, Nov 17) */
+body:has(.so-header) .so-bar .et-menu-nav .sub-menu li { display: block; width: 100%; padding: 0; line-height: 1.4; }   /* full width, so the divider and hover reach the edge */
 body:has(.so-header) .so-bar .et-menu-nav .sub-menu li + li { border-top: 1px solid var(--so-line); }
 body:has(.so-header) .so-bar .et-menu-nav .sub-menu a {
   display: block; width: auto; box-sizing: border-box; padding: 12px 14px; border-radius: 4px; opacity: 1;
@@ -262,7 +266,7 @@ body:has(.so-header) .so-footer .so-footer-brand a:hover { text-decoration: none
 body:has(.so-header) .so-footer .so-footer-disc { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--so-white); }
 body:has(.so-header) .so-footer .so-footer-disc img { width: 50px; height: auto; }
 body:has(.so-header) .so-footer .so-footer-name { color: var(--so-white); font: 600 19px/1.25 var(--so-font-head); }
-/* mail and Instagram icons on any email/Instagram link in the footer */
+/* icons on footer links: Instagram (and the mail icon on an email link, if a menu has one) */
 body:has(.so-header) .so-footer a:is([href^="mailto:"], [href*="instagram.com"]) { display: inline-flex; flex-direction: row; gap: 10px; align-items: center; }
 body:has(.so-header) .so-footer a:is([href^="mailto:"], [href*="instagram.com"])::before {
   content: ""; flex: none; width: 1em; height: 1em; background: currentColor;

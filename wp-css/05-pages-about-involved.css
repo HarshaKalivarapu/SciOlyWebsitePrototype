@@ -1,14 +1,23 @@
 /* ----- wp-css/05-pages-about-involved.css START (Phase 5 part B: wp-steps/phase-5b.md) -----
-   Page-only styles for About (Who We Are), What We Do, Impact, Our Team,
-   Get Involved (Join the Club), Volunteer, Sponsor Us, Student FAQ and Contact.
-   Paste: Appearance > Custom CSS, inside the NEW SITE CSS markers, after
-   05-pages-invitational.css and before 06-posts.css. To update it later, replace
-   everything from this START line down to the matching END line.
+   Page-only styles for About (Who We Are), Our Impact, Our Team,
+   Get Involved (Join the Club), Volunteer, Sponsor Us, Get Involved FAQ and Contact.
+
+   How this file is split:
+     section 1 ......... helpers used on several of these pages
+     sections 2 to 4 ... ABOUT pages: Who We Are, Our Impact, Our Team (each page's
+                         tablet and phone rules sit inside its own section)
+     sections 5 to 9 ... GET INVOLVED pages and CONTACT: Join the Club, Volunteer,
+                         Sponsor Us, Get Involved FAQ, Contact
+     sections 10, 11 ... tablet and phone rules for sections 5 to 9
+
+   Paste: Appearance > Custom CSS, inside the NEW SITE CSS markers, last: after
+   05-pages-invitational.css, just above the NEW SITE CSS END line. To update it
+   later, replace everything from this START line down to the matching END line.
 
    Only what Divi settings can't do. Not repeated here: the shared blocks
    (05-blocks.css), so-split / so-btn-duo / so-text-link / so-stats suffixes
    (04-home.css), and the FAQ page layout so-fq-* (05-pages-invitational.css),
-   which the Student FAQ reuses. Plain boxes (backgrounds, borders, shadows,
+   which the Get Involved FAQ reuses. Plain boxes (backgrounds, borders, shadows,
    padding, fonts) are Divi settings, given in phase-5b.md.
 
    Fence: every selector starts with body:has(.so-header).
@@ -19,109 +28,165 @@
 
 /* ---------- 1. Helpers used on several of these pages ---------- */
 
-/* Small red caps label without the eyebrow line (Text module, or a span/p in HTML) */
-body:has(.so-header) .so-kicker,
-body:has(.so-header) .so-kicker p {
-  font: 700 13px/1.35 var(--so-font-body); letter-spacing: .12em; text-transform: uppercase;
-  color: var(--so-red); margin-bottom: 0;
-}
-
 /* Several arrow links side by side: Text "so-text-link so-link-row", links in one paragraph */
 body:has(.so-header) .so-link-row .et_pb_text_inner > p { display: flex; flex-direction: row; flex-wrap: wrap; gap: 14px 32px; margin: 0; padding: 0; }
 
 /* Centered eyebrow (class so-center on a Row whose text is centered) */
 body:has(.so-header) .so-center .so-eyebrow .et_pb_text_inner { justify-content: center; }
 
-/* Our own lists: no bullets, no Divi list padding */
-body:has(.so-header) :is(.so-vo-where, .so-sp-perks, .so-tm-past) { list-style: none; margin: 0; padding: 0; }
-
-/* In-page anchors land below the sticky header */
-body:has(.so-header) :is(#jn-join, #form, #vo-signup) { scroll-margin-top: 150px; }
+/* In-page anchors land below the sticky header: Join the Club's sections (the Get Involved FAQ
+   links to them), Volunteer's roles section, and the Contact form (Sponsor Us's Get in touch) */
+body:has(.so-header) :is(#jn-roles, #jn-time, #jn-join, #vo-roles, #form) { scroll-margin-top: 150px; }
 
 
-/* ---------- 2. Who We Are ---------- */
+/* =====================================================================
+   ABOUT PAGES (sections 2 to 4): Who We Are, Our Impact, Our Team
+   Built as in wp-steps/phase-5b.md, Steps 1 to 3.
+   ===================================================================== */
 
-/* Values: column "so-cards so-cards--4 so-ab-values", one Text module per value.
-   Numbers 01, 02 ... and the dark rule are drawn here, so they renumber themselves. */
-body:has(.so-header) .so-ab-values { counter-reset: so-ab-value; gap: 40px 32px; }
-body:has(.so-header) .so-ab-values > .et_pb_module { counter-increment: so-ab-value; padding-top: 22px; border-top: 2px solid var(--so-ink); }
-body:has(.so-header) .so-ab-values > .et_pb_module::before {
-  content: counter(so-ab-value, decimal-leading-zero); display: block; margin-bottom: 14px;
+/* ---------- 2. Who We Are (prototype about.html, prefix ab-) ---------- */
+
+/* Mission: a heading that only screen readers get (Heading module so-sr-only) */
+body:has(.so-header) .so-sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+/* Mission statement (Text so-ab-statement): font, size and color are Divi settings;
+   this only balances the line lengths */
+body:has(.so-header) .so-ab-statement p { text-wrap: balance; }
+
+/* Our story: Row "so-split so-ab-story", text column first, photo second, both top-aligned */
+body:has(.so-header) .et_pb_row.so-split.so-ab-story { align-items: start; }
+body:has(.so-header) .so-ab-story .so-prose p { font-size: 17.5px; }
+body:has(.so-header) .so-ab-story .so-framed { margin-top: 8px; }
+/* the two facts under the story (Group "so-kv so-kv--2 so-ab-facts") */
+body:has(.so-header) .so-ab-facts .et_pb_text_inner > :nth-child(2) { font-size: 17px; }
+
+/* What makes us different: Column "so-cards so-cards--2 so-ab-diff", one Text module
+   (an H3 + a paragraph) per point. The 01, 02 ... numbers and the dark rule are drawn
+   here, so they renumber themselves when a module is moved, added or deleted. */
+body:has(.so-header) .so-ab-diff { counter-reset: so-ab-diff; gap: 44px 56px; }
+body:has(.so-header) .so-ab-diff > .et_pb_module { counter-increment: so-ab-diff; padding-top: 22px; border-top: 2px solid var(--so-ink); }
+body:has(.so-header) .so-ab-diff > .et_pb_module::before {
+  content: counter(so-ab-diff, decimal-leading-zero); display: block; margin-bottom: 14px;
   font: 700 14px/1 var(--so-font-body); letter-spacing: .12em; color: var(--so-red);
 }
-body:has(.so-header) .so-ab-values h3 { font-size: 21px; margin-bottom: 8px; }
-body:has(.so-header) .so-ab-values p { color: var(--so-muted); margin: 0; }
+body:has(.so-header) .so-ab-diff h3 { margin: 0 0 10px; padding: 0; font-size: 24px; }
+body:has(.so-header) .so-ab-diff p { margin: 0; padding: 0; font-size: 17px; color: var(--so-muted); }
+body:has(.so-header) .so-ab-diff a { font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Values: Column "so-ab-values" (Vertical Gap 0), one Text module (an H3 + a paragraph)
+   per value, drawn as ruled rows: the value on the left, its sentence on the right */
+body:has(.so-header) .so-ab-values { border-top: 2px solid var(--so-ink); }
+body:has(.so-header) .so-ab-values > .et_pb_module { margin: 0; padding: 24px 0 26px; border-bottom: 1px solid var(--so-line); }
+body:has(.so-header) .so-ab-values .et_pb_text_inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; }
+body:has(.so-header) .so-ab-values h3 { margin: 0; padding: 0; font: 600 24px/1.3 var(--so-font-head); color: var(--so-ink); }
+body:has(.so-header) .so-ab-values p { max-width: 680px; margin: 0; padding: 0; font-size: 18px; color: var(--so-muted); }
+
+@media (max-width: 980px) {
+  body:has(.so-header) .et_pb_row.so-split.so-ab-story { gap: 44px; }
+  body:has(.so-header) .so-ab-story .so-framed { max-width: 620px; }
+}
+@media (max-width: 767px) {
+  body:has(.so-header) .so-kv.so-ab-facts { --so-kv-cols: 2; }   /* stays two across: both values are short */
+  body:has(.so-header) .so-ab-diff { row-gap: 36px; }
+  body:has(.so-header) .so-ab-diff p { font-size: 16.5px; }
+  body:has(.so-header) .so-ab-values > .et_pb_module { padding: 20px 0 22px; }
+  body:has(.so-header) .so-ab-values .et_pb_text_inner { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  body:has(.so-header) .so-ab-values h3 { font-size: 20px; }
+  body:has(.so-header) .so-ab-values p { font-size: 16.5px; }
+}
 
 
-/* ---------- 3. What We Do ---------- */
+/* ---------- 3. Our Impact (prototype about-impact.html, prefix im-) ---------- */
 
-/* Flipped rows (Row "so-split so-wd-flip"): photo right on desktop, frame mirrored.
-   The photo stays first in the row, so phones show it first. */
+/* The four program rows: Row "so-split so-im-row" (photo column first in every row).
+   The gaps between the rows are Divi Row margins; the title size is a Divi setting. */
+body:has(.so-header) .so-im-row h3 { margin-bottom: 14px; }
+/* Facts in rows 2 and 3 (Group "so-kv so-kv--2 so-im-kv") */
+body:has(.so-header) .so-im-kv .et_pb_text_inner > :nth-child(2) { font-size: 17px; }
+body:has(.so-header) .so-im-kv .so-placeholder-note { margin: 6px 0 0; }
+/* Flipped rows (Row "so-split so-im-row so-im-flip"): photo on the right on desktop,
+   frame mirrored. The photo stays first in the row, so tablets and phones show it on top. */
 @media (min-width: 981px) {
-  body:has(.so-header) .et_pb_row.so-wd-flip > .et_pb_column:first-child { order: 2; }
-  body:has(.so-header) .so-wd-flip .so-framed { margin: 0 22px 22px 0; }
-  body:has(.so-header) .so-wd-flip .so-framed::before { transform: translate(22px, 22px); }
+  body:has(.so-header) .et_pb_row.so-im-flip > .et_pb_column:first-child { order: 2; }
+  body:has(.so-header) .so-im-flip .so-framed { margin: 0 22px 22px 0; }
+  body:has(.so-header) .so-im-flip .so-framed::before { transform: translate(22px, 22px); }
 }
 
-/* "When" label above a step's title: a paragraph holding a span with class so-when, e.g. "January" */
-body:has(.so-header) .so-when {
-  display: block; margin-bottom: 8px;
-  font: 700 13px/1.35 var(--so-font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--so-red);
+/* By the numbers: Section "so-impact so-im-band" (New - Section Dark), the Home band as is */
+body:has(.so-header) .so-im-band .et_pb_row.so-section-head { padding-bottom: 44px; }
+/* A number still to come: Text module so-im-stat inside so-stats (a Number Counter can only
+   show digits). 1st paragraph = "[TBA]" in the counter's number style, 2nd = the label. */
+body:has(.so-header) .so-im-stat .et_pb_text_inner > * { margin: 0; padding: 0; }
+body:has(.so-header) .so-section-dark .so-im-stat .et_pb_text_inner > p:first-child {
+  font: 600 clamp(44px, 5vw, 60px)/1 var(--so-font-head); font-variant-numeric: tabular-nums;
+  color: var(--so-white) !important;   /* beats the 80% white that 02-base.css gives dark-section text */
+}
+body:has(.so-header) .so-im-stat .et_pb_text_inner > p:nth-child(2) { margin-top: 12px; font-size: 16px; line-height: 1.45; }
+body:has(.so-header) .so-im-stat .so-placeholder-note { display: table; margin: 8px 0 0; }
+
+/* In their words: Row "so-paths-cols so-im-quotes" (Home's Start here columns), per column
+   a Text so-quote-text (the quote) and a Text for who said it. "Quote mark first". */
+body:has(.so-header) .so-paths-cols.so-im-quotes > .et_pb_column { padding-bottom: 12px; }
+body:has(.so-header) .so-quote-text { margin-bottom: 22px; }
+body:has(.so-header) .so-quote-text .et_pb_text_inner::before {
+  content: "“"; display: block; height: 44px; margin-bottom: 6px;
+  font: 700 72px/1 var(--so-font-head); color: var(--so-red);
+}
+body:has(.so-header) .so-quote-text blockquote { margin: 0; padding: 0; border: 0; }
+body:has(.so-header) .so-quote-text p { margin: 0; padding: 0; font: 500 20px/1.55 var(--so-font-head); color: var(--so-ink); }
+/* who said it: pushed to the bottom, so the three line up */
+body:has(.so-header) .so-im-quotes .so-quote-text + .et_pb_module { margin-top: auto; padding-top: 18px; }
+
+/* Follow along on Instagram (Section so-im-insta): its padding, the column's row layout
+   (text left, button right, wrapping below when there's no room) and the fonts are Divi
+   settings. Only the phone rule further down is CSS: the button goes full width. */
+
+@media (max-width: 980px) {
+  body:has(.so-header) .et_pb_row.so-split.so-im-row { gap: 40px; }
+  body:has(.so-header) .so-im-row .so-framed { max-width: 620px; }
+}
+@media (max-width: 767px) {
+  body:has(.so-header) .so-quote-text p { font-size: 18px; }
+  body:has(.so-header) .so-quote-text .et_pb_text_inner::before { height: 36px; font-size: 60px; }
+  /* Instagram row: the button full width, under the text */
+  body:has(.so-header) .so-im-insta .et_pb_button_module_wrapper { flex: 1 1 100%; margin: 0; }
+  body:has(.so-header) #page-container .et_pb_section.so-im-insta .et_pb_button { width: 100%; justify-content: center; text-align: center; }
 }
 
 
-/* ---------- 4. Impact ---------- */
+/* ---------- 4. Our Team (prototype about-team.html, prefix tm-; look "Portraits") ---------- */
 
-/* Year-by-year table: Text "so-table so-im-table" */
-body:has(.so-header) .so-im-table .et_pb_text_inner { background: var(--so-white); }
-body:has(.so-header) .so-im-table table { min-width: 820px; }
-body:has(.so-header) .so-im-table tbody th {
-  background: var(--so-white); text-transform: none; letter-spacing: 0; white-space: nowrap;
-  font: 600 19px/1.2 var(--so-font-head); color: var(--so-ink);
+/* One Row per group (Core officers, Executive board, Faculty advisors). Its Column
+   "so-tm-grid" (+ so-tm-grid--core / so-tm-grid--adv) holds the group title, then the
+   Person modules. 5 per row on desktop, 3 on tablet, 2 on phone; the last row is centered. */
+body:has(.so-header) .so-tm-grid {
+  display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: stretch;
+  gap: 12px 24px;
 }
-body:has(.so-header) .so-im-table tbody th small { display: block; margin-top: 4px; font: 500 13px/1.3 var(--so-font-body); color: var(--so-muted); }
-body:has(.so-header) .so-im-table td { color: var(--so-ink); }
-body:has(.so-header) .so-im-table td:last-child { color: var(--so-muted); font-size: 15px; max-width: 260px; }
-body:has(.so-header) .so-im-table .so-im-tba { color: #9CA1A9; }
-body:has(.so-header) .so-im-table .so-im-next > * { background: #FDF4F6; }
-body:has(.so-header) .so-im-table .so-im-next th { box-shadow: inset 3px 0 0 var(--so-red); }
-body:has(.so-header) .so-im-tag {
-  display: inline-block; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
-  background: var(--so-red); color: #fff; font-size: 13px; font-weight: 600;
+body:has(.so-header) .so-tm-grid > .so-officer { flex: 0 0 calc((100% - 4 * 24px) / 5); width: auto; min-width: 0; margin: 0; }
+
+/* Group title: Text so-tm-group holding an H3. Small gray caps, a thin rule to its right. */
+body:has(.so-header) .so-tm-grid > .so-tm-group { flex: 0 0 100%; margin: 0 0 -2px; }
+body:has(.so-header) .so-tm-grid:not(.so-tm-grid--core) > .so-tm-group { margin-top: 48px; }
+body:has(.so-header) .so-tm-group h3 {
+  display: flex; flex-direction: row; align-items: center; gap: 18px; margin: 0; padding: 0;
+  font: 700 14px/1.3 var(--so-font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--so-muted);
 }
+body:has(.so-header) .so-tm-group h3::after { content: ""; flex: 1; height: 1px; background: var(--so-line); }
 
-/* Milestones and Join's "A typical year": narrower date column */
-body:has(.so-header) :is(.so-im-time, .so-jn-year) .so-schedule li { grid-template-columns: 120px 1fr; }
-
-/* Coach quote: Text so-im-quote (a blockquote + a caption paragraph) */
-body:has(.so-header) .so-im-quote .et_pb_text_inner::before {
-  content: "“"; display: block; height: 56px; font: 700 96px/1 var(--so-font-head); color: var(--so-red);
-}
-body:has(.so-header) .so-im-quote blockquote { margin: 0 0 24px; padding: 0; border: 0; }
-body:has(.so-header) .so-im-quote blockquote p { margin: 0; font: 500 30px/1.4 var(--so-font-head); color: var(--so-ink); }
-body:has(.so-header) .so-im-quote strong { color: var(--so-ink); }
-
-
-/* ---------- 5. Our Team ---------- */
-
-/* Officer card: Person module, preset "New - Officer" (adds so-officer).
-   Fonts come from the preset; this lays out the card. Grid: column "so-cards so-cards--4 so-tm-grid". */
-body:has(.so-header) .so-officer {
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 32px 24px 28px; border: 1px solid var(--so-line); border-radius: 8px;
-  background: linear-gradient(var(--so-surface) 0 88px, var(--so-white) 88px);
-  transition: transform .35s var(--so-ease), box-shadow .35s var(--so-ease), border-color .35s;
-}
-body:has(.so-header) .so-officer:hover {
-  transform: translateY(-4px); border-color: transparent;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 12px 32px -12px rgba(16, 24, 40, .22);
-}
-/* Photo circle; no photo uploaded = gray silhouette */
+/* Officer card: Person module, preset "New - Officer" (adds so-officer). The preset does the
+   fonts, the padding, the rounded corners and the hover card (white, shadow, 4px lift).
+   This lays out the card and draws the round portrait. */
+body:has(.so-header) .so-officer { display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* Portrait: the uploaded headshot, or a gray silhouette when there is none */
 body:has(.so-header) .so-officer .et_pb_team_member_image,
 body:has(.so-header) .so-officer:not(:has(.et_pb_team_member_image img))::before {
-  float: none; display: block; flex: none; width: 120px; height: 120px; max-width: none; margin: 0;
-  border-radius: 50%; overflow: hidden; border: 4px solid var(--so-white);
-  box-shadow: 0 0 0 1px var(--so-line), 0 6px 16px -8px rgba(16, 24, 40, .3);
+  float: none; display: block; flex: none; width: 124px; height: 124px; max-width: none; margin: 0;
+  border: 0; border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0 0 6px var(--so-white), 0 0 0 7px var(--so-line);
+  transition: box-shadow .3s;
 }
 body:has(.so-header) .so-officer .et_pb_team_member_image img { width: 100%; height: 100%; object-fit: cover; }
 body:has(.so-header) .so-officer .et_pb_team_member_image:not(:has(img)) { display: none; }
@@ -129,226 +194,459 @@ body:has(.so-header) .so-officer:not(:has(.et_pb_team_member_image img))::before
   content: "";
   background: #ECECED url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 112' fill='%23C8C9CA'%3E%3Ccircle cx='56' cy='45' r='21'/%3E%3Cpath d='M14 112c0-27 19-42 42-42s42 15 42 42z'/%3E%3C/svg%3E") center bottom / 100% no-repeat;
 }
-body:has(.so-header) .so-officer .et_pb_team_member_description { display: flex; flex-direction: column; align-items: inherit; width: 100%; margin: 0; padding: 0; }
-/* Role above the name, 2 lines reserved so names in a row line up */
+/* on hover the ring turns red */
+body:has(.so-header) .so-officer:hover .et_pb_team_member_image,
+body:has(.so-header) .so-officer:hover:not(:has(.et_pb_team_member_image img))::before {
+  box-shadow: 0 0 0 6px var(--so-white), 0 0 0 8px var(--so-red);
+}
+body:has(.so-header) .so-officer .et_pb_team_member_description { display: flex; flex-direction: column; align-items: center; width: 100%; margin: 0; padding: 0; }
+/* Role above the name. Two lines are reserved, so the names in a row line up;
+   a one-line role is centered in that space. */
 body:has(.so-header) .so-officer .et_pb_member_position {
-  order: -1; display: flex; flex-direction: row; align-items: flex-end; justify-content: center;
-  min-height: 2.7em; margin: 18px 0 8px; padding: 0; line-height: 1.35;
+  order: -1; display: flex; flex-direction: row; align-items: center; justify-content: center;
+  min-height: 2.7em; margin: 22px 0 8px; padding: 0; line-height: 1.35;
 }
+/* "Treasurer Liaison" (extra class so-officer--stack): one word per line, like the Exec roles beside it */
+body:has(.so-header) .so-officer--stack .et_pb_member_position { width: min-content; margin-inline: auto; }
+/* Faculty advisors: no two-line space needed */
+body:has(.so-header) .so-tm-grid--adv .so-officer .et_pb_member_position { min-height: 0; }
 body:has(.so-header) .so-officer .et_pb_module_header { margin: 0 0 4px; padding: 0; }
-/* Body: 1st paragraph "Major · Year", 2nd (optional) the bio, above a thin rule */
 body:has(.so-header) .so-officer .et_pb_team_member_description p:not(.et_pb_member_position) { margin: 0; padding: 0; }
-body:has(.so-header) .so-officer .et_pb_team_member_description p:not(.et_pb_member_position) + p {
-  width: 100%; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--so-line);
-}
 body:has(.so-header) .so-officer .et_pb_member_social_links:empty { display: none; }
 
-/* Committee cards: the last paragraph ("Led by ...") under a rule */
-body:has(.so-header) .so-tm-committees .et_pb_blurb_description p:last-child {
-  margin-top: auto; padding-top: 14px; border-top: 1px solid var(--so-line);
-  font-size: 14.5px; font-weight: 600; color: var(--so-ink);
+@media (max-width: 1100px) {
+  body:has(.so-header) .so-officer .et_pb_member_position { font-size: 12px; }
 }
-
-/* Past officers: role + name pairs in each Toggle */
-body:has(.so-header) .so-tm-past { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
-body:has(.so-header) .so-tm-past li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--so-line); color: var(--so-ink); font-weight: 600; }
-body:has(.so-header) .so-tm-past span { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--so-muted); }
-
-
-/* ---------- 6. Join the Club ---------- */
-
-body:has(.so-header) .so-jn-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--so-radius); }
-
-
-/* ---------- 7. Volunteer ---------- */
-
-/* The State panel's kicker in charcoal (Column "so-vo-tourney--state") */
-body:has(.so-header) .so-vo-tourney--state :is(.so-kicker, .so-kicker p) { color: var(--so-second); }
-
-/* Facts list in each panel: Text so-vo-facts holding a dl */
-body:has(.so-header) .so-vo-facts dl { margin: 0; border-top: 1px solid var(--so-line); }
-body:has(.so-header) .so-vo-facts dl > div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--so-line); }
-body:has(.so-header) .so-vo-facts dt { padding-top: 3px; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--so-muted); }
-body:has(.so-header) .so-vo-facts dd { margin: 0; font-weight: 600; color: var(--so-ink); }
-
-/* Role cards: time line with a clock, tournament chips */
-body:has(.so-header) .so-vo-role .so-vo-time {
-  display: flex; flex-direction: row; gap: 10px; align-items: flex-start; margin: 0 0 16px; padding-top: 16px;
-  border-top: 1px solid var(--so-line); color: var(--so-ink); font-size: 15.5px; font-weight: 600;
-}
-body:has(.so-header) .so-vo-time::before {
-  content: ""; flex: none; width: 18px; height: 18px; margin-top: 3px; background: var(--so-red);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-body:has(.so-header) .so-vo-where { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
-body:has(.so-header) :is(.so-vo-where li, .so-vo-tag) {
-  display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--so-red-tint); color: var(--so-red-dark);
-  font: 700 12px/1.3 var(--so-font-body); letter-spacing: .06em; text-transform: uppercase;
-}
-body:has(.so-header) :is(.so-vo-where li + li, .so-vo-tag--state) { background: #EAEAEB; color: var(--so-second); }
-/* "Not sure which role?" card: dashed outline, no fill */
-body:has(.so-header) .et_pb_blurb.so-vo-any { background: transparent; border-style: dashed; border-top: 3px solid var(--so-line); }
-
-/* Key dates */
-body:has(.so-header) .so-vo-dates .so-schedule li { grid-template-columns: 170px 1fr; }
-body:has(.so-header) .so-vo-dates .so-schedule li > :first-child { color: var(--so-muted); font-weight: 600; }
-body:has(.so-header) .so-vo-dates .so-schedule li.so-vo-day > :first-child { color: var(--so-red); font-weight: 700; }
-body:has(.so-header) .so-vo-dates .so-schedule strong { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-body:has(.so-header) .so-vo-dates .so-schedule .so-vo-day strong { font-size: 18px; }
-
-
-/* ---------- 8. Sponsor Us ---------- */
-
-/* Budget bars: Bar Counters inside the Column so-sp-bars (the white box is Column settings) */
-body:has(.so-header) .so-sp-bars .et_pb_counters li { margin-bottom: 22px; }
-body:has(.so-header) .so-sp-bars .et_pb_counters li:last-child { margin-bottom: 0; }
-body:has(.so-header) .so-sp-bars .et_pb_counter_title { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 600; color: var(--so-ink); }
-body:has(.so-header) .so-sp-bars .et_pb_counter_container { height: 10px; padding: 0; border-radius: 999px; overflow: hidden; background: var(--so-surface); }
-body:has(.so-header) .so-sp-bars .et_pb_counter_amount { height: 100%; padding: 0; border-radius: 999px; background: var(--so-red); }
-body:has(.so-header) .so-sp-bars li:nth-child(even) .et_pb_counter_amount { background: var(--so-second); }
-body:has(.so-header) .so-sp-bars .et_pb_counter_amount_number { display: none; }
-
-/* Bold words in the notices stay dark */
-body:has(.so-header) :is(.so-sp-draft, .so-sp-inkind) strong { color: var(--so-ink); }
-
-/* Tier cards: Blurbs "New - Card" + so-sp-tier; title = tier name in red caps */
-body:has(.so-header) .et_pb_blurb.so-sp-tier { position: relative; padding-top: 34px; }
-body:has(.so-header) .et_pb_blurb.so-sp-tier--mid { border-top-width: 5px; box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 12px 32px -12px rgba(16, 24, 40, .22); }
-body:has(.so-header) .so-sp-tier .et_pb_module_header {
-  margin-bottom: 10px; font: 700 13.5px/1.35 var(--so-font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--so-red);
-}
-body:has(.so-header) .so-sp-flag {
-  position: absolute; top: 16px; right: 16px; padding: 3px 10px; border-radius: 999px; background: var(--so-surface);
-  color: var(--so-muted); font: 700 11.5px/1.4 var(--so-font-body); letter-spacing: .1em; text-transform: uppercase;
-}
-body:has(.so-header) .so-sp-tier .so-sp-amt {
-  margin: 0 0 22px; padding-bottom: 20px; border-bottom: 1px solid var(--so-line);
-  font: 600 36px/1.1 var(--so-font-head); color: var(--so-ink);
-}
-body:has(.so-header) .so-sp-perks { display: grid; gap: 12px; }
-body:has(.so-header) .so-sp-perks li { position: relative; padding-left: 28px; color: var(--so-muted); line-height: 1.45; }
-body:has(.so-header) .so-sp-perks li::before {
-  content: ""; position: absolute; left: 2px; top: .45em; width: 12px; height: 7px;
-  border-left: 2px solid var(--so-red); border-bottom: 2px solid var(--so-red); transform: rotate(-45deg);
-}
-
-/* Logo wall: Column so-sp-wall, one Blurb so-sp-logo per sponsor; centered, wrapping */
-body:has(.so-header) .so-sp-wall { display: flex; flex-direction: row; flex-flow: row wrap; justify-content: center; gap: 20px; }
-body:has(.so-header) .so-sp-wall > .so-sp-logo { flex: 0 1 calc((100% - 60px) / 4); margin: 0; text-align: center; }
-body:has(.so-header) .so-sp-wall > .so-sp-logo:only-child { flex-basis: min(100%, 400px); }
-body:has(.so-header) .so-sp-logo .et_pb_main_blurb_image {
-  display: flex; flex-direction: row; align-items: center; justify-content: center; width: 100%; aspect-ratio: 3 / 2; margin: 0 0 10px; padding: 18px 22px;
-  background: var(--so-white); border: 1px solid var(--so-line); border-radius: var(--so-radius); transition: border-color .2s, box-shadow .2s;
-}
-body:has(.so-header) .so-sp-logo .et_pb_main_blurb_image img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
-body:has(.so-header) .so-sp-logo:hover .et_pb_main_blurb_image { border-color: #C9CED6; box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 12px 32px -12px rgba(16, 24, 40, .22); }
-body:has(.so-header) .so-sp-logo .et_pb_module_header { font-size: 15px; font-weight: 600; color: var(--so-muted); }
-
-/* "Become our first sponsor": three dashed boxes, the middle one "Your logo here" */
-body:has(.so-header) .so-sp-ghosts { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 16px; }
-body:has(.so-header) .so-sp-ghosts span { width: 120px; aspect-ratio: 3 / 2; border: 2px dashed #C9CED6; border-radius: var(--so-radius); }
-body:has(.so-header) .so-sp-ghosts span:nth-child(2) {
-  width: 180px; display: grid; place-items: center; border-color: var(--so-red); background: var(--so-white); color: var(--so-red);
-  font: 700 12.5px/1 var(--so-font-body); letter-spacing: .12em; text-transform: uppercase;
-}
-
-
-/* ---------- 9. Contact ---------- */
-
-/* Contact cards: "New - Card" with a plain top border and rounder corners */
-body:has(.so-header) .et_pb_blurb.so-ct-card { border-top: 1px solid var(--so-line); border-radius: 8px; }
-body:has(.so-header) .so-ct-card a { overflow-wrap: anywhere; }
-
-/* "Who to contact for what": five Rows so-ct-guide drawn as one white box with lines between */
-body:has(.so-header) .so-ct-guide {
-  position: relative; margin-top: 0; margin-bottom: 0; padding: 26px 36px; background: var(--so-white);
-  border: 1px solid var(--so-line); border-top: 0; border-bottom: 0;
-}
-body:has(.so-header) :not(.so-ct-guide) + .so-ct-guide { border-top: 1px solid var(--so-line); border-radius: 8px 8px 0 0; }
-body:has(.so-header) .so-ct-guide:not(:has(+ .so-ct-guide)) { border-bottom: 1px solid var(--so-line); border-radius: 0 0 8px 8px; }
-body:has(.so-header) .so-ct-guide + .so-ct-guide::before { content: ""; position: absolute; top: 0; left: 36px; right: 36px; border-top: 1px solid var(--so-line); }
-body:has(.so-header) .so-ct-guide .so-link-row .et_pb_text_inner > p { flex-direction: column; align-items: flex-start; gap: 8px; }
-/* Audience name with a 44px icon disc (Blurb so-ct-who, icon left) */
-body:has(.so-header) .so-ct-who .et-pb-icon-circle { padding: 12px; }
-body:has(.so-header) .so-ct-who .et_pb_main_blurb_image { margin-bottom: 0; }
-body:has(.so-header) .so-ct-who .et_pb_module_header { margin: 0; padding: 0; }
-
-/* "Who replies" list (Text so-ct-route) */
-body:has(.so-header) .so-ct-route__head { margin: 30px 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--so-ink); }
-body:has(.so-header) .so-ct-route dl { margin: 0; border-top: 2px solid var(--so-ink); }
-body:has(.so-header) .so-ct-route dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--so-line); }
-body:has(.so-header) .so-ct-route dt { font-weight: 600; color: var(--so-ink); }
-body:has(.so-header) .so-ct-route dd { margin: 0; color: var(--so-muted); }
-body:has(.so-header) .so-ct-route dd::before { content: "→ "; color: var(--so-red); }
-
-/* Google Form embed (Code so-ct-embed; its border, corners and shadow are Divi settings) */
-body:has(.so-header) .so-ct-embed { overflow: hidden; }
-body:has(.so-header) .so-ct-embed iframe { display: block; width: 100%; height: 1250px; border: 0; }
-body:has(.so-header) .so-ct-embed__empty { padding: 32px; border-top: 8px solid var(--so-red); }
-body:has(.so-header) .so-ct-embed__empty p { color: var(--so-muted); }
-body:has(.so-header) .so-ct-embed__empty p:last-child { margin-bottom: 0; }
-body:has(.so-header) .so-ct-embed__empty strong { display: block; margin-bottom: 4px; font-size: 19px; color: var(--so-ink); }
-
-
-/* ---------- 10. Tablet (980px and narrower) ---------- */
 @media (max-width: 980px) {
-  body:has(.so-header) .so-officer { padding-inline: 18px; }
-  body:has(.so-header) .so-sp-wall > .so-sp-logo { flex-basis: calc((100% - 40px) / 3); }
-  body:has(.so-header) .so-ct-guide { padding: 24px 28px; }
-  body:has(.so-header) .so-ct-guide + .so-ct-guide::before { left: 28px; right: 28px; }
-  body:has(.so-header) .so-ct-guide > .et_pb_column:not(:first-child) { padding-left: 60px; }
-  body:has(.so-header) .so-ct-guide .so-link-row .et_pb_text_inner > p { flex-direction: row; gap: 8px 24px; }
+  body:has(.so-header) .so-tm-grid > .so-officer { flex-basis: calc((100% - 2 * 24px) / 3); }
+  body:has(.so-header) .so-officer .et_pb_team_member_image,
+  body:has(.so-header) .so-officer:not(:has(.et_pb_team_member_image img))::before { width: 112px; height: 112px; }
+}
+/* Tablet: the 4 core officers sit 2 + 2, at the same card width as the Executive rows
+   (1px side margins are just enough to stop a third card fitting on the line) */
+@media (min-width: 768px) and (max-width: 980px) {
+  body:has(.so-header) .so-tm-grid--core > .so-officer { margin-inline: 1px; }
+}
+@media (max-width: 767px) {
+  body:has(.so-header) .so-tm-grid { gap: 4px 14px; }
+  body:has(.so-header) .so-tm-grid > .so-officer { flex-basis: calc((100% - 14px) / 2); }
+  body:has(.so-header) .so-tm-grid:not(.so-tm-grid--core) > .so-tm-group { margin-top: 32px; }
+  body:has(.so-header) .so-tm-group h3 { gap: 14px; font-size: 13px; }
+  body:has(.so-header) .so-officer .et_pb_team_member_image,
+  body:has(.so-header) .so-officer:not(:has(.et_pb_team_member_image img))::before {
+    width: 104px; height: 104px; box-shadow: 0 0 0 5px var(--so-white), 0 0 0 6px var(--so-line);
+  }
+  body:has(.so-header) .so-officer .et_pb_member_position { margin-top: 16px; font-size: 11.5px; }
+  body:has(.so-header) .so-officer--stack .et_pb_member_position { width: auto; margin-inline: 0; }
 }
 
 
-/* ---------- 11. Phone (767px and narrower) ---------- */
-@media (max-width: 767px) {
-  body:has(.so-header) .so-ab-values { row-gap: 28px; }
-  body:has(.so-header) :is(.so-im-time, .so-jn-year, .so-vo-dates) .so-schedule li { grid-template-columns: 1fr; }
-  body:has(.so-header) .so-im-quote .et_pb_text_inner::before { font-size: 76px; height: 46px; }
-  body:has(.so-header) .so-im-quote blockquote p { font-size: 22px; }
+/* =====================================================================
+   GET INVOLVED AND CONTACT (sections 5 to 11): Join the Club, Volunteer, Sponsor Us,
+   Get Involved FAQ, Contact. Built as in wp-steps/phase-5b.md, Steps 4 to 8.
+   ===================================================================== */
 
-  /* Impact table: one stacked block per year, no sideways scrolling */
-  body:has(.so-header) .so-im-table .et_pb_text_inner { overflow: visible; }
-  body:has(.so-header) .so-im-table table { min-width: 0; }
-  body:has(.so-header) .so-im-table thead { display: none; }
-  body:has(.so-header) .so-im-table tr { display: block; padding: 16px 18px 12px; border-bottom: 1px solid var(--so-line); }
-  body:has(.so-header) .so-im-table tr:last-child { border-bottom: 0; }
-  body:has(.so-header) .so-im-table tr > * { display: flex; flex-direction: row; gap: 12px; max-width: none; padding: 4px 0; border: 0; background: none; box-shadow: none; }
-  body:has(.so-header) .so-im-table tbody th { align-items: baseline; gap: 10px; padding-bottom: 8px; }
-  body:has(.so-header) .so-im-table tbody th small { margin: 0; }
-  body:has(.so-header) .so-im-table td::before {
-    content: attr(data-label); flex: none; width: 104px; padding-top: 2px;
-    font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--so-muted);
+
+/* ---------- 5. Join the Club (prototype get-involved.html, prefix jn-) ----------
+   Built as in wp-steps/phase-5b.md, Step 4. The jump targets (#jn-roles, #jn-time, #jn-join) are in section 1. */
+
+/* Club roles: Row "so-paths-cols so-paths-cols--2 so-jn-roles" (open columns, 2 across).
+   14px between the two paragraphs of each role. */
+body:has(.so-header) .so-jn-roles .et_pb_text_inner > p { margin: 0; padding-bottom: 14px; }
+body:has(.so-header) .so-jn-roles .et_pb_text_inner > p:last-child { padding-bottom: 0; }
+
+/* The year (and Volunteer's day): a vertical timeline. Text "so-jn-timeline" or "so-vo-timeline"
+   holding a list; each item = a span (when), then a span with a strong (the title) and the sentence.
+   A gray line runs down the left, with a red circle at each item. Volunteer's changes are in section 6. */
+body:has(.so-header) :is(.so-jn-timeline, .so-vo-timeline) ol { position: relative; list-style: none; margin: 0; padding: 0; }
+body:has(.so-header) :is(.so-jn-timeline, .so-vo-timeline) ol::before {
+  content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--so-line);
+}
+body:has(.so-header) :is(.so-jn-timeline, .so-vo-timeline) li { position: relative; margin: 0; padding: 0 0 36px 44px; }
+body:has(.so-header) :is(.so-jn-timeline, .so-vo-timeline) li:last-child { padding-bottom: 0; }
+body:has(.so-header) :is(.so-jn-timeline, .so-vo-timeline) li::before {
+  content: ""; position: absolute; left: 0; top: 5px; width: 16px; height: 16px; box-sizing: border-box;
+  border: 3px solid var(--so-red); border-radius: 50%; background: var(--so-white);
+}
+body:has(.so-header) :is(.so-jn-timeline, .so-vo-timeline) li > span:first-child {
+  display: block; margin-bottom: 6px;
+  font: 700 13px/1.6 var(--so-font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--so-red);
+}
+body:has(.so-header) :is(.so-jn-timeline, .so-vo-timeline) li > span:last-child { display: block; color: var(--so-muted); }
+body:has(.so-header) :is(.so-jn-timeline, .so-vo-timeline) li > span:last-child strong {
+  display: block; margin-bottom: 6px; font: 600 21px/1.3 var(--so-font-head); color: var(--so-ink);
+}
+body:has(.so-header) .so-jn-timeline li > span:last-child { max-width: 620px; }
+
+/* Time commitment: Column "so-jn-facts", one Text module per fact (1st paragraph = the number,
+   2nd = what it counts), three in one row, each with a red line on its left */
+body:has(.so-header) .so-jn-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+body:has(.so-header) .so-jn-facts > .et_pb_module { width: auto; margin: 0; padding: 0 0 0 22px; border-left: 3px solid var(--so-red); }
+body:has(.so-header) .so-jn-facts .et_pb_text_inner > * { margin: 0; padding: 0; }
+body:has(.so-header) .so-jn-facts .et_pb_text_inner > :first-child {
+  padding-bottom: 6px; font: 600 clamp(34px, 3.4vw, 42px)/1.05 var(--so-font-head);
+  font-variant-numeric: tabular-nums; color: var(--so-ink);
+}
+body:has(.so-header) .so-jn-facts .et_pb_text_inner > :nth-child(2) { max-width: 340px; font-size: 17px; line-height: 1.45; color: var(--so-muted); }
+
+/* Take on more as you go: Column "so-jn-ladder", one Text module (an H3 + a paragraph) per card.
+   The card boxes (background, borders, padding) and the text sizes and colors are Divi settings.
+   This lays out the three cards and draws the red arrow between each two (pointing down on
+   tablets and phones, where the cards stack). */
+body:has(.so-header) .so-jn-ladder {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px;
+  width: 100%; max-width: 1120px; margin-inline: auto;
+}
+body:has(.so-header) .so-jn-ladder > .et_pb_module { position: relative; overflow: visible; width: auto; margin: 0; }
+body:has(.so-header) .so-jn-ladder h3 { margin: 0 0 12px; padding: 0; }
+body:has(.so-header) .so-jn-ladder p { margin: 0; padding: 0; }
+body:has(.so-header) .so-jn-ladder > .et_pb_module:not(:last-child)::after {
+  content: "→"; position: absolute; top: 50%; right: -46px; transform: translateY(-50%);
+  font: 500 30px/1 var(--so-font-body); color: var(--so-red);
+}
+
+/* The officer board: the right column holds two Groups "so-jn-exec" (Core officers, Executive board),
+   one Text module per role (1st paragraph = the role, 2nd = what it does): two across, a thin rule under each */
+body:has(.so-header) .so-jn-exec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 0; }
+body:has(.so-header) .so-jn-exec > .et_pb_module { width: auto; margin: 0; padding: 16px 0 18px; border-bottom: 1px solid var(--so-line); }
+body:has(.so-header) .so-jn-exec .et_pb_text_inner > * { margin: 0; padding: 0; }
+body:has(.so-header) .so-jn-exec .et_pb_text_inner > :first-child { font-size: 17px; font-weight: 700; line-height: 1.35; color: var(--so-ink); }
+body:has(.so-header) .so-jn-exec .et_pb_text_inner > :nth-child(2) { margin-top: 4px; font-size: 15.5px; color: var(--so-muted); }
+
+/* How to join: the link in the steps (Column "so-steps so-jn-steps") is dark, with a red underline */
+body:has(.so-header) .so-jn-steps p a { color: var(--so-ink); text-decoration-color: color-mix(in srgb, var(--so-red) 55%, transparent); }
+
+/* The note under the steps: Text "so-callout so-jn-flag", one paragraph that starts with a bold phrase.
+   The shared callout makes its whole first paragraph bold; here only the phrase is. */
+body:has(.so-header) .so-jn-flag .et_pb_text_inner > p:first-child { padding-bottom: 0; font-weight: 400; color: var(--so-muted); }
+body:has(.so-header) .so-jn-flag strong { color: var(--so-ink); }
+
+
+/* ---------- 6. Volunteer (prototype get-involved-volunteer.html, prefix vo-) ----------
+   Built as in wp-steps/phase-5b.md, Step 5. The jump target #vo-roles is in section 1. */
+
+/* Opening: the bold first sentence of the second paragraph (Text "so-vo-more", preset
+   New - Body Text in gray) stays dark */
+body:has(.so-header) .so-vo-more strong { font-weight: 600; color: var(--so-ink); }
+
+/* When and Where (Column "so-key-dates so-vo-facts"): the shared key dates with red side lines,
+   stacked, with slightly larger values */
+body:has(.so-header) .so-key-dates.so-vo-facts { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+body:has(.so-header) .so-vo-facts .et_pb_text_inner > :nth-child(n+2) { font-size: clamp(22px, 2.2vw, 27px); line-height: 1.3; }
+
+/* What to expect: the heading row (Row "so-section-head so-vo-expect-head") runs a little wider */
+body:has(.so-header) .so-section-head.so-vo-expect-head .et_pb_module { max-width: 760px; }
+
+/* The photo beside the day (Image "so-framed so-vo-photo"): a taller crop */
+body:has(.so-header) .so-vo-photo img { aspect-ratio: 4 / 5; }
+
+/* The day (Text "so-vo-timeline"): the timeline from section 5, a little tighter, with
+   gray-filled circles on the gray band */
+body:has(.so-header) .so-vo-timeline li { padding-bottom: 30px; }
+body:has(.so-header) .so-vo-timeline li::before { background: var(--so-surface); }
+
+/* The perks line (Text "so-vo-perks") and the shifts line (Text "so-vo-shifts"):
+   1st paragraph = the label, then a bulleted list of the items, split by small red dots.
+   The 2px dark line above each is a Row border (a Divi setting). */
+body:has(.so-header) :is(.so-vo-perks, .so-vo-shifts) .et_pb_text_inner > p:first-child {
+  margin: 0; padding: 0;
+  font: 700 13px/1.6 var(--so-font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--so-muted);
+}
+body:has(.so-header) :is(.so-vo-perks, .so-vo-shifts) ul {
+  display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px 30px; list-style: none; margin: 0; padding: 0;
+}
+body:has(.so-header) :is(.so-vo-perks, .so-vo-shifts) li { position: relative; margin: 0; padding: 0; font: 600 19px/1.4 var(--so-font-head); color: var(--so-ink); }
+body:has(.so-header) :is(.so-vo-perks, .so-vo-shifts) li + li::before {
+  content: ""; position: absolute; left: -17px; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--so-red);
+}
+/* Shifts: the label on the left, the shifts on the right */
+body:has(.so-header) .so-vo-shifts .et_pb_text_inner { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: baseline; }
+/* Perks: centered, the label above and the perks larger below */
+body:has(.so-header) .so-vo-perks .et_pb_text_inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; text-align: center; }
+body:has(.so-header) .so-vo-perks ul { justify-content: center; gap: 8px 40px; }
+body:has(.so-header) .so-vo-perks li { font-size: 23px; }
+body:has(.so-header) .so-vo-perks li + li::before { left: -22px; }
+
+/* Volunteer roles: Row "so-paths-cols so-vo-roles" (3 open columns) and the two questions under them,
+   Row "so-paths-cols so-paths-cols--2 so-vo-asks". The questions row's top rule is the line under the roles.
+   Here: dark 1px lines between the columns, more room below them, and a 2px dark line under the questions. */
+body:has(.so-header) .so-paths-cols:is(.so-vo-roles, .so-vo-asks) > .et_pb_column { padding-bottom: 36px; }
+body:has(.so-header) .so-paths-cols:is(.so-vo-roles, .so-vo-asks) > .et_pb_column + .et_pb_column { border-left-color: var(--so-ink); }
+body:has(.so-header) .et_pb_row.so-paths-cols.so-vo-asks { border-bottom: 2px solid var(--so-ink); }
+body:has(.so-header) .so-vo-asks h3 { margin-bottom: 6px; }
+
+/* The Runner's tasks (Text "so-vo-tasks", a bulleted list): red dots, smaller gray text, dark bold words */
+body:has(.so-header) .so-vo-tasks ul { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+body:has(.so-header) .so-vo-tasks li { position: relative; margin: 0; padding: 0 0 0 18px; font-size: 15.5px; line-height: 1.5; color: var(--so-muted); }
+body:has(.so-header) .so-vo-tasks li::before {
+  content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--so-red);
+}
+body:has(.so-header) .so-vo-tasks strong { color: var(--so-ink); }
+
+/* Other volunteer opportunities: Column "so-cards so-cards--2 so-vo-other", two Blurbs (New - Card).
+   Narrower than the page; the first line of each card's body is the date. The charcoal top edge
+   and the smaller padding are Divi settings on each Blurb. */
+body:has(.so-header) .so-vo-other { max-width: 980px; }
+body:has(.so-header) .so-vo-other .et_pb_module_header { margin-bottom: 4px; padding-bottom: 0; }
+body:has(.so-header) .so-vo-other .et_pb_blurb_description > p:first-child {
+  margin: 0; padding: 0 0 12px; font: 600 17px/1.4 var(--so-font-head); color: var(--so-ink);
+}
+
+
+/* ---------- 7. Sponsor Us (prototype get-involved-sponsor.html, prefix sp-) ----------
+   Built as in wp-steps/phase-5b.md, Step 6. Not repeated here: the Opening's centering
+   (so-intro-center, 05-blocks.css), the open columns of the levels (so-paths-cols, 04-home.css)
+   and the ruled list in Where funds go, which reuses Event Day's so-ed-list
+   (05-pages-invitational.css). The boxes, fonts and spacing of the sponsor Blurbs are Divi settings. */
+
+/* Why sponsor: Column "so-sp-reasons", one Text module (an H3 + a paragraph) per reason,
+   3 across. The large red 01, 02, 03 and the dark rule under them are drawn here, so they
+   renumber themselves when a module is moved, added or deleted. */
+body:has(.so-header) .so-sp-reasons {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; counter-reset: so-sp-r;
+}
+body:has(.so-header) .so-sp-reasons > .et_pb_module { counter-increment: so-sp-r; width: auto; margin: 0; }
+body:has(.so-header) .so-sp-reasons > .et_pb_module::before {
+  content: counter(so-sp-r, decimal-leading-zero); display: block; margin-bottom: 18px; padding-bottom: 18px;
+  border-bottom: 2px solid var(--so-ink);
+  font: 600 clamp(40px, 4.4vw, 54px)/1 var(--so-font-head); color: var(--so-red);
+}
+body:has(.so-header) .so-sp-reasons h3 { margin: 0 0 10px; padding: 0; font-size: 22px; }
+body:has(.so-header) .so-sp-reasons p { margin: 0; padding: 0; color: var(--so-muted); }
+
+/* Sponsorship levels: Row so-paths-cols (Home's open columns), one Text module "so-sp-tier"
+   per column, typed in this order: an H3 (the level), a paragraph (the amount), a paragraph
+   (the "Includes" line), then a bulleted list (the benefits). */
+body:has(.so-header) .so-sp-tier .et_pb_text_inner > * { margin: 0; padding: 0; }
+body:has(.so-header) .so-sp-tier .et_pb_text_inner > h3 { margin-bottom: 6px; font-size: 24px; }
+body:has(.so-header) .so-sp-tier .et_pb_text_inner > p:first-of-type {
+  margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--so-line);
+  font: 600 34px/1.1 var(--so-font-head); font-variant-numeric: tabular-nums; color: var(--so-red);
+}
+body:has(.so-header) .so-sp-tier .et_pb_text_inner > p:nth-of-type(2) {
+  margin-bottom: 12px; font: 700 13px/1.6 var(--so-font-body); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--so-ink);
+}
+body:has(.so-header) .so-sp-tier .et_pb_text_inner > ul { display: grid; gap: 12px; list-style: none; }
+body:has(.so-header) .so-sp-tier li { position: relative; margin: 0; padding: 0 0 0 18px; line-height: 1.45; color: var(--so-muted); }
+body:has(.so-header) .so-sp-tier li::before {
+  content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--so-red);
+}
+
+/* Join us: the label over the past sponsors (Text so-sp-past-label), small gray caps, centered */
+body:has(.so-header) .so-sp-past-label { margin: 0 0 18px; }
+body:has(.so-header) .so-sp-past-label p {
+  margin: 0; padding: 0; text-align: center;
+  font: 700 13px/1.4 var(--so-font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--so-muted);
+}
+body:has(.so-header) .so-sp-past-label .so-placeholder-note { margin: 0 0 0 8px; letter-spacing: normal; }
+
+/* Past sponsors: Group "so-sp-past", one Blurb "so-sp-sponsor" per sponsor, 3 across and
+   centered (a 4th or 5th sponsor wraps onto a centered line). The white box, border, padding,
+   min height and fonts are Blurb settings. Here: the stacking inside each box, the logo size,
+   and an empty dashed stand-in box while an organization has no logo uploaded (it disappears by
+   itself when a logo is added). A sponsor listed by name only gets so-sp-sponsor--text: no stand-in. */
+body:has(.so-header) .so-sp-past {
+  display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 20px;
+  max-width: 960px; margin-inline: auto;
+}
+body:has(.so-header) .so-sp-past > .so-sp-sponsor { flex: 0 1 calc((100% - 40px) / 3); width: auto; margin: 0; }
+body:has(.so-header) .so-sp-sponsor { display: flex; flex-direction: column; justify-content: center; }
+body:has(.so-header) .so-sp-sponsor .et_pb_blurb_content {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  width: 100%; max-width: none; margin: 0; text-align: center;
+}
+body:has(.so-header) .so-sp-sponsor .et_pb_module_header { margin: 0; padding: 0; }
+body:has(.so-header) .so-sp-sponsor .et_pb_blurb_description { margin-top: 8px; }
+body:has(.so-header) .so-sp-sponsor .et_pb_blurb_description:empty { display: none; }
+body:has(.so-header) .so-sp-sponsor .et_pb_blurb_description p { margin: 0; padding: 0; }
+/* the uploaded logo: never cropped, at most 150 x 60px */
+body:has(.so-header) .so-sp-sponsor .et_pb_main_blurb_image { width: 150px; aspect-ratio: 5 / 2; margin: 0; }
+body:has(.so-header) .so-sp-sponsor .et_pb_main_blurb_image:not(:has(img)) { display: none; }
+body:has(.so-header) .so-sp-sponsor .et_pb_image_wrap {
+  display: flex; flex-direction: row; align-items: center; justify-content: center; width: 100%; height: 100%;
+}
+body:has(.so-header) .so-sp-sponsor .et_pb_main_blurb_image img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+/* the stand-in: an empty dashed box with a small gray shape (a circle, a square on every 2nd box).
+   Decoration only: it holds no text. */
+body:has(.so-header) .so-sp-sponsor:not(.so-sp-sponsor--text):not(:has(.et_pb_main_blurb_image img)) .et_pb_blurb_content::before {
+  content: ""; box-sizing: border-box; display: block;
+  width: 150px; aspect-ratio: 5 / 2; border: 1px dashed #C9CED6; border-radius: 4px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D5D9DF'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3C/svg%3E") center / 22px 22px no-repeat;
+}
+body:has(.so-header) .so-sp-past > .so-sp-sponsor:nth-child(2n):not(.so-sp-sponsor--text):not(:has(.et_pb_main_blurb_image img)) .et_pb_blurb_content::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D5D9DF'%3E%3Crect x='4' y='4' width='16' height='16' rx='3'/%3E%3C/svg%3E");
+}
+
+
+/* ---------- 8. Get Involved FAQ (prototype get-involved-faq.html, prefix sf-) ----------
+   Built as in wp-steps/phase-5b.md, Step 7.
+   Built exactly like the Invitational FAQ, with its so-fq- classes (05-pages-invitational.css).
+   Only two things differ: some answers hold a bulleted list, and one question has an id.
+   Both are scoped by the FAQ section's class so-sf-section. */
+body:has(.so-header) .so-sf-section .so-faq .et_pb_toggle_content ul { margin: 0; padding: 0 0 1em 1.2em; list-style: disc; }
+body:has(.so-header) .so-sf-section .so-faq .et_pb_toggle_content li { margin: 0; padding: 0; }
+body:has(.so-header) .so-sf-section .so-faq .et_pb_toggle_content li + li { margin-top: .35em; }
+body:has(.so-header) .so-sf-section .so-faq[id] { scroll-margin-top: 150px; }
+
+
+/* ---------- 9. Contact (prototype contact.html, prefix ct-; no subtab bar, no closing band) ----------
+   Built as in wp-steps/phase-5b.md, Step 8. */
+
+/* Helpful pages: Column "so-ct-index", one Text module per page, 2 across under a dark rule.
+   Each module is one link holding a strong (the page name) and a span (one line under it);
+   the whole row is the link, with a red arrow on the right. */
+body:has(.so-header) .so-ct-index {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; row-gap: 0;
+  border-top: 2px solid var(--so-ink);
+}
+body:has(.so-header) .so-ct-index > .et_pb_module { width: auto; margin: 0; border-bottom: 1px solid var(--so-line); }
+body:has(.so-header) .so-ct-index .et_pb_text_inner > p { margin: 0; padding: 0; }
+body:has(.so-header) .so-ct-index a {
+  position: relative; display: grid; gap: 4px; padding: 22px 48px 22px 0;
+  font-weight: 400; color: inherit; text-decoration: none;
+}
+body:has(.so-header) .so-ct-index a:hover { text-decoration: none; }
+body:has(.so-header) .so-ct-index a strong {
+  justify-self: start; font: 600 20px/1.3 var(--so-font-head); color: var(--so-ink); transition: color .2s;
+}
+body:has(.so-header) .so-ct-index a:hover strong { color: var(--so-red); }
+body:has(.so-header) .so-ct-index a span { font-size: 16px; color: var(--so-muted); }
+body:has(.so-header) .so-ct-index a::after {
+  content: "→"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  font: 500 22px/1 var(--so-font-body); color: var(--so-red); transition: transform .25s var(--so-ease);
+}
+body:has(.so-header) .so-ct-index a:hover::after { transform: translate(4px, -50%); }
+
+/* Contact form: Divi's Contact Form module with class so-ct-form, in a Row 760px wide on the
+   gray section. No panel: each field is a single underline, with a small gray caps label above
+   it; Name and Email side by side; the button (a Contact Form setting) centered.
+   VERIFY ON THE REAL PAGE (phase-5b.md, 8e). Assumed Divi markup, from Divi 4:
+     the form element .et_pb_contact_form holds one p.et_pb_contact_field per field
+     (half-width ones also .et_pb_contact_field_half), each with label.et_pb_contact_form_label
+     and the field (class "input"; the Topic dropdown is select.et_pb_contact_select, its first
+     option has an empty value); then .et_contact_bottom_container holding .et_pb_contact_submit.
+     A field Divi refuses gets the class et_contact_error. */
+body:has(.so-header) .so-ct-form .et_pb_contact_form {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 24px; margin: 0; padding: 0;
+}
+body:has(.so-header) .so-ct-form .et_pb_contact_form::before,
+body:has(.so-header) .so-ct-form .et_pb_contact_form::after { display: none; }   /* Divi's clearfix would take a grid cell */
+body:has(.so-header) .so-ct-form .et_pb_contact_field {
+  grid-column: 1 / -1; display: grid; gap: 8px; float: none; width: auto; min-width: 0; margin: 0; padding: 0;
+}
+body:has(.so-header) .so-ct-form .et_pb_contact_field_half { grid-column: auto; }
+/* Labels: Divi hides them and writes the field names inside the fields instead */
+body:has(.so-header) .so-ct-form .et_pb_contact_form_label {
+  display: block !important; margin: 0; padding: 0;
+  font: 600 13px/1.4 var(--so-font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--so-muted);
+}
+/* The red * after a required label. Kept in CSS because Divi can't do it: a field Title is plain
+   text (it can't be colored in part), and a typed * would also label the answer in every email. */
+body:has(.so-header) .so-ct-form .et_pb_contact_field:has(:is(input, textarea)[data-required_mark="required"]) .et_pb_contact_form_label::after {
+  content: " *"; color: var(--so-red);
+}
+/* The fields: one bottom line, no box */
+body:has(.so-header) .so-ct-form .et_pb_contact_field :is(input, textarea, select) {
+  box-sizing: border-box; width: 100%; margin: 0; padding: 10px 0;
+  font: 400 17px/1.4 var(--so-font-body); color: var(--so-ink);
+  background-color: transparent; border: 0; border-bottom: 1.5px solid #9AA1AC; border-radius: 0; box-shadow: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+body:has(.so-header) .so-ct-form .et_pb_contact_field :is(input, textarea)::placeholder { color: transparent; opacity: 0; }
+body:has(.so-header) .so-ct-form .et_pb_contact_field textarea { height: 164px; min-height: 120px; resize: vertical; }
+body:has(.so-header) .so-ct-form .et_pb_contact_field :is(input, textarea, select):hover { border-bottom-color: var(--so-muted); }
+body:has(.so-header) .so-ct-form .et_pb_contact_field :is(input, textarea, select):focus {
+  outline: none; border-bottom-color: var(--so-red); box-shadow: 0 1.5px 0 0 var(--so-red);
+}
+/* A field Divi refused: a red underline instead of Divi's red box (Divi's rule uses !important) */
+body:has(.so-header) .so-ct-form .et_pb_contact_field .et_contact_error {
+  border: 0 !important; border-bottom: 1.5px solid var(--so-red) !important;
+}
+
+/* Topic: Divi's Select Dropdown field. Our slim red arrow replaces the browser's (and Divi's own
+   triangle); "Choose a topic" (the empty first option) shows in gray until a topic is picked. */
+body:has(.so-header) .so-ct-form .et_pb_contact_field[data-type="select"]::after { display: none; }
+body:has(.so-header) .so-ct-form .et_pb_contact_field select {
+  appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 8'%3E%3Cpath d='M1 1.2l5.5 5.4 5.5-5.4' fill='none' stroke='%23BA0C2F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 4px center; background-size: 13px 8px;
+}
+body:has(.so-header) .so-ct-form .et_pb_contact_field select:has(option[value=""]:checked) { color: var(--so-muted); }
+body:has(.so-header) .so-ct-form .et_pb_contact_field select option { color: var(--so-ink); }
+/* The open list, styled to match the form: white, a dark top line, roomy rows, the hovered row
+   light red. Only Chrome and Edge can style it; Safari and Firefox show their normal list.
+   It opens below the field like the normal list, and flips up only when there's no room below. */
+@supports (appearance: base-select) {
+  body:has(.so-header) .so-ct-form .et_pb_contact_field select { appearance: base-select; }
+  body:has(.so-header) .so-ct-form .et_pb_contact_field select::picker-icon { display: none; }
+  body:has(.so-header) .so-ct-form .et_pb_contact_field select::picker(select) {
+    appearance: base-select; margin-top: 6px; padding: 6px 0; background: var(--so-white);
+    border: 0; border-top: 2px solid var(--so-ink); border-radius: 0 0 4px 4px;
+    box-shadow: 0 14px 32px rgba(27, 30, 35, .14);
+    position-try-order: normal;
   }
-  body:has(.so-header) .so-im-table td:empty { display: none; }
-  body:has(.so-header) .so-im-table tr.so-im-next { background: #FDF4F6; box-shadow: inset 3px 0 0 var(--so-red); }
-  body:has(.so-header) .so-im-table tr.so-im-next > * { background: none; box-shadow: none; }
+  body:has(.so-header) .so-ct-form .et_pb_contact_field select option { padding: 11px 18px; font: 400 16px/1.4 var(--so-font-body); color: var(--so-ink); }
+  body:has(.so-header) .so-ct-form .et_pb_contact_field select option[value=""] { display: none; }
+  body:has(.so-header) .so-ct-form .et_pb_contact_field select option:is(:hover, :focus-visible) { background: var(--so-red-tint); color: var(--so-red); outline: none; }
+  body:has(.so-header) .so-ct-form .et_pb_contact_field select option:checked { font-weight: 600; color: var(--so-red); background: transparent; }
+  body:has(.so-header) .so-ct-form .et_pb_contact_field select option::checkmark { display: none; }
+}
 
-  /* Officer card: photo beside the text */
-  body:has(.so-header) .so-tm-grid { gap: 14px; }
-  body:has(.so-header) .so-officer { flex-direction: row; align-items: flex-start; text-align: left; gap: 18px; padding: 20px; background: var(--so-white); }
-  body:has(.so-header) .so-officer .et_pb_team_member_image,
-  body:has(.so-header) .so-officer:not(:has(.et_pb_team_member_image img))::before { width: 76px; height: 76px; border-width: 0; box-shadow: 0 0 0 1px var(--so-line); }
-  body:has(.so-header) .so-officer .et_pb_team_member_description { align-items: flex-start; }
-  body:has(.so-header) .so-officer .et_pb_member_position { display: block; min-height: 0; margin: 2px 0 6px; }
-  body:has(.so-header) .so-officer .et_pb_team_member_description p:not(.et_pb_member_position) + p { margin-top: 10px; padding-top: 10px; }
-  body:has(.so-header) .so-tm-past { grid-template-columns: 1fr; }
+/* The button row: centered; no captcha (Basic Captcha is off) */
+body:has(.so-header) .so-ct-form .et_contact_bottom_container {
+  grid-column: 1 / -1; display: flex; flex-direction: row; justify-content: center;
+  float: none; margin: 0; padding: 4px 0 0; text-align: center;
+}
+body:has(.so-header) .so-ct-form .et_pb_contact_right:not(:has(input)) { display: none; }
+body:has(.so-header) .so-ct-form .et_pb_contact_submit { margin: 0; }
+body:has(.so-header) .so-ct-form .et-pb-contact-message { text-align: center; }
 
-  body:has(.so-header) .so-vo-facts dl > div { grid-template-columns: 1fr; gap: 2px; }
 
-  body:has(.so-header) .so-sp-wall { gap: 14px; }
-  body:has(.so-header) .so-sp-wall > .so-sp-logo { flex-basis: calc((100% - 14px) / 2); }
-  body:has(.so-header) .so-sp-ghosts { gap: 10px; }
-  body:has(.so-header) .so-sp-ghosts span { width: 72px; }
-  body:has(.so-header) .so-sp-ghosts span:nth-child(2) { width: 132px; font-size: 11px; }
+/* ---------- 10. Tablet (980px and narrower): sections 5 to 9 ---------- */
+@media (max-width: 980px) {
+  body:has(.so-header) .so-jn-facts { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  body:has(.so-header) .so-jn-ladder { grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: 560px; }
+  body:has(.so-header) .so-jn-ladder > .et_pb_module:not(:last-child)::after {
+    content: "↓"; top: auto; bottom: -44px; right: auto; left: 50%; transform: translateX(-50%);
+  }
 
-  body:has(.so-header) .so-ct-guide { padding: 22px 20px; }
-  body:has(.so-header) .so-ct-guide + .so-ct-guide::before { left: 20px; right: 20px; }
-  body:has(.so-header) .so-ct-guide > .et_pb_column:not(:first-child) { padding-left: 0; }
-  body:has(.so-header) .so-ct-route dl > div { gap: 12px; }
-  body:has(.so-header) .so-ct-embed iframe { height: 1450px; }
+  body:has(.so-header) .so-vo-photo { max-width: 520px; }
+  body:has(.so-header) .so-vo-photo img { aspect-ratio: 4 / 3; }
+  body:has(.so-header) .so-vo-shifts .et_pb_text_inner { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body:has(.so-header) .so-vo-perks ul { gap: 6px 32px; }
+  body:has(.so-header) .so-vo-perks li { font-size: 20px; }
+  body:has(.so-header) .so-vo-perks li + li::before { left: -18px; }
+  body:has(.so-header) .so-paths-cols:is(.so-vo-roles, .so-vo-asks) > .et_pb_column,
+  body:has(.so-header) .so-paths-cols:is(.so-vo-roles, .so-vo-asks) > .et_pb_column + .et_pb_column { padding: 28px 0; }
+  body:has(.so-header) .so-paths-cols:is(.so-vo-roles, .so-vo-asks) > .et_pb_column + .et_pb_column { border-top-color: var(--so-ink); }
+
+  body:has(.so-header) .so-sp-reasons { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  body:has(.so-header) .so-sp-past { gap: 14px; }
+  body:has(.so-header) .so-sp-past > .so-sp-sponsor { flex-basis: calc((100% - 28px) / 3); }
+  body:has(.so-header) .so-sp-sponsor .et_pb_main_blurb_image,
+  body:has(.so-header) .so-sp-sponsor:not(.so-sp-sponsor--text):not(:has(.et_pb_main_blurb_image img)) .et_pb_blurb_content::before { width: 120px; }
+
+  body:has(.so-header) .so-ct-index { column-gap: 32px; }
+}
+
+
+/* ---------- 11. Phone (767px and narrower): sections 5 to 9 ---------- */
+@media (max-width: 767px) {
+  body:has(.so-header) .so-jn-timeline li { padding-left: 36px; }
+  body:has(.so-header) .so-jn-exec { grid-template-columns: minmax(0, 1fr); }
+
+  body:has(.so-header) .so-sp-past-label .so-placeholder-note { display: table; margin: 6px auto 0; }
+  body:has(.so-header) .so-sp-past > .so-sp-sponsor { flex-basis: 100%; }
+  body:has(.so-header) .so-sp-join-cta .et_pb_button { display: block; width: 100%; text-align: center; }
+
+  body:has(.so-header) .so-ct-index { grid-template-columns: minmax(0, 1fr); }
+  body:has(.so-header) .so-ct-index a { padding: 18px 40px 18px 0; }
+  body:has(.so-header) .so-ct-index a strong { font-size: 19px; }
+
+  body:has(.so-header) .so-ct-form .et_pb_contact_form { grid-template-columns: minmax(0, 1fr); }
+  body:has(.so-header) .so-ct-form .et_pb_contact_field_half + .et_pb_contact_field_half { margin-top: -14px; }   /* 20px between Name and Email */
+  body:has(.so-header) .so-ct-form .et_pb_contact_submit { display: block; width: 100%; text-align: center; }
 }
 
 /* ----- wp-css/05-pages-about-involved.css END ----- */

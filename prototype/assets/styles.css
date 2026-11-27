@@ -686,6 +686,23 @@ html[data-steps="center"] .steps li:not(:last-child)::after { left: calc(50% + 2
 .design-panel .dp-note { margin: 0 0 6px; color: #5A6270; font-size: 12.5px; line-height: 1.4; }
 .design-panel .dp-label { display: block; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #5A6270; margin: 16px 0 8px; }
 .design-panel button { font-family: inherit; color: inherit; }
+/* Option name row: the name, an optional "Global" tag, and an (i) button that opens a short description */
+.design-panel .dp-head { display: flex; align-items: center; gap: 8px; margin: 16px 0 8px; }
+.design-panel .dp-head .dp-label { margin: 0; }
+.design-panel .dp-tag { padding: 2px 7px; border-radius: 999px; background: #EEF0F3; color: #3D434C; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.design-panel .dp-tag--page { background: #fff; box-shadow: inset 0 0 0 1px #C9CED6; color: #5A6270; font-weight: 600; }
+.design-panel .dp-info-btn { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: auto; padding: 0; border: 1.5px solid #8A919C; border-radius: 50%; background: #fff; cursor: pointer; font: italic 700 11px/1 Georgia, serif; color: #5A6270; }
+.design-panel .dp-info-btn:hover, .design-panel .dp-info-btn[aria-expanded="true"] { border-color: #1B1E23; background: #1B1E23; color: #fff; }
+.design-panel .dp-info { margin: 0 0 10px; padding: 10px 12px; border-left: 3px solid #E8B100; background: #FFF8E0; border-radius: 0 6px 6px 0; }
+.design-panel .dp-info[hidden] { display: none; }
+.design-panel .dp-info p { margin: 0; font-size: 13px; line-height: 1.45; color: #3D434C; }
+.design-panel .dp-show { margin-top: 8px; padding: 0; border: 0; background: none; cursor: pointer; font-size: 13px; font-weight: 700; color: #5C4200; text-decoration: underline; text-underline-offset: 3px; }
+/* The part of the page an option changes, outlined for a moment after "Show me" */
+.proto-spot { animation: proto-spot 2.8s ease both; }
+@keyframes proto-spot {
+  0%, 75% { outline: 4px solid #E8B100; outline-offset: -4px; }
+  100% { outline: 4px solid transparent; outline-offset: -4px; }
+}
 .dp-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .dp-swatch { padding: 0; border: 2px solid #E2E5EA; border-radius: 8px; background: #fff; cursor: pointer; overflow: hidden; }
 .dp-swatch[aria-pressed="true"] { border-color: #1B1E23; }

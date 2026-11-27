@@ -1,48 +1,62 @@
 /* ----- wp-css/05-blocks.css START (Phase 5: shared inner-page blocks) -----
    To update it later, replace everything from this START line down to the matching END line.
    05-blocks.css: shared inner-page blocks (Phase 5)
-   Used on every subtab page (Invitational, About, Get Involved, Contact).
-   Ported from prototype/assets/styles.css, "INNER PAGES" sections,
-   rewritten for Divi 5 markup. Paste after 04-home.css (see phase-5.md, Step 1).
+   Used on every subtab page (Invitational, About, Get Involved, Contact), and on Home.
+   Ported from prototype/assets/styles.css, "INNER PAGES" sections, rewritten for Divi 5 markup.
+   Paste after 04-home.css (see phase-5.md, Step 1).
 
    Colors and fonts come from the custom properties at the top of 02-base.css:
    --so-red --so-red-dark --so-red-tint --so-second --so-ink --so-muted
    --so-line --so-surface --so-white --so-font-head --so-font-body --so-radius --so-ease
-   Breakpoints match Divi: tablet 980px and narrower, phone 767px and narrower.
+   Breakpoints match Divi: tablet 980px and narrower, phone 767px and narrower
+   (the prototype used 640px for phones).
 
    Which Divi module each class goes on (Advanced > Attributes > class):
-     so-page-hero ......... Section (page banner)
+     so-page-hero ......... Section (page banner): the slow zoom and the charcoal fade
      so-crumbs ............ Breadcrumbs module in the banner
      so-subnav ............ Section holding the subtab Menu module
-     (presets add so-section / so-section-surface / so-section-dark / so-eyebrow / so-card / so-faq;
-      02-base.css styles those, 04-home.css owns so-btn-duo, so-text-link, so-split, so-section-head--row)
      so-section-head ...... Row holding eyebrow + heading + intro
+     so-intro-center ...... Column of a centered opening (eyebrow, H2, lead, a gray line, buttons)
+     so-intro-center__more  Text module in it: the shorter gray line (640px)
+     so-intro-center__actions  Group in it holding the button pair (with so-btn-duo)
+     so-paths-cols--2 ..... (with so-paths-cols) Row: open columns, 2 across
      so-prose ............. Text module (long text)
      so-kv (--2, --4) ..... Column or Group holding one Text module per fact
+     so-key-dates ......... Column or Group holding 2 Text modules (red side bars, serif values)
      so-cards (--2, --4) .. Column or Group holding Blurb modules
      so-card--kicker ...... Blurb whose first body line is a small red label
      so-card--link ........ Blurb with a Module Link (whole card is a link)
      so-steps (--2, --4) .. Column or Group holding one Text module per step
      so-callout (--info) .. Text module
-     so-doc-list (--links, --places) ... Text module with a bulleted list
      so-schedule .......... Text module with a numbered list
      so-table ............. Text module containing a table
      so-cta-band .......... Section (closing band)
+     so-btn-row ........... Group holding plain Buttons side by side (full width on phones)
      so-checklist ......... Text module with a bulleted list (red ticks)
      so-stats ............. Column or Group holding Number Counter modules
      so-framed ............ Image module (red offset frame)
      so-todo .............. Text module: officers' note (hidden from visitors)
      so-placeholder-note .. span inside any text (hidden from visitors)
+   Presets add so-section / so-section-surface / so-section-dark / so-eyebrow / so-card / so-faq
+   (02-base.css styles those). 04-home.css owns so-btn-duo, so-text-link (+ --ext), so-split,
+   so-section-head--row, so-paths-cols and the Number Counter suffixes.
    ===================================================================== */
 
 /* ---------- Page banner (Section so-page-hero) ----------
-   The photo is the section's background image (Divi setting). This adds the
-   charcoal fade over it, using the second color. */
+   The photo is the section's background image (a Divi setting). Here: a copy of it that
+   slowly zooms out (::before, same keyframes as Home's hero in 04-home.css) and the
+   charcoal fade over it (::after), using the second color. */
 body:has(.so-header) .so-page-hero { position: relative; isolation: isolate; overflow: hidden; }
 body:has(.so-header) .so-page-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-image: inherit; background-size: cover; background-position: center; background-repeat: no-repeat;
+  animation: so-kenburns 16s var(--so-ease) both;
+}
+body:has(.so-header) .so-page-hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, color-mix(in srgb, var(--so-second) 92%, transparent), color-mix(in srgb, var(--so-second) 55%, transparent));
 }
+body:has(.so-header) .so-page-hero > .et_pb_row { position: relative; z-index: 1; }
 body:has(.so-header) .so-crumbs { margin-bottom: 18px; }
 body:has(.so-header) .so-crumbs,
 body:has(.so-header) .so-crumbs * { font-family: var(--so-font-body); font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .75); }
@@ -68,10 +82,8 @@ body:has(.so-header) .so-subnav ul.et-menu > li > a::after {
   background: var(--so-red); transform: scaleX(0); transition: transform .3s var(--so-ease);
 }
 body:has(.so-header) .so-subnav ul.et-menu > li > a:hover { color: var(--so-ink); }
-body:has(.so-header) .so-subnav ul.et-menu > li.current-menu-item > a,
-body:has(.so-header):has(.so-hl-announcements) .so-subnav ul.et-menu > li.so-sub-announcements > a { color: var(--so-red); }
-body:has(.so-header) .so-subnav ul.et-menu > li.current-menu-item > a::after,
-body:has(.so-header):has(.so-hl-announcements) .so-subnav ul.et-menu > li.so-sub-announcements > a::after { transform: scaleX(1); }
+body:has(.so-header) .so-subnav ul.et-menu > li.current-menu-item > a { color: var(--so-red); }
+body:has(.so-header) .so-subnav ul.et-menu > li.current-menu-item > a::after { transform: scaleX(1); }
 
 /* ---------- Section heading row (eyebrow + H2 + intro) ----------
    48px below the last line, as in the prototype: the last module's own bottom gap
@@ -81,6 +93,34 @@ body:has(.so-header) .et_pb_row.so-section-head { padding-bottom: 48px; }
 body:has(.so-header) .so-section-head:not(.so-section-head--row) .et_pb_module { max-width: 680px; }
 body:has(.so-header) .so-section-head .et_pb_column > .et_pb_module:last-child { margin-bottom: 0; }
 body:has(.so-header) .so-section-head .et_pb_column > .et_pb_module:last-child :is(h1, h2, h3, p):last-child { margin-bottom: 0; padding-bottom: 0; }
+
+/* ---------- Centered opening (Column so-intro-center) ----------
+   Prototype .intro-center (Sponsor Us): eyebrow, H2, lead and a shorter gray line, all centered
+   in an 820px column, then the button pair centered below (its Group: so-btn-duo + so-intro-center__actions).
+   Modules with their own max width (the lead's 720px, the gray line's 640px) are centered too. */
+body:has(.so-header) .et_pb_column.so-intro-center { max-width: 820px; margin-left: auto !important; margin-right: auto !important; text-align: center; }
+body:has(.so-header) .so-intro-center > .et_pb_module { margin-left: auto; margin-right: auto; }
+body:has(.so-header) .so-intro-center :is(.et_pb_text_inner, h1, h2, h3, p) { text-align: center; }
+body:has(.so-header) .so-intro-center .so-eyebrow .et_pb_text_inner { justify-content: center; }
+body:has(.so-header) .so-intro-center > .so-intro-center__more { max-width: 640px; }
+body:has(.so-header) .so-intro-center > .so-intro-center__actions { justify-content: center; gap: 14px 28px; margin-top: 36px; }
+
+/* ---------- Open columns, extras (Row so-paths-cols; its grid and rules are in 04-home.css) ----------
+   so-paths-cols--2: 2 across instead of 3 (desktop only; they stack on tablets as before).
+   The last module of each column has no bottom margin, so a column can end with a paragraph. */
+@media (min-width: 981px) {
+  body:has(.so-header) .et_pb_row.so-paths-cols.so-paths-cols--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+body:has(.so-header) .so-paths-cols > .et_pb_column > .et_pb_module:last-child { margin-bottom: 0 !important; }   /* Divi prints module margins with !important */
+
+/* ---------- Inline links in running text (Text modules and Toggle answers) ----------
+   One thin underline, thicker on hover (the prototype's plain links). 02-base.css makes them
+   red and semi-bold. Text modules with so-text-link keep their arrow and no underline.
+   :where() keeps this weak, so a page block (jump links, topic list) can restyle its links. */
+body:has(.so-header) :where(.et-l--post) :where(.et_pb_text:not(.so-text-link) .et_pb_text_inner, .et_pb_toggle_content) :where(p, li, td) a {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+body:has(.so-header) :where(.et-l--post) :where(.et_pb_text:not(.so-text-link) .et_pb_text_inner, .et_pb_toggle_content) :where(p, li, td) a:hover { text-decoration-thickness: 2px; }
 
 /* Toggles (New - FAQ preset, class so-faq; styled in the preset + 02-base.css):
    the next group's heading after the last toggle of a group */
@@ -108,9 +148,23 @@ body:has(.so-header) .so-kv--2 { --so-kv-cols: 2; }
 body:has(.so-header) .so-kv--4 { --so-kv-cols: 4; }
 body:has(.so-header) .so-kv > .et_pb_module { width: auto; margin: 0; padding: 20px 0 22px; border-bottom: 1px solid var(--so-line); }
 body:has(.so-header) .so-kv .et_pb_text_inner > * { margin: 0; padding: 0; }
-body:has(.so-header) .so-kv .et_pb_text_inner > :first-child { padding-bottom: 6px; font: 700 13px/1.3 var(--so-font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--so-muted); }
+body:has(.so-header) .so-kv .et_pb_text_inner > :first-child { padding-bottom: 6px; font: 700 13px/1.6 var(--so-font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--so-muted); }
 body:has(.so-header) .so-kv .et_pb_text_inner > :nth-child(2) { font-size: 18px; font-weight: 600; line-height: 1.4; color: var(--so-ink); }
 body:has(.so-header) .so-kv .et_pb_text_inner > :nth-child(n+3) { margin-top: 4px; font-size: 14.5px; font-weight: 400; line-height: 1.5; color: var(--so-muted); }
+
+/* ---------- Key dates with red side bars (so-key-dates: 2 Text modules) ----------
+   Overview "How registration works" and Payment Details "Details". Inside each Text module:
+   1st paragraph = small caps label, every further paragraph = a serif value line
+   (the deadline: the date, then "at 11:59 PM" on the next line).
+   The first fact is only as wide as its value. Between 981 and 1199px, and on phones, they stack. */
+body:has(.so-header) .so-key-dates { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-content: start; }
+body:has(.so-header) .so-key-dates > .et_pb_module { width: auto; margin: 0; padding: 0 0 0 22px; border-left: 3px solid var(--so-red); }
+body:has(.so-header) .so-key-dates .et_pb_text_inner > * { margin: 0; padding: 0; }
+body:has(.so-header) .so-key-dates .et_pb_text_inner > :first-child { padding-bottom: 8px; font: 700 13px/1.6 var(--so-font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--so-muted); }
+body:has(.so-header) .so-key-dates .et_pb_text_inner > :nth-child(n+2) { font: 600 24px/1.25 var(--so-font-head); color: var(--so-ink); }
+@media (min-width: 981px) and (max-width: 1199px) {
+  body:has(.so-header) .so-key-dates { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
 
 /* ---------- Cards (so-cards: Blurb modules with the New - Card preset) ---------- */
 body:has(.so-header) .so-cards { display: grid; grid-template-columns: repeat(var(--so-cards-cols, 3), minmax(0, 1fr)); gap: 24px; align-items: stretch; }
@@ -132,18 +186,21 @@ body:has(.so-header) .so-card--link .et_pb_module_header { transition: color .2s
 body:has(.so-header) .so-card--link:hover .et_pb_module_header,
 body:has(.so-header) .so-card--link:hover .et_pb_module_header a { color: var(--so-red); }
 
-/* ---------- Numbered steps (so-steps: one Text module per step: H3 + paragraph) ---------- */
+/* ---------- Numbered steps (so-steps: one Text module per step: H3 + paragraph) ----------
+   Centered, on every page: the number above the centered title and text,
+   a thin line between the numbers. Tablets 2 across without the lines, phones 1 across. */
 body:has(.so-header) .so-steps { counter-reset: so-step; display: grid; grid-template-columns: repeat(var(--so-steps-cols, 3), minmax(0, 1fr)); gap: 32px; }
 body:has(.so-header) .so-steps--2 { --so-steps-cols: 2; }
 body:has(.so-header) .so-steps--4 { --so-steps-cols: 4; }
-body:has(.so-header) .so-steps > .et_pb_module { counter-increment: so-step; position: relative; width: auto; margin: 0; padding-top: 58px; }
+body:has(.so-header) .so-steps > .et_pb_module { counter-increment: so-step; position: relative; width: auto; margin: 0; padding-top: 58px; text-align: center; }
+body:has(.so-header) .so-steps > .et_pb_module .et_pb_text_inner { text-align: center; }
 body:has(.so-header) .so-steps > .et_pb_module::before {
-  content: counter(so-step); position: absolute; top: 0; left: 0; width: 42px; height: 42px;
+  content: counter(so-step); position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 42px; height: 42px;
   display: grid; place-items: center; border-radius: 50%; background: var(--so-red); color: #fff; font: 600 18px/1 var(--so-font-head);
 }
-body:has(.so-header) .so-steps > .et_pb_module:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: 56px; right: -18px; height: 1px; background: var(--so-line); }
+body:has(.so-header) .so-steps > .et_pb_module:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: calc(50% + 29px); right: calc(-50% - 3px); height: 1px; background: var(--so-line); }
 body:has(.so-header) .so-steps h3 { font-size: 20px; margin: 0 0 8px; padding: 0; }
-body:has(.so-header) .so-steps p { color: var(--so-muted); }
+body:has(.so-header) .so-steps p { margin: 0; padding: 0; color: var(--so-muted); }
 
 /* ---------- Notice box (Text so-callout, so-callout--info) ----------
    First paragraph = bold title, the rest = body. */
@@ -151,27 +208,6 @@ body:has(.so-header) .so-callout { padding: 22px 26px 22px 28px; background: var
 body:has(.so-header) .so-callout--info { border-left-color: var(--so-second); }
 body:has(.so-header) .so-callout .et_pb_text_inner > p:first-child { padding-bottom: 4px; font-weight: 700; color: var(--so-ink); }
 body:has(.so-header) .so-callout .et_pb_text_inner > :last-child { margin-bottom: 0; padding-bottom: 0; }
-
-/* ---------- Files and links (Text so-doc-list) ----------
-   Each list item: a link holding a strong (name), a small (note) and an em (meta)
-   The icons are drawn here. If the red ever changes, also change %23BA0C2F below. */
-body:has(.so-header) .so-doc-list ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--so-line); }
-body:has(.so-header) .so-doc-list li { margin: 0; padding: 0; border-bottom: 1px solid var(--so-line); }
-body:has(.so-header) .so-doc-list li > a {
-  display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; column-gap: 16px; align-items: center;
-  padding: 16px 4px; color: var(--so-ink); text-decoration: none; transition: background-color .15s;
-}
-body:has(.so-header) .so-doc-list li > a::before {
-  content: ""; grid-column: 1; grid-row: 1 / span 2; width: 38px; height: 38px; border-radius: var(--so-radius);
-  background: var(--so-red-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BA0C2F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E") center / 18px no-repeat;
-}
-body:has(.so-header) .so-doc-list--links li > a::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BA0C2F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E"); }
-body:has(.so-header) .so-doc-list--places li > a::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BA0C2F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E"); }
-body:has(.so-header) .so-doc-list li > a strong { grid-column: 2; font-weight: 600; transition: color .15s; }
-body:has(.so-header) .so-doc-list li > a small { grid-column: 2; display: block; margin-top: 2px; font-size: 14.5px; font-weight: 400; color: var(--so-muted); }
-body:has(.so-header) .so-doc-list li > a em { grid-column: 3; grid-row: 1 / span 2; font-style: normal; font-size: 14px; color: var(--so-muted); }
-body:has(.so-header) .so-doc-list li > a:hover { background: var(--so-surface); }
-body:has(.so-header) .so-doc-list li > a:hover strong { color: var(--so-red); }
 
 /* ---------- Schedule / timeline (Text so-schedule) ----------
    Each list item: a span (time), then a span holding a strong (title) and optional details */
@@ -190,13 +226,25 @@ body:has(.so-header) .so-table table { width: 100%; margin: 0; border: 0; border
 body:has(.so-header) .so-table th,
 body:has(.so-header) .so-table td { padding: 14px 18px; text-align: left; vertical-align: top; border: 0; border-bottom: 1px solid var(--so-line); }
 body:has(.so-header) .so-table th { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--so-muted); background: var(--so-surface); }
-body:has(.so-header) .so-table tr:last-child > * { border-bottom: 0; }
+body:has(.so-header) .so-table tbody tr:last-child > * { border-bottom: 0; }
 
-/* ---------- Closing band (Section so-cta-band, New - Section Dark preset) ---------- */
-/* Text colors on dark come from 02-base.css (so-section-dark); 04-home.css makes the buttons full width on phones */
+/* ---------- Closing band (Section so-cta-band, New - Section Dark preset) ----------
+   Text left, buttons right; they wrap onto two lines when there's no room (tablets), and on
+   phones both columns are full width (04-home.css makes the buttons full width).
+   Text colors on dark come from 02-base.css (so-section-dark). */
+body:has(.so-header) .so-cta-band > .et_pb_row {
+  display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px;
+}
+body:has(.so-header) .so-cta-band > .et_pb_row::after { display: none; }
+body:has(.so-header) .so-cta-band > .et_pb_row > .et_pb_column { float: none; flex: 0 1 auto; width: auto !important; max-width: none !important; margin: 0 !important; }
 body:has(.so-header) .so-cta-band h2 { margin: 0 0 6px; padding: 0; }
 body:has(.so-header) .so-cta-band .et_pb_text { max-width: 600px; }
-body:has(.so-header) .so-cta-band .so-btn-duo { justify-content: flex-end; }
+body:has(.so-header) .so-cta-band .et_pb_text p { margin: 0; padding: 0; }
+
+/* ---------- Button row (Group so-btn-row: plain Buttons side by side) ----------
+   The Group's own Layout settings put them in a row with a 14px gap. Phones: full width,
+   one under the other (Divi caps buttons at their text width, so this needs CSS). */
+body:has(.so-header) .so-btn-row > .et_pb_button_module_wrapper { margin: 0; }
 
 /* ---------- Checklist (Text so-checklist: a normal bulleted list) ---------- */
 body:has(.so-header) .so-checklist ul { list-style: none; margin: 26px 0 34px; padding: 0; display: grid; gap: 14px; }
@@ -238,7 +286,6 @@ body:has(.so-header) .so-placeholder-note {
   body:has(.so-header) .so-kv--4 { --so-kv-cols: 2; }
   body:has(.so-header) .so-stats { grid-template-columns: 1fr 1fr; row-gap: 40px; }
   body:has(.so-header) .so-stats > .et_pb_module:nth-child(3) { padding-left: 0; border-left: 0; }
-  body:has(.so-header) .so-cta-band .so-btn-duo { justify-content: flex-start; }
 }
 
 /* ---------- Phone (767px and below: Divi's phone breakpoint; the prototype used 640px) ---------- */
@@ -253,9 +300,19 @@ body:has(.so-header) .so-placeholder-note {
   body:has(.so-header) .so-kv--2,
   body:has(.so-header) .so-kv--4 { --so-kv-cols: 1; }
   body:has(.so-header) .so-kv > .et_pb_module { padding: 16px 0; }
+  body:has(.so-header) .so-key-dates { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  body:has(.so-header) .so-key-dates .et_pb_text_inner > :nth-child(n+2) { font-size: 21px; }
   body:has(.so-header) .so-schedule li { grid-template-columns: 1fr; gap: 4px; }
   body:has(.so-header) .so-stats > .et_pb_module { padding: 4px 16px; }
   body:has(.so-header) .so-stats > .et_pb_module:nth-child(odd) { padding-left: 0; }
+  body:has(.so-header) .so-cta-band > .et_pb_row > .et_pb_column { flex-basis: 100%; }
+  body:has(.so-header) .so-btn-row > .et_pb_button_module_wrapper { flex: 1 1 100%; }
+  body:has(.so-header) .so-btn-row .et_pb_button { width: 100%; max-width: none; text-align: center; }
+}
+
+/* ---------- Reduced motion: no banner zoom ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body:has(.so-header) .so-page-hero::before { animation: none; }
 }
 
 /* ----- wp-css/05-blocks.css END ----- */

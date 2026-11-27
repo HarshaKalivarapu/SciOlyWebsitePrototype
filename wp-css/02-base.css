@@ -35,7 +35,7 @@ body:has(.so-header) {
   --so-ease: cubic-bezier(.2, .7, .2, 1);
 
   font-family: var(--so-font-body);
-  font-weight: 400;   /* the old site's Theme Customizer sets body text to Medium (500); our pages use Regular (fix, Nov 17) */
+  font-weight: 400;   /* the old site's Theme Customizer sets body text to Medium (500); our pages use Regular */
   font-size: 17px;
   line-height: 1.6;
   color: var(--so-ink);

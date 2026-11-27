@@ -15,7 +15,8 @@
 
    Classes (Advanced > Attributes > class) and where they go:
      so-btn-duo + so-btn-duo--dark / --light .. Column holding exactly 2 Button modules
-     so-text-link ............................. Text module whose link gets an arrow
+     so-text-link ............................. Text module (or Blurb) whose link gets an arrow
+     so-text-link--ext ........................ (with so-text-link) its new-tab links go to another website: arrow out of a box
      so-split ................................. Row: image column + text column
      so-stat--th / so-stat--plus .............. Number Counter: adds "th" / "+" after the number
      so-hero .................................. Hero section
@@ -28,9 +29,11 @@
      so-mosaic / so-mosaic__cap ............... Gallery row (4 columns) / caption Text module
    ------------------------------------------------------------------------------------ */
 
-/* ---------- 1. Shared: the arrow icon (same shape as the prototype's) ---------- */
+/* ---------- 1. Shared: the arrow icons (same shapes as the prototype's) ----------
+   --so-arrow: the right arrow. --so-ext: the arrow out of a box, for links to other websites. */
 body:has(.so-header) {
   --so-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
+  --so-ext: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E");
 }
 
 /* ---------- 2. Shared: paired buttons (column class so-btn-duo + --dark or --light) ----------
@@ -130,6 +133,14 @@ body:has(.so-header) .so-text-link a::after {
   transition: translate .25s var(--so-ease);
 }
 body:has(.so-header) .so-text-link a:hover::after { translate: 4px 0; }
+/* A link to another website (module "so-text-link so-text-link--ext"): the arrow out of a box
+   instead, on the links that open in a new tab (target="_blank"). A link to our own pages in the
+   same module keeps its plain arrow. Only where the prototype shows it (data-icon="external");
+   Home's Instagram link keeps the plain arrow. Works in a Text module or a Blurb's body. */
+body:has(.so-header) .so-text-link--ext a[target="_blank"]::after {
+  -webkit-mask-image: var(--so-ext);
+  mask-image: var(--so-ext);
+}
 
 /* ---------- 4. Rows laid out by this file ----------
    Divi's own column widths and gutters are switched off in these rows, and Divi's clearfix

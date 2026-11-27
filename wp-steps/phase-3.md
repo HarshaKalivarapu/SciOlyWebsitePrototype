@@ -62,7 +62,7 @@ The section keeps its `so-header` class from Phase 1. That's the CSS fence, so d
 
 ## Step 1: create the five top-level pages (10 min)
 
-**Shortened (Nov 16):** for now, create only **rows 1–5** of the table below: **Home, Invitational, About, Get Involved, Contact**. That's enough for the header menu, and Phase 4 builds Home. The subpages (rows 6–18) get created in Phase 5, after we've reviewed what goes on them. The recipe and the table stay here, so Phase 5 can point back to them.
+**Shortened (Nov 16):** for now, create only **rows 1–5** of the table below: **Home, Invitational, About, Get Involved, Contact**. That's enough for the header menu, and Phase 4 builds Home. The subpages are created in [Phase 4b, Step 2](phase-4b.md), with their final titles and slugs. Its table replaces rows 6–18 below.
 **Where:** Admin → **Pages → Add Page** (the classic editor).
 
 Every page is made now, empty, so the menus can link to real pages. **Don't click Use The Divi Builder** on any of them. Phases 4 and 5 open these pages and build them.
@@ -146,7 +146,7 @@ The test page already exists; leave it.
 3. Drag both under Invitational so they read **sub item**.
 4. Give each a **Title Attribute** (e.g. `Sample description`) so the gray line shows.
 
-In Phase 5, these two get removed and the real subpages added (the rest of the 3b table).
+[Phase 4b, Step 3](phase-4b.md) removes these two and adds the real subpages. Its table replaces the rest of the 3b table below.
 **Where:** Appearance → Menus → **Main menu (new)**.
 
 ### 3a. Add the items, in order
@@ -197,7 +197,7 @@ Not in the menu: **Home** (the logo is the home link), **Past updates** (reached
 
 ## Step 4: the three footer menus (15 min)
 
-**Shortened (Nov 16):** make all three menus now, but in the two page menus add only the pages that exist: **Invitational** (label `Overview`) in Footer - Invitational, and **Get Involved** (label `Join the Club`) in Footer - Get Involved. Footer - Contact is complete now. The other items get added in Phase 5, once their pages exist.
+**Shortened (Nov 16):** make all three menus now, but in the two page menus add only the pages that exist: **Invitational** (label `Overview`) in Footer - Invitational, and **Get Involved** (label `Join the Club`) in Footer - Get Involved. Footer - Contact is complete now. [Phase 4b, Step 4](phase-4b.md) adds the other items, with their final labels.
 **Where:** Appearance → Menus → **create a new menu** (next to "Select a menu to edit").
 
 Make three menus the same way as in Phase 1, Step 4: **Menu Name**, leave every **Menu Settings** box unticked, **Create Menu**, add items, check the name box, **Save Menu**. All items are page items (Pages box, one at a time), except the email and Instagram links, which go outside the site and are **Custom Links**.
@@ -229,6 +229,8 @@ Make three menus the same way as in Phase 1, Step 4: **Menu Name**, leave every 
 | Custom Link | `mailto:osuscienceolympiad@gmail.com` | `osuscienceolympiad@gmail.com` | no |
 | Custom Link | `https://www.instagram.com/osu.scioly/` | `@osu.scioly` | **yes** (tick it in the item's box) |
 | Page: Contact | | `Contact form` | no |
+
+> **The email item (first row) is not part of the final footer.** It comes out before launch in [Phase 8, step A0b](phase-8.md#part-a-pre-launch-checklist-the-days-before). If you are building the footer from scratch, leave it out.
 
 All items stay at the top level (no sub items). The mail and Instagram icons are added by the CSS, because it recognizes those two kinds of link.
 
